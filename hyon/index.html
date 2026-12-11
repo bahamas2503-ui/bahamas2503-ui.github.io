@@ -454,7 +454,7 @@ img{max-width:100%}
 .nav a{padding-block:12px}
 .logo img{height:36px}
 .cart-trigger{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:0;border-radius:0;transition:background .2s}
-.cart-trigger:hover{background:var(--c-cream)}
+@media(hover:hover) and (pointer:fine){.cart-trigger:hover{color:var(--c-ember)}}
 .cart-count{font-size:13px;min-width:16px;font-variant-numeric:tabular-nums}
 .cart-trigger.is-bumped{animation:bump .24s var(--ease)}
 @keyframes bump{50%{transform:scale(1.12)}}
