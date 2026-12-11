@@ -8,6 +8,14 @@
   const status = document.querySelector('#status');
   const toggles = [...document.querySelectorAll('.sound-toggle')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const feedback = document.querySelector('#print-feedback');
+  const sfx = feedback.querySelector('.print-sfx');
+  const showAll = document.querySelector('#show-all');
+  let feedbackTimer;
+  let sfxAnimation;
+  const viewport = document.querySelector('#tape-viewport');
+  let restoreFocus = false;
+  let completeAfterStep = false;
   let sound = false;
   let stage = 'start';
   let audioContext;
@@ -26,6 +34,7 @@
   function setStage(value) {
     stage = value;
     document.body.dataset.stage = value;
+    if (value === 'printing' || value === 'feeding') feedback.hidden = reducedMotion.matches;
   }
 
   function syncSound() {
@@ -137,6 +146,45 @@
     } catch { stopSound(); }
   }
 
+  function updateViewport() {
+    viewport.style.setProperty('--feedback-height', `${feedback.hidden ? 0 : feedback.offsetHeight}px`);
+  }
+  new ResizeObserver(updateViewport).observe(feedback);
+
+  function hideFeedback() {
+    sfxAnimation?.cancel();
+    feedback.hidden = true;
+    updateViewport();
+  }
+
+  function showEffect(text) {
+    if (reducedMotion.matches) return;
+    sfx.textContent = text;
+    sfxAnimation?.cancel();
+    sfxAnimation = sfx.animate([
+      { opacity: 0, transform: 'translateY(5px) rotate(-5deg)' },
+      { opacity: 1, transform: 'translateY(0) rotate(-5deg)', offset: .15 },
+      { opacity: 1, offset: .55 },
+      { opacity: 0, transform: 'translateY(-8px) rotate(-3deg)' }
+    ], { duration: text === 'ДЗИНЬ!' ? 1500 : 650, fill: 'forwards' });
+  }
+
+  function interruptStep() {
+    if (completeAfterStep) releaseScroll(true);
+    else stopStep();
+  }
+
+  showAll.addEventListener('click', () => {
+    if (!isStepped() || completeAfterStep) return;
+    restoreFocus = document.activeElement === showAll;
+    finishIntro();
+    if (!isStepped()) return;
+    stopStep();
+    completeAfterStep = true;
+    showAll.disabled = true;
+    step(1);
+  });
+
   function stopStep() {
     if (stepFrame !== null) cancelAnimationFrame(stepFrame);
     stepFrame = null;
@@ -146,16 +194,33 @@
   }
 
   function releaseScroll(completed = false) {
+    const wasActive = stage === 'printing' || stage === 'feeding';
     clearTimeout(introTimer);
+    clearTimeout(feedbackTimer);
+    completeAfterStep = false;
     stopStep();
     setStage('viewing');
+    hideFeedback();
+    if (restoreFocus || document.activeElement === showAll) {
+      title.focus({ preventScroll: true });
+      restoreFocus = false;
+    }
+    if (completed && wasActive && !reducedMotion.matches) {
+      feedback.hidden = false;
+      feedback.classList.add('is-complete');
+      document.querySelector('#print-hint').textContent = 'Готово — дальше свободная прокрутка';
+      showAll.hidden = true;
+      showEffect('ДЗИНЬ!');
+      feedbackTimer = setTimeout(hideFeedback, 1600);
+    }
+    updateViewport();
     status.textContent = 'Лента открыта полностью. Доступна обычная прокрутка.';
     if (completed && sound) void playCompletionSound();
   }
 
   function checkEnd() {
     if (stage !== 'feeding' || stepFrame !== null) return;
-    if (receipt.getBoundingClientRect().bottom <= window.innerHeight - 8) releaseScroll(true);
+    if (receipt.getBoundingClientRect().bottom <= viewport.getBoundingClientRect().bottom - 8) releaseScroll(true);
   }
 
   function step(direction) {
@@ -164,18 +229,19 @@
       return;
     }
     if (stage !== 'feeding' || reducedMotion.matches) return;
-    const from = window.scrollY;
+    const from = viewport.scrollTop;
     const amount = Math.round(Math.min(128, Math.max(80, window.innerHeight * .14)));
-    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const max = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
     const to = Math.max(0, Math.min(max, from + direction * amount));
-    if (Math.abs(to - from) < 1) { checkEnd(); return; }
+    if (Math.abs(to - from) < 1) { if (completeAfterStep) releaseScroll(true); else checkEnd(); return; }
     const started = performance.now();
     let lastTick = 0;
+    showEffect('Бжжж-бжж…');
     if (sound) void playPrintSound(.16);
     const advance = (now) => {
       const tick = Math.min(3, Math.floor((now - started) / 55));
       if (tick !== lastTick) {
-        window.scrollTo({ top: from + (to - from) * tick / 3, behavior: 'instant' });
+        viewport.scrollTo({ top: from + (to - from) * tick / 3, behavior: 'instant' });
         lastTick = tick;
       }
       if (tick < 3) {
@@ -184,6 +250,7 @@
       }
       stepFrame = null;
       stopSound();
+      if (completeAfterStep) { releaseScroll(true); return; }
       checkEnd();
       const next = queuedDirection;
       queuedDirection = 0;
@@ -218,16 +285,19 @@
     });
   }
 
-  printButton.addEventListener('click', () => {
+  printButton.addEventListener('click', (event) => {
     if (stage !== 'start') return;
     printButton.disabled = true;
     portfolio.style.setProperty('--tape-start', reducedMotion.matches ? '110px' : `${Math.round(window.innerHeight / 2)}px`);
     entry.hidden = true;
     portfolio.hidden = false;
     setStage('printing');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    title.focus({ preventScroll: true });
+    updateViewport();
+    viewport.scrollTo({ top: 0, behavior: 'instant' });
+    if (event.detail === 0 && !reducedMotion.matches) showAll.focus({ preventScroll: true });
+    else title.focus({ preventScroll: true });
     if (reducedMotion.matches) { releaseScroll(); return; }
+    showEffect('Бжжж-бжж…');
     if (sound) void playPrintSound(1.02);
     introTimer = window.setTimeout(finishIntro, 1050);
   });
@@ -264,37 +334,31 @@
     }
   }, { passive: false });
   window.addEventListener('touchend', () => { touchY = null; touchX = null; }, { passive: true });
-  window.addEventListener('touchcancel', () => { touchY = null; touchX = null; stopStep(); }, { passive: true });
+  window.addEventListener('touchcancel', () => { touchY = null; touchX = null; interruptStep(); }, { passive: true });
 
   document.addEventListener('keydown', (event) => {
     if (!isStepped() || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key === ' ' && event.target.closest('button, summary, a')) return;
-    const directions = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': event.shiftKey ? -1 : 1 };
-    if (event.key in directions) {
-      event.preventDefault();
-      step(directions[event.key]);
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      releaseScroll(true);
-      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
-    } else if (event.key === 'Home') {
-      stopStep();
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) {
+      // Keep the browser's native distance and default keyboard action.
+      releaseScroll();
+      if (!viewport.contains(document.activeElement)) viewport.focus({ preventScroll: true });
     }
   });
 
   document.addEventListener('click', (event) => {
-    if (event.target.closest('a[href^="#"]')) stopStep();
+    if (event.target.closest('a[href^="#"]')) interruptStep();
   });
-  window.addEventListener('scroll', checkEnd, { passive: true });
-  window.addEventListener('resize', () => { stopStep(); checkEnd(); }, { passive: true });
+  viewport.addEventListener('scroll', checkEnd, { passive: true });
+  window.addEventListener('resize', () => { interruptStep(); updateViewport(); checkEnd(); }, { passive: true });
   for (const detail of document.querySelectorAll('details')) detail.addEventListener('toggle', checkEnd);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches && stage !== 'start') releaseScroll();
   });
-  window.addEventListener('pagehide', () => { finishIntro(); stopStep(); });
+  window.addEventListener('pagehide', () => { finishIntro(); interruptStep(); });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopStep();
+    if (document.hidden) interruptStep();
   });
 
   syncSound();
