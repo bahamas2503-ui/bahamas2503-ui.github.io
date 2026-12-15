@@ -1,11 +1,11 @@
 @font-face {
   font-family: "Great Vibes";
-  src: url("assets/GreatVibes-Regular.ttf") format("truetype");
+  src: url("assets/GreatVibes-Regular.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: Manrope;
-  src: url("assets/Manrope.ttf") format("truetype");
+  src: url("assets/Manrope.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
 }
@@ -38,7 +38,7 @@ body::before {
   background:
     radial-gradient(ellipse at 38% -10%, #641b0e88, #2d0704d6 68%, #170403ed),
     linear-gradient(#501308b0,#460c05b0),
-    url("assets/cover.jpg") center top / max(100vw, 165vh) auto;
+    url("assets/cover.webp") center top / max(100vw, 165vh) auto;
 }
 .invitation {
   container-type: size;
@@ -64,7 +64,7 @@ video {
   content: "";
   position: absolute;
   inset: 0;
-  background: url(assets/paper.jpg) center / max(100%, 54cqh) 100% no-repeat;
+  background: url(assets/paper.webp) center / max(100%, 54cqh) 100% no-repeat;
   z-index: -1;
 }
 button {
@@ -87,7 +87,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: roun
   inset: 0;
 }
 .film { overflow: hidden; overflow: clip; background: #751e0c }
-video { object-fit: fill; background: url(assets/cover.jpg) center / 100% 100% no-repeat }
+video { object-fit: fill; background: url(assets/cover.webp) center / 100% 100% no-repeat }
 #envelope {
   width: 100%;
   height: 100%;
@@ -445,4 +445,19 @@ nav { display: grid; position: relative; place-items: center; align-self: center
   .finale .actions { gap: 4px }
   .album { font-size: 11px; line-height: 1.25 }
   #photos { min-height: 27px; margin-top: 10px }
+}
+
+#skip {
+  position: absolute;
+  z-index: 3;
+  bottom: max(8%, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 24px;
+  background: #48200edf;
+  color: #fff3d4;
+  font-size: 14px;
 }

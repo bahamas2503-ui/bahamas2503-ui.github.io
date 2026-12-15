@@ -10,23 +10,25 @@
   <meta property="og:site_name" content="Приглашение на свадьбу">
   <meta property="og:title" content="Анна и Михаил">
   <meta property="og:description" content="14 августа 2027 · Москва">
-  <meta property="og:image" content="assets/preview.jpg">
+  <meta property="og:image" content="https://bahamas2503-ui.github.io/wedding-demo/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Терракотовый конверт с золотым венком">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/cover.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="lettering.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=8" defer></script>
 </head>
 <body>
   <div class="invitation">
     <div class="film">
-      <video src="assets/opening.mp4#t=0.001" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video src="assets/envelope.mp4#t=0.001" muted playsinline preload="auto" aria-hidden="true"></video>
       <button id="envelope" aria-label="Открыть приглашение">
         <span>Открыть</span>
       </button>
     </div>
 
+    <button id="skip" hidden>Открыть без видео</button>
     <main hidden>
       <div class="pages" aria-live="polite" aria-atomic="true">
         <section>
@@ -38,7 +40,7 @@
 
         <section class="greeting" hidden>
           <figure class="portrait">
-            <img src="assets/couple.jpg" alt="Жених и невеста смеются, глядя друг на друга">
+            <img src="assets/couple.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Жених и невеста смеются, глядя друг на друга">
           </figure>
           <h2>Дорогая Татьяна!</h2>
           <p>Приглашаем вас на&nbsp;нашу свадьбу!<br>Хотим разделить этот момент с&nbsp;теми, кто&nbsp;нам особенно&nbsp;дорог.</p>
@@ -105,7 +107,7 @@
         <button id="next">Далее <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21m-7-7 7 7-7 7"/></svg></button>
       </nav>
     </main>
-    <audio src="assets/piano.mp3" preload="auto" loop></audio>
+    <audio src="assets/music.mp3" preload="none" loop></audio>
     <button id="sound" hidden aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M9 17V6l11-2v11M9 9l11-2"/>

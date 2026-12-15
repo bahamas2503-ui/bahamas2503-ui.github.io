@@ -1,6 +1,10 @@
+document.fonts.load('400 48px "Great Vibes"', 'Анна').catch(() => {});
+document.fonts.load('500 16px Manrope', 'Открыть').catch(() => {});
+
 const main = document.querySelector('main');
 const film = document.querySelector('.film');
 const video = document.querySelector('video');
+const skip = document.querySelector('#skip');
 const envelope = document.querySelector('#envelope');
 const sound = document.querySelector('#sound');
 const music = document.querySelector('audio');
@@ -118,13 +122,31 @@ function showPaper(animate) {
 function playOpening() {
   return new Promise(resolve => {
     let frame;
-    const timeout = setTimeout(finish, 5500);
+    let finished = false;
+    let lastTime = video.currentTime;
+    let lastAdvance = performance.now();
+    const watchdog = setInterval(() => {
+      const now = performance.now();
+      if (document.hidden || video.currentTime > lastTime) {
+        lastTime = video.currentTime;
+        lastAdvance = now;
+        skip.hidden = true;
+        return;
+      }
+      const stalled = now - lastAdvance;
+      if (stalled >= 2000) skip.hidden = false;
+      if (stalled >= 30000) finish();
+    }, 500);
     function followPaper() {
       if (video.currentTime >= 2.64) showPaper(true);
       else frame = requestAnimationFrame(followPaper);
     }
     function finish() {
-      clearTimeout(timeout);
+      if (finished) return;
+      finished = true;
+      clearInterval(watchdog);
+      skip.hidden = true;
+      skip.removeEventListener('click', finish);
       cancelAnimationFrame(frame);
       video.removeEventListener('ended', finish);
       video.removeEventListener('error', finish);
@@ -133,6 +155,7 @@ function playOpening() {
       if (main.hidden) showPaper(true);
       resolve();
     }
+    skip.addEventListener('click', finish);
     video.addEventListener('ended', finish);
     video.addEventListener('error', finish);
     video.playbackRate = 1.18;
