@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a120b">
+  <title>Анна и Михаил · 14 августа 2027</title>
+  <meta name="description" content="Приглашение на свадьбу Анны и Михаила. 14 августа 2027 · Москва">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Приглашение на свадьбу">
+  <meta property="og:title" content="Анна и Михаил">
+  <meta property="og:description" content="14 августа 2027 · Москва">
+  <meta property="og:image" content="assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Терракотовый конверт с золотым венком">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lettering.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="invitation">
+    <div class="film">
+      <video src="assets/opening.mp4#t=0.001" muted playsinline preload="auto" aria-hidden="true"></video>
+      <button id="envelope" aria-label="Открыть приглашение">
+        <span>Открыть</span>
+      </button>
+    </div>
+
+    <main hidden>
+      <div class="pages" aria-live="polite" aria-atomic="true">
+        <section>
+          <p class="label">Приглашение на свадьбу</p>
+          <h1 aria-label="Анна и Михаил"><span>Анна</span> <span class="join">и</span> <span>Михаил</span></h1>
+          <p class="date">14 августа 2027</p>
+          <p class="label city">Москва</p>
+        </section>
+
+        <section class="greeting" hidden>
+          <figure class="portrait">
+            <img src="assets/couple.jpg" alt="Жених и невеста смеются, глядя друг на друга">
+          </figure>
+          <h2>Дорогая Татьяна!</h2>
+          <p>Приглашаем вас на&nbsp;нашу свадьбу!<br>Хотим разделить этот момент с&nbsp;теми, кто&nbsp;нам особенно&nbsp;дорог.</p>
+        </section>
+
+        <section hidden>
+          <h2>Наш день</h2>
+          <div class="medallion">
+            <span class="label">Суббота</span>
+            <time datetime="2027-08-14">14</time>
+            <span class="label">августа</span>
+            <span class="year">2027</span>
+          </div>
+          <p>Ждём вас к&nbsp;16:00.<br>Начало церемонии в&nbsp;16:30.</p>
+        </section>
+
+        <section hidden>
+          <p class="label">Место встречи</p>
+          <div class="estate"><img src="assets/estate.svg" alt=""></div>
+          <h2>Усадьба «Ива»</h2>
+          <p class="address">
+            <span>Москва, Липовая аллея, 18</span>
+            <span>Встречаемся в&nbsp;саду у&nbsp;пруда.</span>
+          </p>
+        </section>
+
+        <section hidden>
+          <h2>Программа</h2>
+          <div class="schedule">
+            <dl>
+              <dt>16:00</dt><dd>Сбор гостей</dd>
+              <dt>16:30</dt><dd>Церемония</dd>
+              <dt>17:30</dt><dd>Праздничный ужин</dd>
+              <dt>20:00</dt><dd>Танцы</dd>
+            </dl>
+          </div>
+          <p>Вечер завершит<br>свадебный торт.</p>
+        </section>
+
+        <section class="finale" hidden>
+          <div class="monogram" aria-hidden="true"><span>А</span><span>М</span></div>
+          <h2>До встречи!</h2>
+          <p>С&nbsp;любовью, Анна и&nbsp;Михаил</p>
+          <div class="actions">
+            <button data-response="Приглашение принято">Принять приглашение</button>
+            <button data-response="Добавлено в календарь">Добавить в календарь</button>
+          </div>
+          <small>Демо · Без отправки и&nbsp;записи в&nbsp;календарь</small>
+          <div class="album">
+            <p>Сохраните ссылку на&nbsp;приглашение.<br>После свадьбы здесь появятся фото.</p>
+            <button disabled id="photos">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <circle cx="9" cy="9" r="1.5"/>
+                <path d="m3 17 5-4 3 2 5-5 5 5"/>
+              </svg>
+              Посмотреть фото
+            </button>
+          </div>
+        </section>
+      </div>
+      <nav aria-label="Страницы приглашения">
+        <button id="back" aria-label="Назад" disabled><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M23 8H2m7-7L2 8l7 7"/></svg></button>
+        <button id="next">Далее <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21m-7-7 7 7-7 7"/></svg></button>
+      </nav>
+    </main>
+    <audio src="assets/piano.mp3" preload="auto" loop></audio>
+    <button id="sound" hidden aria-label="Фоновая музыка" aria-pressed="false" title="Включить музыку">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 17V6l11-2v11M9 9l11-2"/>
+        <ellipse cx="6" cy="17.5" rx="3" ry="2.4" transform="rotate(-20 6 17.5)"/>
+        <ellipse cx="17" cy="15.5" rx="3" ry="2.4" transform="rotate(-20 17 15.5)"/>
+        <path class="mute" d="M3 3l18 18"/>
+      </svg>
+    </button>
+  </div>
+</body>
+</html>
