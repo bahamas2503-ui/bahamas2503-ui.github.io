@@ -15,17 +15,20 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Терракотовый конверт с золотым венком">
   <link rel="preload" as="image" href="assets/cover.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="lettering.js" defer></script>
-  <script src="script.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="lettering.js?v=9" defer></script>
+  <script src="script.js?v=10" defer></script>
 </head>
 <body>
   <div class="invitation">
     <div class="film">
       <video src="assets/envelope.mp4#t=0.001" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video id="closing" muted playsinline preload="none" aria-hidden="true"></video>
       <button id="envelope" aria-label="Открыть приглашение">
-        <span>Открыть</span>
+        <span id="reminder" hidden>Сохраните эту ссылку.<br>После свадьбы здесь появятся<br>наши фотографии.</span>
+        <span class="prompt">Открыть</span>
       </button>
+      <button id="review" hidden>К приглашению</button>
     </div>
 
     <button id="skip" hidden>Открыть без видео</button>
@@ -89,22 +92,27 @@
             <button data-response="Добавлено в календарь">Добавить в календарь</button>
           </div>
           <small>Демо · Без отправки и&nbsp;записи в&nbsp;календарь</small>
-          <div class="album">
-            <p>Сохраните ссылку на&nbsp;приглашение.<br>После свадьбы здесь появятся фото.</p>
-            <button disabled id="photos">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="3"/>
-                <circle cx="9" cy="9" r="1.5"/>
-                <path d="m3 17 5-4 3 2 5-5 5 5"/>
-              </svg>
-              Посмотреть фото
-            </button>
-          </div>
+        </section>
+
+        <section class="album" hidden>
+          <figure class="portrait">
+            <img src="assets/couple.webp" loading="lazy" decoding="async" alt="Анна и Михаил">
+          </figure>
+          <h2>Наш альбом</h2>
+          <p>Здесь будут фотографии со&nbsp;свадьбы.<br>Загляните сюда после торжества.</p>
+          <a id="photos" role="link" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"/>
+              <circle cx="9" cy="9" r="1.5"/>
+              <path d="m3 17 5-4 3 2 5-5 5 5"/>
+            </svg>
+            Перейти в галерею
+          </a>
         </section>
       </div>
       <nav aria-label="Страницы приглашения">
         <button id="back" aria-label="Назад" disabled><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M23 8H2m7-7L2 8l7 7"/></svg></button>
-        <button id="next">Далее <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21m-7-7 7 7-7 7"/></svg></button>
+        <button id="next"><span>Далее</span> <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21m-7-7 7 7-7 7"/></svg></button>
       </nav>
     </main>
     <audio src="assets/music.mp3" preload="none" loop></audio>

@@ -97,8 +97,9 @@ video { object-fit: fill; background: url(assets/cover.webp) center / 100% 100% 
   -webkit-user-select: none;
   user-select: none;
 }
+#closing { opacity: 0; pointer-events: none; background: transparent }
 #envelope:focus-visible { outline-offset: -6px }
-#envelope span {
+#envelope .prompt {
   position: absolute;
   inset: 68% 0 auto;
   font-weight: 400;
@@ -109,7 +110,56 @@ video { object-fit: fill; background: url(assets/cover.webp) center / 100% 100% 
   text-shadow: 0 1px 4px #320702, 0 1px 16px #2c0301;
   transition: opacity 180ms ease, transform 150ms var(--ease);
 }
-#envelope:active span { transform: scale(.97) }
+#envelope:active .prompt { transform: scale(.97) }
+.photo-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 23% at 50% 32%, #360904a6, transparent),
+    linear-gradient(transparent 57%, #34070173 72%, #3106018f);
+  transition: opacity 270ms ease;
+}
+#reminder {
+  position: absolute;
+  inset: 32% 0 auto;
+  translate: 0 -50%;
+  color: #fff6df;
+  font-size: clamp(12px, min(4cqw, 1.95cqh), 21px);
+  line-height: 1.56;
+  text-shadow: 0 1px 4px #300300, 0 0 16px #350602b5;
+  transition: opacity 180ms ease;
+}
+#envelope.photo-cover .prompt {
+  inset: 69% auto auto 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: min(69cqw, 35cqh);
+  min-height: max(42px, 6cqh);
+  border: 1px solid #edc17aab;
+  border-radius: 99px;
+  box-shadow: inset 0 1px 2px #3a0c04ad, 0 1px 1px #ffd49040;
+  background: #48100545;
+  letter-spacing: .18em;
+  padding-left: .18em;
+  font-weight: 600;
+}
+#review {
+  position: absolute;
+  top: 77%;
+  left: 50%;
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 1em;
+  font-size: clamp(12px, 1.6cqh, 18px);
+  color: #ffebc8;
+  text-shadow: 0 1px 5px #310401;
+  white-space: nowrap;
+  transition: opacity 180ms ease, transform 150ms var(--ease);
+}
+#envelope:is(.lifting, .opening)::before,
+#envelope:is(.lifting, .opening) + #review { opacity: 0; pointer-events: none }
 #envelope.opening span, #envelope.lifting span { opacity: 0 }
 #sound, #back {
   width: clamp(44px, 6.2cqh, 66px);
@@ -262,7 +312,7 @@ nav { display: grid; position: relative; place-items: center; align-self: center
   #envelope:not(.opening):hover span { color: #fff }
 }
 @media (prefers-reduced-motion: reduce) {
-  button:active, #envelope:active span { transform: none }
+  button:active, #envelope:active .prompt { transform: none }
 }
 .medallion::before, .medallion::after, .schedule::before, .schedule::after {
   content: "";
@@ -280,7 +330,7 @@ nav { display: grid; position: relative; place-items: center; align-self: center
   transform: translate(-50%, 50%) rotate(180deg);
 }
 @media (max-height: 530px) {
-  .invitation:has(main:not([hidden])) { width: min(100vw, max(270px, 58dvh)) }
+  .invitation { width: min(100vw, max(270px, 58dvh)) }
   main {
     padding: 18cqh 0 4cqh;
     grid-template-rows: 1fr 54px;
@@ -338,7 +388,7 @@ nav { display: grid; position: relative; place-items: center; align-self: center
   .greeting .portrait { width: 17cqh; padding: 2px }
 }
 
-.portrait, .medallion, .estate, .schedule, .monogram, #next, .actions button {
+.portrait, .medallion, .estate, .schedule, .monogram, #next, .actions button, #photos {
   --rim: #a87537;
   border-color: var(--rim);
   box-shadow:
@@ -375,7 +425,7 @@ nav { display: grid; position: relative; place-items: center; align-self: center
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #envelope:not(.opening, .lifting) span { animation: glimmer 2.6s ease-in-out infinite }
+  #envelope:not(.opening, .lifting, .photo-cover) .prompt { animation: glimmer 2.6s ease-in-out infinite }
 }
 @keyframes glimmer {
   0%, 100% { opacity: 1 }
@@ -403,48 +453,47 @@ nav { display: grid; position: relative; place-items: center; align-self: center
   border-width: 0 0 1.8px 1.8px;
   transform: translateY(-.1em) rotate(-45deg);
 }
-.finale { gap: 2.1cqh }
-.finale .monogram { width: min(20cqw, 9.6cqh); font-size: min(8cqw, 3.9cqh); margin-bottom: .8cqh }
-.finale h2 + p { margin-top: -.95cqh }
-.finale small { margin-top: -1.1cqh; font-size: max(10px, .7em) }
-.album {
-  width: 90%;
-  font-size: .9em;
-  line-height: 1.5;
-  text-wrap: balance;
-}
-.album::before {
-  content: "";
-  display: block;
-  background: url(assets/finial.svg) center / contain no-repeat;
-  height: 1.7cqh;
-  margin-bottom: 1.1cqh;
-}
+.finale { gap: 3.8cqh }
+.finale .monogram { margin-bottom: .8cqh }
+.finale small { margin-top: -1.65cqh; font-size: max(10px, .7em) }
+.album { gap: 3.5cqh }
+.album .portrait { width: min(42cqw, 19cqh) }
+.album h2 { font-size: min(14cqw, 6.8cqh) }
+.album p { font-size: .96em }
 #photos {
-  visibility: visible;
-  min-height: 40px;
-  margin-top: clamp(16px, 2.4cqh, 26px);
-  padding: 0 1.55em;
-  color: #70573f;
-  border: 1px solid #97714473;
-  border-radius: 30px;
-  font-size: .95em;
-  cursor: default;
-  transform: none;
+  min-height: max(44px, 5.9cqh);
+  padding: 0 1.7em;
+  color: var(--ink);
+  text-decoration: none;
+  background-color: #fff6dc38;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: .91em;
+  font-weight: 600;
 }
+#photos[aria-disabled] { color: #745e46; border-color: #97714473; cursor: default }
 #photos svg { width: 1.25em }
-@media (max-height: 680px) {
-  .finale { gap: 1.65cqh }
-  .finale .monogram { display: none }
-  #photos { min-height: 34px }
+#next.wide { width: min(56cqw, 28cqh); letter-spacing: .12em; gap: .65em }
+@media (max-height: 620px) {
+  .finale { gap: 2.8cqh }
+  .album { gap: 3cqh }
+  .album .portrait { width: 17cqh }
+  #reminder { line-height: 1.38 }
+  #review { top: 79% }
 }
 @media (max-height: 530px) {
-  .finale { gap: 1.3cqh }
-  .finale > p, .album::before { display: none }
   .finale small { margin: 0 }
-  .finale .actions { gap: 4px }
-  .album { font-size: 11px; line-height: 1.25 }
-  #photos { min-height: 27px; margin-top: 10px }
+  .album { gap: 2.8cqh }
+  .album p { font-size: 11px; line-height: 1.35 }
+  #photos { min-height: 34px }
+  #next.wide { width: 142px }
+  #reminder { font-size: 11px; line-height: 1.28 }
+  #envelope.photo-cover .prompt { top: 66%; width: 76%; min-height: 9.5cqh; font-size: 10px }
+  #review { min-height: 10cqh; top: 78%; font-size: 11px }
+}
+@media (max-height: 365px) {
+  .finale { gap: 1.9cqh }
+  .album .portrait { width: 15cqh; padding: 2px }
 }
 
 #skip {

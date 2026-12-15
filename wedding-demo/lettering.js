@@ -9,6 +9,7 @@ const strokes = {
   'Усадьба «Ива»': [593.1, 'M35 43C65 32 41 87 12 72C-13 53 33 4 61 7C108 13 31 90 56 93C75 97 95 46 98 41C95 62 89 123 46 127C10 130 20 103 88 103Q116 103 110 93M122 66C130 48 105 53 103 80C103 97 118 90 130 71M158 61C150 42 117 85 131 89Q139 93 157 63C139 97 160 94 167 72M165 37C182 -1 221 23 174 83C155 103 156 72 175 57Q188 52 188 68M211 55C179 95 205 96 214 77Q214 58 205 73Q205 88 226 76M244 57C230 47 211 93 231 89C268 82 230 26 245 22Q249 19 268 27L279 22M285 61C278 43 245 84 259 89Q265 92 283 63C265 99 285 92 291 71M337 53L318 74L329 91M357 53L339 74L350 91M394 41C426 30 402 88 373 72C348 42 401 -4 427 7C455 24 391 94 425 92Q440 89 462 43C428 109 459 104 477 71M481 51C549 22 527 -17 486 40C454 104 488 96 496 69Q500 55 480 56M534 61C527 42 492 85 507 89Q512 93 531 64C514 97 531 91 537 71M552 53L563 71L544 90M572 53L584 71L565 90'],
   'Программа': [421.9, 'M62 43C56 66 20 56 38 30C60 -3 126 43 136 26M111 18C87 22 94 103 31 104C-6 104 -6 62 13 59M121 37C103 45 86 130 127 72M128 56Q134 64 106 117C140 39 160 44 146 74Q137 92 120 88M180 63C179 42 146 83 161 89Q174 93 180 65C201 44 209 61 194 74C177 91 199 97 213 71M215 55Q221 65 193 116C224 45 246 42 233 74Q223 91 204 88M272 62C266 45 232 83 246 89Q253 92 271 63C254 95 275 95 279 78M281 78C269 103 292 84 300 67C319 40 303 73 299 83Q301 101 319 68C343 34 303 105 332 86M336 78C324 103 350 83 358 67C373 42 358 72 354 85Q354 100 373 68C401 33 355 117 395 77M422 62C415 42 381 84 395 89Q401 93 419 63C402 99 421 91 429 71'],
   'До встречи!': [422.1, 'M42 42C42 65 -9 55 23 25C55 0 111 27 101 68Q87 109 24 78C0 67 -2 99 30 91C57 84 72 23 94 11M135 66C137 36 99 83 115 89Q127 93 134 66M170 52C237 21 216 -17 177 40C141 106 170 95 182 67Q184 55 171 56M210 66C222 48 196 51 191 80Q191 103 218 71M231 55L210 90Q263 25 230 90C252 51 269 50 252 78Q245 102 272 70M227 53C233 43 253 59 264 41M272 56Q279 63 250 116C283 39 305 45 287 75Q277 92 265 88M304 74C331 65 323 48 312 58C287 91 308 101 329 71M341 55C320 84 335 85 348 70M359 55C331 93 350 106 375 56C347 98 370 101 394 56C370 96 391 96 399 70M430 28L405 79M403 86L402 88'],
+  'Наш альбом': [472.4, 'M75 41C64 76 25 31 66 23Q126 18 111 9C89 4 95 101 27 104C-8 101 -6 62 14 59M153 13C125 33 104 132 149 69M78 56L143 55M174 61C166 42 135 83 148 89Q157 91 174 62C158 97 172 96 186 70M198 55C165 97 190 104 214 55C185 95 205 106 232 55C210 95 227 98 236 70M177 103Q183 94 221 100M281 62C276 39 236 91 257 89Q266 86 283 55C260 95 275 98 289 76M285 80C286 105 307 59 320 55C300 90 303 106 328 70M342 55C304 107 352 90 347 69C344 58 317 91 354 71M410 22C391 45 352 -13 379 55C389 77 351 107 357 79Q366 50 379 59M406 57C396 42 369 105 400 85C417 72 411 41 404 65Q401 85 426 68M424 72C402 118 443 60 451 55C426 98 441 104 470 57C475 49 446 118 478 71'],
   '14': [70.9, 'M12 53L37 35L6 89M72 34L34 70H72M68 55L49 90']
 };
 
@@ -40,15 +41,26 @@ function writeByHand(element, delay) {
   element.setAttribute('aria-label', word);
   element.replaceChildren(svg);
   const lengths = paths.map(p => p.getTotalLength());
-  const duration = Math.min(1500, 330 + width * 2.45);
-  const msPerUnit = duration / lengths.reduce((a,b) => a + b, 0);
-  let start = delay;
-  paths.forEach((p,i) => {
+  const duration = 2 * Math.min(1500, 330 + width * 2.45);
+  const total = lengths.reduce((a, b) => a + b, 0);
+  // Ease the whole inscription, keeping the pen moving between strokes.
+  function timeAt(distance) {
+    const progress = Math.min(1, distance / total);
+    return duration * (.72 * progress + .28 * Math.acos(1 - 2 * progress) / Math.PI);
+  }
+  let distance = 0;
+  paths.forEach((p, i) => {
     const length = lengths[i];
+    const start = timeAt(distance);
+    const end = timeAt(distance + length);
     p.setAttribute('stroke-dasharray', length + ' ' + (length + 2));
-    p.animate([{strokeDashoffset: String(length)}, {strokeDashoffset: '0'}],
-      {duration: msPerUnit * length, delay: start, fill: 'backwards'});
-    start += msPerUnit * length;
+    const frames = Array.from({length: 13}, (_, step) => ({
+      offset: (timeAt(distance + length * (step / 12)) - start) / (end - start),
+      strokeDashoffset: String(length * (1 - step / 12))
+    }));
+    p.animate(frames, {duration: end - start, delay: delay + start, fill: 'backwards'});
+    distance += length;
   });
-  finish.animate([{opacity: 0}, {opacity: 1}], {delay: start - 60, duration: 110, fill: 'backwards'});
+  finish.animate([{opacity: 0}, {opacity: 1}],
+    {delay: delay + duration - 120, duration: 220, fill: 'backwards'});
 }
