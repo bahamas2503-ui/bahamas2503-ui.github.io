@@ -4,13 +4,19 @@
   const portfolio = document.querySelector('#portfolio');
   const receipt = document.querySelector('#receipt');
   const printButton = document.querySelector('#print-button');
+  const works = document.querySelector('#works');
   const title = document.querySelector('#portfolio-title');
+  const details = [...receipt.querySelectorAll('details[id]')];
+  const sections = new Map([title, works, document.querySelector('#contacts'), ...details]
+    .map(section => ['#' + section.id, section]));
   const status = document.querySelector('#status');
   const toggles = [...document.querySelectorAll('.sound-toggle')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const feedback = document.querySelector('#print-feedback');
   const sfx = feedback.querySelector('.print-sfx');
   const showAll = document.querySelector('#show-all');
+  const printHint = document.querySelector('#print-hint');
+  const initialHint = printHint.textContent;
   let feedbackTimer;
   let sfxAnimation;
   const viewport = document.querySelector('#tape-viewport');
@@ -24,6 +30,7 @@
   let audioRun = 0;
   let stepFrame = null;
   let queuedDirection = 0;
+  let lastStepTime = -Infinity;
   let wheelDelta = 0;
   let lastWheelTime = 0;
   let touchY = null;
@@ -189,33 +196,41 @@
     if (stepFrame !== null) cancelAnimationFrame(stepFrame);
     stepFrame = null;
     queuedDirection = 0;
+    lastStepTime = -Infinity;
     wheelDelta = 0;
     stopSound();
   }
 
-  function releaseScroll(completed = false) {
-    const wasActive = stage === 'printing' || stage === 'feeding';
+  function resetPrinting() {
     clearTimeout(introTimer);
     clearTimeout(feedbackTimer);
     completeAfterStep = false;
+    restoreFocus = false;
     stopStep();
-    setStage('viewing');
     hideFeedback();
-    if (restoreFocus || document.activeElement === showAll) {
-      title.focus({ preventScroll: true });
-      restoreFocus = false;
-    }
+    feedback.classList.remove('is-complete');
+    printHint.textContent = initialHint;
+    showAll.hidden = false;
+    showAll.disabled = false;
+  }
+
+  function releaseScroll(completed = false) {
+    const wasActive = stage === 'printing' || stage === 'feeding';
+    const focusTitle = restoreFocus || document.activeElement === showAll;
+    resetPrinting();
+    setStage('viewing');
+    if (focusTitle) title.focus({ preventScroll: true });
     if (completed && wasActive && !reducedMotion.matches) {
       feedback.hidden = false;
       feedback.classList.add('is-complete');
-      document.querySelector('#print-hint').textContent = 'Готово — дальше свободная прокрутка';
+      printHint.textContent = 'Готово — дальше свободная прокрутка';
       showAll.hidden = true;
       showEffect('ДЗИНЬ!');
       feedbackTimer = setTimeout(hideFeedback, 1600);
+      if (sound) void playCompletionSound();
     }
     updateViewport();
     status.textContent = 'Лента открыта полностью. Доступна обычная прокрутка.';
-    if (completed && sound) void playCompletionSound();
   }
 
   function checkEnd() {
@@ -230,11 +245,14 @@
     }
     if (stage !== 'feeding' || reducedMotion.matches) return;
     const from = viewport.scrollTop;
-    const amount = Math.round(Math.min(128, Math.max(80, window.innerHeight * .14)));
+    const started = performance.now();
+    // A queued step starts about 165 ms after the previous one.
+    const rapid = Math.max(0, 1 - (started - lastStepTime) / 400);
+    lastStepTime = started;
+    const amount = Math.round(window.innerHeight * Math.min(.36, .21 + .25 * rapid));
     const max = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
     const to = Math.max(0, Math.min(max, from + direction * amount));
     if (Math.abs(to - from) < 1) { if (completeAfterStep) releaseScroll(true); else checkEnd(); return; }
-    const started = performance.now();
     let lastTick = 0;
     showEffect('Бжжж-бжж…');
     if (sound) void playPrintSound(.16);
@@ -287,6 +305,7 @@
 
   printButton.addEventListener('click', (event) => {
     if (stage !== 'start') return;
+    rememberSection(title);
     printButton.disabled = true;
     portfolio.style.setProperty('--tape-start', reducedMotion.matches ? '110px' : `${Math.round(window.innerHeight / 2)}px`);
     entry.hidden = true;
@@ -347,12 +366,77 @@
     }
   });
 
+  function rememberSection(target, { detailsChanged = false } = {}) {
+    if (!target) return;
+    const hash = '#' + target.id;
+    const open = details.filter(detail => detail.open).map(detail => detail.id);
+    if (hash === location.hash && !detailsChanged) history.replaceState({ open }, '');
+    else history.pushState({ open }, '', hash);
+  }
+
+  function focusSection(target) {
+    const control = target.querySelector(':scope > summary') || target;
+    control.focus({ preventScroll: true });
+    // The title sits below the Telegram link at the top of the paper.
+    const anchor = target === title ? receipt : target;
+    anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function showSection(target) {
+    entry.hidden = true;
+    portfolio.hidden = false;
+    setStage('viewing');
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    focusSection(target);
+  }
+
+  function restoreLocation() {
+    resetPrinting();
+    portfolio.style.removeProperty('--tape-start');
+    status.textContent = '';
+    const target = sections.get(location.hash);
+    const open = history.state?.open || [];
+    for (const detail of details) detail.open = Boolean(target && open.includes(detail.id));
+    if (target) {
+      showSection(target);
+      rememberSection(target);
+    } else {
+      const returning = stage !== 'start';
+      portfolio.hidden = true;
+      entry.hidden = false;
+      printButton.disabled = false;
+      setStage('start');
+      if (returning) printButton.focus();
+    }
+  }
+
   document.addEventListener('click', (event) => {
-    if (event.target.closest('a[href^="#"]')) interruptStep();
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    const target = sections.get(link?.hash);
+    if (!target) return;
+    event.preventDefault();
+    if (isStepped()) releaseScroll(true);
+    showSection(target);
+    rememberSection(target);
   });
   viewport.addEventListener('scroll', checkEnd, { passive: true });
   window.addEventListener('resize', () => { interruptStep(); updateViewport(); checkEnd(); }, { passive: true });
-  for (const detail of document.querySelectorAll('details')) detail.addEventListener('toggle', checkEnd);
+  for (const detail of details) {
+    detail.addEventListener('toggle', () => {
+      // Restoring an entry also dispatches asynchronous native toggle events.
+      if (stage === 'start' || detail.open === history.state?.open?.includes(detail.id)) return;
+      const isCase = detail.classList.contains('case');
+      if (isStepped() && detail.open && isCase) releaseScroll(true);
+      else checkEnd();
+      let target = detail;
+      if (!detail.open) {
+        target = sections.get(location.hash);
+        if (target === detail) target = isCase ? works : title;
+      }
+      rememberSection(target, { detailsChanged: true });
+    });
+  }
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches && stage !== 'start') releaseScroll();
   });
@@ -362,7 +446,31 @@
   });
 
   syncSound();
-  entry.hidden = false;
-  portfolio.hidden = true;
-  setStage('start');
+  history.scrollRestoration = 'manual';
+  restoreLocation();
+  window.addEventListener('popstate', restoreLocation);
+  window.addEventListener('hashchange', (event) => {
+    if (event.newURL !== location.href) return;
+    if (!history.state) return restoreLocation();
+    // Native fragment scrolling can override the position and focus set by popstate.
+    const target = sections.get(location.hash);
+    if (target && stage === 'viewing') focusSection(target);
+  });
+  // Native fragment navigation can blur the summary or scroll past Telegram.
+  const initialSection = sections.get(location.hash);
+  if (initialSection) {
+    const pending = new AbortController();
+    const cancel = () => pending.abort();
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'click', 'hashchange']) {
+      window.addEventListener(event, cancel, { passive: true, signal: pending.signal });
+    }
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      if (pending.signal.aborted) return;
+      cancel();
+      if (stage !== 'viewing' || sections.get(location.hash) !== initialSection) return;
+      if (document.activeElement === document.body || document.activeElement === initialSection) {
+        focusSection(initialSection);
+      }
+    }), { once: true, signal: pending.signal });
+  }
 })();
