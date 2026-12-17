@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f3">
+  <meta name="description" content="OVAL · студия интерьера. Знакомство, концепция, проектирование и сопровождение. Посмотрите наши проекты и обсудите свой интерьер.">
+  <title>OVAL · пространство для вашей жизни</title>
+  <script>
+    // File previews load fonts through CSS; a CORS preload fails in WebKit on file://.
+    if (location.protocol !== 'file:') {
+      const fontPreload = document.createElement('link');
+      Object.assign(fontPreload, {rel: 'preload', href: './assets/fonts/oval-text-regular.woff2', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous'});
+      document.head.append(fontPreload);
+      if (['', '#/', '#/#process'].includes(location.hash)) {
+        for (const asset of ['video/continuous-start.webp', 'hero-room-angle-1.jpg', 'hero-room-angle-2.jpg']) {
+          const preload = document.createElement('link');
+          Object.assign(preload, {rel: 'preload', as: 'image', href: './assets/' + asset});
+          document.head.append(preload);
+        }
+      }
+    }
+  </script>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=oval-studio-76">
+  <link rel="stylesheet" href="./hero-composition.css?v=oval-studio-76">
+  <link rel="stylesheet" href="./studio.css?v=oval-studio-76">
+  <script src="./hero-video.js?v=oval-studio-76" defer></script>
+  <script src="./app.js?v=oval-studio-76" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header" id="header">
+    <a href="#/" class="brand" aria-label="OVAL · главная"><span>OV</span><span>AL</span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="#/#process">Как мы работаем</a><a href="#/portfolio">Портфолио</a><a href="#/#reviews">Отзывы</a></nav>
+    <div class="header-actions">
+      <a href="#/#contact" class="header-contact">Ваш будущий интерьер <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h23M17 5l11 11-11 11"/></svg></a>
+      <div class="header-socials" aria-label="Социальные сети">
+        <button type="button" class="header-social" aria-haspopup="dialog" aria-label="Переход на нашу страницу в Instagram" title="Переход на нашу страницу в Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+        <button type="button" class="header-social" aria-haspopup="dialog" aria-label="Переход в наш Telegram" title="Переход в наш Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-4 18-6-5-4 3v-6Zm4 3L21 3M11 16l6-9" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="header-social header-social-vk" aria-haspopup="dialog" aria-label="Переход на нашу страницу ВКонтакте" title="Переход на нашу страницу ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h4c.5 4 2 6.5 4 7V6h4v4c2-1 3-2.5 4-4h4c-1 3-2.5 5-4.5 6.5C20 14 21.5 16 22 18h-4c-1-2-2-3.5-4-4v4h-1C6 18 2.5 13 2 6Z" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Меню" aria-haspopup="dialog"><span class="desktop-inquiry-label">Обсудить проект</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11h26M3 21h26"/></svg></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <dialog id="menu" class="menu-panel" aria-label="Обсудить проект">
+    <div class="menu-top"><span class="micro">Студия интерьера OVAL</span><h2 class="drawer-title">Обсудить проект</h2><button class="close-menu icon-button" aria-label="Закрыть заявку"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 5 22 22M27 5 5 27"/></svg></button></div>
+    <nav class="mobile-drawer-nav" aria-label="Навигация"><a href="#/#process">Как мы работаем</a><a href="#/portfolio">Портфолио</a><a href="#/#reviews">Отзывы</a><a href="#/#contact">Обсудить проект</a></nav><div class="inquiry-mount"></div>
+  </dialog>
+  <dialog id="social-notice" class="social-notice" aria-labelledby="social-notice-title"><h2 id="social-notice-title">Ссылка пока недоступна</h2><p>Это макет сайта. Ссылка на страницу студии появится в рабочей версии.</p><form method="dialog"><button autofocus>Понятно</button></form></dialog>
+  <div id="page-transition" aria-hidden="true"></div>
+  <noscript><div class="no-script">Для интерактивного прототипа включите JavaScript.</div></noscript>
+</body>
+</html>
