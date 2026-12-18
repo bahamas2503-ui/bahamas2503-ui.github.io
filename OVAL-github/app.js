@@ -111,8 +111,13 @@ function home(){
  <div class="hero-stage">
   <div class="hero-pictures"><img class="hero-still" src="./assets/video/continuous-start.webp" alt="Превращение пустой комнаты в готовый интерьер" fetchpriority="high"><div class="hero-media"></div></div><div class="hero-shade"></div>
   <div class="hero-intro hero-panel" data-screen="0">
-   <div class="hero-title-group"><p class="hero-specialty">Дизайн интерьеров квартир и домов</p><a class="hero-cta" href="#/portfolio"><span class="micro">Смотреть портфолио</span>${arrow}</a><h1 class="hero-title"><span>От бетона</span> <span>до мебели</span></h1></div>
-   <div class="hero-project-strip"><div class="hero-project-details"><p>ЖК «Сити Парк»</p><p>142 м², Москва, 2025</p><small>Пример проекта</small></div><div class="hero-project-views"><figure><img src="./assets/hero-room-angle-1.jpg" width="768" height="512" alt="Визуализация бетонной комнаты: вид из глубины к окнам"><figcaption>Ракурс 01</figcaption></figure><figure><img src="./assets/hero-room-angle-2.jpg" width="768" height="512" alt="Визуализация бетонной комнаты: вид от окон в глубину"><figcaption>Ракурс 02</figcaption></figure></div></div>
+   <div class="hero-title-group">
+    <p class="hero-specialty">Дизайн интерьеров квартир и домов</p>
+    <h1 class="hero-title"><span>От бетона</span> <span>до мебели</span></h1>
+    <a class="hero-cta" href="#/portfolio"><span class="micro">Смотреть портфолио</span>${arrow}</a>
+   </div>
+   <button class="hero-start" type="button">5 этапов создания интерьера ${arrow}</button>
+   <div class="hero-project-strip"><div class="hero-project-details"><p>ЖК «Сити Парк»</p><p>142 м², Москва, 2025</p><small>Пример проекта</small></div><div class="hero-project-views"><figure><img loading="lazy" src="./assets/hero-room-angle-1.jpg" width="768" height="512" alt="Визуализация бетонной комнаты: вид из глубины к окнам"><figcaption>Ракурс 01</figcaption></figure><figure><img loading="lazy" src="./assets/hero-room-angle-2.jpg" width="768" height="512" alt="Визуализация бетонной комнаты: вид от окон в глубину"><figcaption>Ракурс 02</figcaption></figure></div></div>
   </div>
   ${stages.map((s,i)=>`<article class="hero-panel process-panel" data-screen="${i+1}" aria-hidden="true" inert><div class="stage-caption"><span class="stage-count">${stageCount(i)}</span><h2 class="stage-name">${s.name}</h2><p class="stage-description"><span class="stage-description-full">${s.description}</span><span class="stage-description-short">${shortStageDescriptions[i]}</span></p>${textButton("Смотреть портфолио","#/portfolio","stage-portfolio")}</div>${stageExamples(i)}</article>`).join('')}
   <p class="hero-media-status" role="status"></p><div class="hero-bottom-prompt"><span class="scroll-note">Посмотри, как мы работаем с пространством ${arrow}</span><a class="hero-about scroll-note" href="#/#about">Давайте познакомимся ${arrow}</a></div>
@@ -629,7 +634,13 @@ function closeInquiry(){animateDrawer(false);}
 menu.addEventListener('cancel',event=>{event.preventDefault();closeInquiry();});
 menu.addEventListener('close',()=>{drawerRevision++;drawerAnimation?.cancel();drawerAnimation=null;placeInquiry();});
 const mobileMenuQuery=matchMedia('(max-width:767px)');
-function labelMenu(){document.querySelector('.menu-toggle').setAttribute('aria-label',mobileMenuQuery.matches?'Меню':'Обсудить проект');}
+const socials=header.querySelector('.header-socials');
+function labelMenu(){
+ const toggle=header.querySelector('.menu-toggle');
+ toggle.setAttribute('aria-label',mobileMenuQuery.matches?'Меню':'Обсудить проект');
+ if(mobileMenuQuery.matches)menu.querySelector('.mobile-drawer-nav').append(socials);
+ else toggle.before(socials);
+}
 labelMenu();mobileMenuQuery.addEventListener('change',()=>{labelMenu();if(menu.open&&menu.classList.contains('navigation-only')&&!mobileMenuQuery.matches)menu.close();});
 document.querySelector('.menu-toggle').addEventListener('click',()=>{
  if(!mobileMenuQuery.matches){openInquiry();return;}

@@ -7,6 +7,7 @@ function createVideoHero(root) {
  const introItems=[root.querySelector('.hero-specialty'),...root.querySelectorAll('.hero-title>span'),root.querySelector('.hero-cta'),root.querySelector('.hero-project-details'),...root.querySelectorAll('.hero-project-views figure')];
  introItems.forEach(item=>{const mask=document.createElement('span');mask.className='hero-exit-mask'+(item.matches('.hero-cta')?' hero-cta-mask':'');item.before(mask);mask.append(item);});
  const dots=[...root.querySelectorAll('.stage-dot')],dotsWrap=root.querySelector('.stage-dots');
+ const startButton=root.querySelector('.hero-start');
  const prompt=root.querySelector('.hero-bottom-prompt'),about=root.querySelector('.hero-about');
  media.setAttribute('aria-hidden','true');
  const h={root,height:stage.offsetHeight,screen:0,animating:false,bypassUntil:0};
@@ -46,6 +47,9 @@ function createVideoHero(root) {
    if(i===0&&value>=.95&&panels[i].style.visibility==='hidden')continue;
    if(i>0&&!visible&&panels[i].style.visibility==='hidden')continue;
    if(i===0){
+    // Dissolve the mobile cover into the first shot on the same clock as the titles.
+    const fade=clamp(value/.52,0,1);
+    panels[i].style.setProperty('--cover-opacity',String(1-fade*fade*(3-2*fade)));
     captions[i].style.transform='none';panels[i].style.opacity='1';
     panels[i].style.visibility=value<.95?'visible':'hidden';
     introItems.forEach((item,index)=>{const t=clamp((value-.025-index*.035)/.55,0,1),e=t*t*(3-2*t);item.style.transform=`translate3d(0,${-105*e}%,0)`;});
@@ -295,6 +299,14 @@ function createVideoHero(root) {
   previousY=window.scrollY;
   measured=true;h.sync();
  }
+ startButton.addEventListener('click',()=>{
+  if(motionPreference.matches){
+   const first=root.querySelector('.reduced-stage');
+   // The full-bleed still already has space for the fixed header.
+   window.scrollTo({top:window.scrollY+first.getBoundingClientRect().top,behavior:'instant'});
+   first.tabIndex=-1;first.focus({preventScroll:true});
+  }else if(!transition)h.go(1);
+ });
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>h.go(i)));
  window.addEventListener('resize',resize);
  h.destroy=()=>{clearExitCheck();disposed=true;window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key);window.removeEventListener('touchstart',touchStart);window.removeEventListener('touchmove',touchMove);window.removeEventListener('touchend',touchEnd);window.removeEventListener('touchcancel',touchEnd);cancelAnimationFrame(raf);video.pause();video.removeAttribute('src');video.load();media.replaceChildren();window.removeEventListener('resize',resize);};

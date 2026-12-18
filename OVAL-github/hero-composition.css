@@ -590,3 +590,90 @@ body:has(.example-viewer[open]) { overflow:hidden; }
 
 /* Inactive full-screen layers do not need dedicated compositing surfaces. */
 .hero .hero-panel, .hero .process-panel .stage-caption, .hero-exit-mask>.hero-cta { will-change:auto; }
+
+/* Mobile cover. The finished room leads into the five stages of the film. */
+.hero-start { display:none; }
+@media(max-width:767px) {
+  .mobile-drawer-nav .header-socials { margin-top:24px;gap:8px; }
+  .mobile-drawer-nav .header-social { width:48px;height:48px; }
+  .hero .hero-project-strip { display:none; }
+  .hero .hero-bottom-prompt:not(.is-final) { pointer-events:none; }
+  .hero .hero-stage>.stage-dots[data-intro="true"] { visibility:hidden;opacity:0;pointer-events:none; }
+  .hero .hero-stage>.stage-dots.is-shown { transition:opacity .24s ease; }
+  /* Fade the entire cover on the film clock, including the backing behind the type. */
+  .hero .hero-intro { opacity:var(--cover-opacity,1)!important; }
+  .hero .hero-intro::before {
+    content:"";
+    background:url("./assets/video/continuous-5.webp") 54% 50% / cover no-repeat;
+  }
+  .hero .hero-intro .hero-specialty { max-width:none;font-size:clamp(14px,4vw,18px);line-height:24px; }
+  .hero .hero-intro .hero-title {
+    font-size:min(calc((100vw - 2 * var(--hero-inset)) * .175),10svh,88px);
+    line-height:1;letter-spacing:-.055em;margin-left:-.04em;font-weight:500;
+  }
+  .hero .hero-intro .hero-cta { min-height:56px;padding:12px 16px;gap:16px; }
+  .hero .hero-intro .hero-title-group .hero-cta .micro { font-size:16px;line-height:24px; }
+  .hero .hero-intro .hero-cta:active { background:#e9dfd1; }
+  .hero-start {
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0;font-size:clamp(14px,4vw,16px);line-height:24px;text-align:left;min-height:48px;
+  }
+  .hero-intro:not([inert]) .hero-start { pointer-events:auto; }
+  .hero-start svg { width:24px;height:24px;transform:rotate(90deg); }
+  .hero-start:active { color:#ebddcc; }
+  .hero-start:focus-visible { outline-offset:-2px; }
+}
+@media(max-width:767px) and (orientation:portrait) {
+  /* The copy and actions take their natural height. The room fills the rest.
+     Only the feathered bottom of the photograph extends behind the text. */
+  .hero .hero-intro {
+    --cover-base:#17120e;
+    display:grid;grid-template: minmax(0,1fr) auto auto / 100%;
+    align-items:stretch;background:var(--cover-base);color:var(--paper);
+  }
+  .hero .hero-intro::before {
+    grid-area:1/1;margin-bottom:-64px;
+    background-image:
+      linear-gradient(to top,var(--cover-base),rgb(23 18 14 / .9) 48px,transparent 160px),
+      linear-gradient(180deg,#100b0766,transparent 35%),
+      url("./assets/video/continuous-5.webp");
+  }
+  .hero .hero-intro .hero-title-group {
+    position:relative;inset:auto;grid-area:2/1;
+    gap:12px;padding:24px var(--hero-inset) 0;
+  }
+  .hero .hero-intro .hero-cta-mask { margin-top:12px;width:100%; }
+  .hero .hero-intro .hero-cta { width:100%;justify-content:space-between; }
+  .hero-start {
+    grid-area:3/1;padding-inline:16px;
+    margin:8px var(--hero-inset) max(8px,env(safe-area-inset-bottom));
+  }
+}
+@media(max-width:767px) and (orientation:landscape) {
+  .hero .hero-intro::before {
+    position:absolute;inset:0;
+    background-image:linear-gradient(90deg,#100b07ad,transparent 75%),linear-gradient(transparent 65%,#100b0799),url("./assets/video/continuous-5.webp");
+  }
+  .hero .hero-intro .hero-title-group { inset:80px var(--hero-inset) 72px;gap:16px; }
+  .hero-start {
+    position:absolute;inset-inline:var(--hero-inset);bottom:max(8px,env(safe-area-inset-bottom));
+    border-top:1px solid #ffffff80;
+  }
+}
+@media(max-width:767px) and (max-height:580px) {
+  .hero .hero-intro .hero-title-group { gap:8px;padding-top:16px; }
+  .hero .hero-intro .hero-cta-mask { margin-top:8px; }
+  .hero .hero-intro .hero-cta { min-height:48px;padding-block:8px; }
+}
+@media(max-width:767px) and (orientation:landscape) and (max-height:460px) {
+  .hero .hero-intro .hero-title-group { inset-block:72px 64px;padding-top:0; }
+  .hero .hero-intro .hero-cta-mask { margin:0; }
+  .hero .hero-intro .hero-specialty { font-size:14px;line-height:20px; }
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference) {
+  .hero-start svg { animation:hero-start-hint 1.8s .8s ease-in-out 2; }
+}
+@keyframes hero-start-hint {
+  0%,55%,100% { transform:translateY(0) rotate(90deg); }
+  30% { transform:translateY(5px) rotate(90deg); }
+}
