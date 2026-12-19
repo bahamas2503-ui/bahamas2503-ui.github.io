@@ -1,6 +1,6 @@
 # hyon — кликабельный прототип
 
-Готовый сайт: https://bahamas2503-ui.github.io/hyon/
+Адрес после публикации — https://bahamas2503-ui.github.io/hyon/
 
 ## Загрузка
 1. Откройте репозиторий `bahamas2503-ui/hyon` (создайте публичный репозиторий `hyon`, если его ещё нет).
@@ -9,7 +9,7 @@
 4. Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → /(root) → Save.
 5. После завершения публикации откройте https://bahamas2503-ui.github.io/hyon/ .
 
-Сборка, Node.js и серверная часть не нужны. Стили и JavaScript встроены в `index.html`. Все ресурсы подключаются относительными путями. README можно загрузить вместе с сайтом.
+Сборка, Node.js и серверная часть не нужны. Помимо `index.html` обязательно загрузите `collection.css` и `gallery.js`. Все ресурсы подключаются относительными путями. README можно загрузить вместе с сайтом.
 
 ## Прямые ссылки
 - Главная: https://bahamas2503-ui.github.io/hyon/

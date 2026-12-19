@@ -82,8 +82,7 @@ svg{display:block}
   font-size:15px;font-weight:600;line-height:1;white-space:nowrap;
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease);
 }
-.btn--accent{background:var(--c-ember);color:var(--c-cream)}
-.btn--accent:hover{background:var(--c-ink);color:var(--c-cream)}
+.btn--accent{background:var(--c-ember);color:var(--c-white);font-weight:700;font-size:16px}
 .btn--outline{background:transparent;color:var(--c-ink);border:var(--bw) solid var(--border-strong)}
 .btn--outline:hover{background:var(--c-ink);color:var(--c-cream)}
 .btn--outline-inverse{background:transparent;color:var(--c-cream);border:var(--bw) solid var(--border-inverse)}
@@ -434,7 +433,7 @@ a.contact-row__value:hover{color:var(--c-ember)}
 @font-face{font-family:Manrope;src:url('fonts/manrope-500.ttf') format('truetype');font-weight:500;font-display:swap}
 @font-face{font-family:Manrope;src:url('fonts/manrope-600.ttf') format('truetype');font-weight:600;font-display:swap}
 @font-face{font-family:Manrope;src:url('fonts/manrope-700.ttf') format('truetype');font-weight:700;font-display:swap}
-:root{--text-muted:#68615b;--text-inverse-muted:#c5bfb9;--c-ember:#D05F1A;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--text-muted:#68615b;--text-inverse-muted:#c5bfb9;--ease:cubic-bezier(.16,1,.3,1)}
 [hidden]{display:none!important}
 html{scroll-padding-top:110px;scrollbar-color:#b5a79a #f5f2ed;scrollbar-gutter:stable}
 ::selection{background:#eed9c6;color:var(--c-coal)}
@@ -468,7 +467,6 @@ img{max-width:100%}
 .btn svg{transition:transform .25s var(--ease)}
 @media(hover:hover) and (pointer:fine){.btn:hover svg{transform:translateX(3px)}}
 .btn--sm{min-height:44px}
-.btn--accent{color:#fff}
 .circle-btn,.modal__close{min-width:44px;min-height:44px}
 .sec-head h2,.journal__head h2,.about__text h2{font-weight:500;line-height:1.18}
 .section{padding-block:80px}
@@ -686,7 +684,6 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 }
 @media(hover:none){
   .btn:hover svg,.card__media:hover>img{transform:none}
-  .btn--accent:hover{background:var(--c-ember);color:#fff}
   .btn--outline:hover,.circle-btn:hover{background:transparent;color:var(--c-ink)}
   .btn--outline-inverse:hover,.circle-btn--inverse:hover{background:transparent;color:var(--text-inverse)}
   .cart-trigger:hover,.modal__close:hover,.counter__btn:hover{background:transparent}
@@ -697,6 +694,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 .cart-row{position:relative}
 .cart-removal-ghost{position:fixed;pointer-events:none!important;z-index:101;margin:0}
 </style>
+<link rel="stylesheet" href="collection.css">
 </head>
 <body>
 <!-- ══════════ 1. ШАПКА ══════════ -->
@@ -711,7 +709,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
       <a href="#" data-nav="contacts" onclick="goTo('contacts');return false">Контакты</a>
     </nav>
     <a href="#" class="btn btn--accent header__cta" onclick="goTo('catalog');return false">
-      Найди свой вкус
+      Выбрать урбеч
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
     <button class="cart-trigger" onclick="openCart()" aria-label="Корзина, 0 товаров" aria-haspopup="dialog" aria-controls="cart-dialog">
@@ -736,7 +734,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
     <a href="#" onclick="goTo('contacts');return false">Контакты</a>
   </nav>
   <div class="mobile-menu__foot">
-    <a href="#" class="btn btn--accent btn--block" onclick="goTo('catalog');return false">Найди свой вкус</a>
+    <a href="#" class="btn btn--accent btn--block" onclick="goTo('catalog');return false">Выбрать урбеч</a>
     <a href="tel:+12345678900" class="t-sm">+1 (234) 567-89-00</a>
   </div>
 </div>
@@ -746,40 +744,23 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 <!-- ══════════ 3. ГЛАВНАЯ ══════════ -->
 <div class="page is-active" id="page-home">
 
-  <section class="hero container">
-    <h1>Самая чистая форма льна.<br> Только вкус и текстура.</h1>
-    <div class="hero__sub">
-      <p>Урбеч из цельных семян льна: насыщенная паста для тех, кто выбирает качество не по обещаниям, а по составу.</p>
+  <section class="intro">
+    <div class="intro-copy">
+      <p class="eyebrow">Урбеч из семян и орехов</p>
+      <h1>Всё дело<br> в текстуре<span>.</span></h1>
+      <p class="intro-desc">От терпкого льна до нежного кешью. Густые пасты для тёплых тостов, утренней каши и новых сочетаний.</p>
+      <a class="btn btn--accent" href="#catalog">Выбрать урбеч <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <div class="hero__actions">
-      <a href="#" class="btn btn--accent" onclick="goTo('catalog');return false">
-        Найди свой вкус
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <button class="circle-btn circle-btn--lg hero__scroll" aria-label="Листать вниз" onclick="scrollNext()">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-    <img class="hero__media ph ph--wide" src="hero.jpg" alt="hyon: какао, цитрусы и пряности" fetchpriority="high">
-  </section>
-
-  <section class="tape" aria-label="Сотрудничество с hyon">
-    <div class="tape__head"><button class="tape__pause circle-btn circle-btn--inverse" aria-label="Приостановить ленту" aria-pressed="false" onclick="toggleTape(this)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      <a href="#" class="btn btn--outline-inverse btn--sm" onclick="goTo('contacts');return false">
-        Стать партнёром
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="tape__viewport">
-      <div class="tape__track" aria-hidden="true"><div class="tape__group"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"></div><div class="tape__group"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"></div></div>
-    </div>
+    <a class="intro-photo" href="#product/1" aria-label="Лён и абрикос — открыть товар">
+      <img src="flax-apricot.jpg" fetchpriority="high" width="1536" height="1024" alt="Урбеч hyon с семенами льна и абрикосом на ложке">
+    </a>
   </section>
 
   <section class="section container">
     <div class="sec-head">
       <div>
-        <p class="eyebrow">Наши товары</p>
-        <h2>Вкус, которому хочется уделить время</h2>
+        <p class="eyebrow">Коллекция hyon</p>
+        <h2>Выберите свой вкус</h2>
       </div>
       <div class="sec-nav">
         <button class="circle-btn" aria-label="Предыдущие товары" onclick="slideHome(-1)">
@@ -790,16 +771,16 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
         </button>
       </div>
     </div>
-    <div class="grid-3" id="home-grid"></div>
+    <div class="grid-3" id="home-grid"></div><a class="all-products btn btn--outline" href="#catalog">Вся коллекция <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
 
   <section class="section--tight container">
     <div class="about">
-      <img loading="lazy" class="about__img" src="about.jpg" alt="Упаковка урбеча hyon">
+      <div class="brand-macro" role="img" aria-label="Фактура льняной пасты крупным планом"></div>
       <div class="about__text">
-        <p class="eyebrow">О нас</p>
-        <h2>Хороший вкус<br> начинается с внимания<br> к простому</h2>
-        <p>Мы любим продукты, в которых можно раскрыть<br> каждый ингредиент. Поэтому в основе нашей коллекции урбеч, семена и орехи, раскрывающиеся своим вкусом<br> в густой пасте. Мы выбираем сочетания, в которых дополнение подчёркивает главное, и верим,<br> что удовольствие от еды складывается из таких деталей.</p>
+        <p class="eyebrow">О hyon</p>
+        <h2>Что в одной ложке?</h2>
+        <p>Проведите ложкой по урбечу. В льняном заметны крупинки семян, а паста из кешью ложится ровной волной. В каждом вкусе hyon мы ищем своё сочетание густоты, аромата и послевкусия.</p>
         <a href="#" class="btn btn--outline" onclick="goTo('info');return false">
           Наш подход
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -813,7 +794,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
       <div class="sec-head" style="margin-bottom:0">
         <div>
           <p class="eyebrow eyebrow--inverse">Наш процесс</p>
-          <h2>Внимание к каждой<br> детали</h2>
+          <h2>От семени до банки</h2>
         </div>
         <a href="#" class="btn btn--outline-inverse btn--sm" onclick="goTo('info');return false">
           О производстве
@@ -845,43 +826,27 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
   </section>
 
   <section class="section container">
-    <div class="journal__head">
-      <div>
-        <p class="eyebrow">Ближе к hyon</p>
-        <h2>Больше за кадром.<br> О вкусе, о нас, о вашем утре</h2>
-        <p>Делимся сочетаниями, показываем процесс и собираем моменты, ради которых хочется накрыть стол.</p>
-      </div>
-      <div class="sec-nav">
-        <button class="circle-btn" aria-label="Instagram">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="circle-btn" aria-label="Telegram">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="grid-3">
+    <div class="journal__head"><div>
+      <p class="eyebrow">Дневник hyon</p><h2>К столу</h2>
+    </div></div>
+    <div class="stories">
       <article class="post">
-        <img loading="lazy" class="ph ph--4x3" src="journal-1.jpg" alt="Тост с урбечом и грушей">
-        <p class="post__meta">Вкус в кадре · 25 августа 2026</p>
-        <h3>Три сочетания с урбечом для утра, в котором<br> нашлось немного<br> времени для себя</h3>
+        <img loading="lazy" class="ph ph--4x3" src="journal-1.jpg" alt="Тосты с пастой и орехами">
+        <p class="post__meta">Завтрак</p><h3>Три идеи для завтрака с урбечем</h3>
         <a href="#" class="card__link">Instagram
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </article>
       <article class="post">
-        <img loading="lazy" class="ph ph--4x3" src="journal-2.jpg" alt="Тост с урбечом и грушей">
-        <p class="post__meta">Ингредиент · 04 сентября 2026</p>
-        <h3>Показываем помол<br> и рассказываем,<br> как семена и орехи превращаются<br> в густую пасту</h3>
+        <img loading="lazy" class="ph ph--4x3" src="journal-2.jpg" alt="Шоколадная паста с орехами">
+        <p class="post__meta">Помол</p><h3>Как орех становится пастой</h3>
         <a href="#" class="card__link">Telegram
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </article>
       <article class="post">
-        <img loading="lazy" class="ph ph--4x3" src="journal-3.jpg" alt="Тост с урбечом и грушей">
-        <p class="post__meta">Маленькие открытия · 06 сентября 2026</p>
-        <h3>Пробуем его в заправках, соединяем с фруктами и находим новые поводы открыть любимую банку</h3>
+        <img loading="lazy" class="ph ph--4x3" src="journal-3.jpg" alt="Блюдо с зеленью и заправкой">
+        <p class="post__meta">Рецепт</p><h3>Ореховая заправка за пару минут</h3>
         <a href="#" class="card__link">Telegram
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -889,28 +854,27 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
     </div>
   </section>
 
-  <section class="section--inverse cta-section">
+  <section class="section--inverse trade">
     <div class="container cta">
-      <h2>Выберите<br> hyon для себя</h2>
-      <div class="cta__right">
-        <p>Закажите урбеч домой или обсудите поставки для магазина, кофейни и других проектов. Познакомьтесь с ассортиментом, а с выбором и условиями сотрудничества мы поможем.</p>
-        <div class="cta__btns">
-          
-          <a href="#" class="link-underline" onclick="openModal();return false">
-            Обсудить сотрудничество
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
+      <div><p class="eyebrow eyebrow--inverse">Для партнёров</p><h2>hyon для вашего<br> магазина или кафе</h2></div>
+      <div class="cta__right"><p>Для полки магазина подберём вкусы, с которых удобно начать знакомство с урбечем. Для кофейни обсудим сочетания с блюдами из вашего меню.</p></div>
+    </div>
+  </section>
+  <section class="tape" aria-label="Сотрудничество с hyon">
+    <div class="tape__head"><button class="tape__pause circle-btn circle-btn--inverse" aria-label="Приостановить ленту" aria-pressed="false" onclick="toggleTape(this)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <a href="#" class="btn btn--outline-inverse" onclick="openModal();return false">Обсудить сотрудничество <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="tape__viewport">
+      <div class="tape__track" aria-hidden="true"><div class="tape__group"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"></div><div class="tape__group"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"><img src="logo.svg" alt="" width="100" height="46"></div></div>
     </div>
   </section>
 
-</div>
+  </div>
 <!-- ══════════ 4. ИНФОРМАЦИЯ ══════════ -->
 <div class="page" id="page-info">
   <section class="cat-head container">
     <h1>Что такое урбеч</h1>
-    <p>Паста из перемолотых семян и орехов без термической обработки. Разбираем состав, текстуру и то, как выбрать свою банку.</p>
+    <p>Густая паста из растёртых семян или орехов. Её можно намазать на тост, добавить в кашу или превратить в заправку.</p>
   </section>
 
   <section class="container" style="padding-bottom:var(--space-7)">
@@ -921,10 +885,10 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
     <div class="grid-2">
       <div>
         <p class="eyebrow">Основа</p>
-        <h2 style="font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin-top:var(--space-3)">Семена, орехи и ничего лишнего</h2>
+        <h2 style="font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin-top:var(--space-3)">Вкус начинается с основы</h2>
       </div>
       <div>
-        <p style="font-size:15px;line-height:1.65;color:var(--text-muted)">Урбеч перемалывают на медленных жерновах, поэтому семена отдают масло постепенно и паста получается густой, без добавления воды, сахара и консервантов. Вкус зависит от основы: лён даёт лёгкую горчинку, кешью — кремовость, тыквенные семечки — плотную текстуру с солью.</p>
+        <p style="font-size:15px;line-height:1.65;color:var(--text-muted)">При помоле семена и орехи выделяют масло, которое связывает частицы в густую пасту. Вкус зависит от основы: лён даёт лёгкую горчинку, кешью — кремовость, тыквенные семечки — плотную текстуру с солью.</p>
         <p style="font-size:15px;line-height:1.65;color:var(--text-muted);margin-top:var(--space-4)">Добавки меняют характер: абрикос смягчает горечь, какао добавляет глубину, мёд делает пасту пластичной.</p>
       </div>
     </div>
@@ -947,12 +911,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
         </button>
         <div class="accordion__panel">
           <div class="accordion__panel-inner">
-            <ul>
-              <li><strong>Место:</strong> сухое, без прямого солнца, при температуре до 25 °C.</li>
-              <li><strong>Срок:</strong> 6 месяцев с даты производства в закрытой банке.</li>
-              <li><strong>После вскрытия:</strong> храните в холодильнике и используйте в течение месяца.</li>
-              <li><strong>Масло сверху:</strong> естественное расслоение — просто перемешайте.</li>
-            </ul>
+            <p>Срок и температуру хранения сверяйте с этикеткой конкретной банки. Если на поверхности отделилось масло, перемешайте пасту до однородности.</p>
           </div>
         </div>
       </div>
@@ -965,12 +924,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
         </button>
         <div class="accordion__panel">
           <div class="accordion__panel-inner">
-            <ul>
-              <li><strong>Белки:</strong> 18 г на 100 г продукта.</li>
-              <li><strong>Жиры:</strong> 42 г на 100 г продукта.</li>
-              <li><strong>Углеводы:</strong> 12 г на 100 г продукта.</li>
-              <li><strong>Энергетическая ценность:</strong> 540 ккал на 100 г.</li>
-            </ul>
+            <p>Пищевая ценность зависит от основы и добавок. Сравнивайте данные на упаковке в расчёте на 100 г.</p>
           </div>
         </div>
       </div>
@@ -983,11 +937,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
         </button>
         <div class="accordion__panel">
           <div class="accordion__panel-inner">
-            <ul>
-              <li><strong>Содержит:</strong> семена льна, орехи и продукты их переработки.</li>
-              <li><strong>Возможно наличие следов:</strong> кунжута и арахиса.</li>
-              <li><strong>Рекомендация:</strong> при индивидуальной непереносимости проконсультируйтесь с врачом.</li>
-            </ul>
+            <p>В коллекции есть продукты с орехами и кунжутом. Полный состав и возможные следы аллергенов проверяйте на этикетке выбранного продукта.</p>
           </div>
         </div>
       </div>
@@ -1001,7 +951,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
       <div class="sec-head" style="margin-bottom:0">
         <div>
           <p class="eyebrow eyebrow--inverse">Наш процесс</p>
-          <h2>Внимание к каждой<br> детали</h2>
+          <h2>От семени до банки</h2>
         </div>
       </div>
       <div class="process">
@@ -1031,18 +981,15 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
     <div class="grid-3">
       <div>
         <p class="eyebrow">Сырьё</p>
-        <h3 style="font-size:20px;font-weight:600;margin-top:var(--space-3)">Отбираем основу вручную</h3>
-        <p style="font-size:14px;line-height:1.6;color:var(--text-muted);margin-top:var(--space-3)">Семена и орехи приходят партиями — каждую пробуем перед помолом.</p>
+        <h3>Выберите основу</h3><p>Лён даёт терпкость, миндаль — лёгкую сладость, а тыквенные семечки — насыщенный ореховый вкус.</p>
       </div>
       <div>
         <p class="eyebrow">Помол</p>
-        <h3 style="font-size:20px;font-weight:600;margin-top:var(--space-3)">Медленные жернова</h3>
-        <p style="font-size:14px;line-height:1.6;color:var(--text-muted);margin-top:var(--space-3)">Без нагрева: масло выходит постепенно, текстура остаётся густой.</p>
+        <h3>Сравните текстуру</h3><p>Плотную зернистую пасту удобно смешивать с кашей. Более гладкая мягко ложится на тонкий тост.</p>
       </div>
       <div>
         <p class="eyebrow">Упаковка</p>
-        <h3 style="font-size:20px;font-weight:600;margin-top:var(--space-3)">Стекло и плотная крышка</h3>
-        <p style="font-size:14px;line-height:1.6;color:var(--text-muted);margin-top:var(--space-3)">Банка защищает от света, а состав остаётся прежним до последней ложки.</p>
+        <h3>Изучите этикетку</h3><p>Проверьте добавки и условия хранения после открытия. Паста с фруктами отличается от чистого урбеча и по вкусу, и по составу.</p>
       </div>
     </div>
   </section>
@@ -1051,16 +998,15 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 <!-- ══════════ 5. КАТАЛОГ ══════════ -->
 <div class="page" id="page-catalog">
   <section class="cat-head container">
-    <h1>Коллекция урбеча hyon</h1>
-    <p>Пасты из семян и орехов — от чистых вкусов до сочетаний с какао и другими добавками. Изучите составы, выберите привычную основу или попробуйте новую: для тостов, завтраков и собственных рецептов.</p>
+    <h1>Коллекция hyon</h1><p>Урбеч, ореховые пасты и продукты для завтрака.</p>
   </section>
 
   <section class="container" style="padding-bottom:var(--space-8)">
-    <div style="max-width:1000px;margin-inline:auto">
+    <div class="collection">
       <div class="search">
         <label class="search__field" for="search-input">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          <input type="search" id="search-input" aria-label="Поиск по всем товарам" placeholder="Название или ингредиент" oninput="onSearch()">
+          <input type="search" id="search-input" aria-label="Поиск по всем товарам" placeholder="Найти продукт" oninput="onSearch()">
         </label>
         <button class="btn btn--accent" onclick="onSearch()">
           Найти
@@ -1083,7 +1029,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
         <p>Закажите урбеч домой или обсудите поставки для магазина, кофейни и других проектов. Познакомьтесь с ассортиментом, а с выбором и условиями сотрудничества мы поможем.</p>
         <div class="cta__btns">
           <a href="#" class="btn btn--outline-inverse" onclick="showStarter();return false">
-            Найди свой вкус
+            Выбрать урбеч
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a href="#" class="link-underline" onclick="openModal();return false">
@@ -1117,7 +1063,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
         <div class="product__tags" id="p-tags"></div>
 
         <div class="product__price">
-          <div><span class="t-sm">Масса</span><strong id="p-mass">100 г</strong></div><div><span class="t-sm">Цена</span><strong id="p-price">675 ₽</strong></div>
+          <div><span class="t-sm" id="p-unit">Масса</span><strong id="p-mass">100 г</strong></div><div><span class="t-sm">Цена</span><strong id="p-price">675 ₽</strong></div>
         </div>
 
 
@@ -1132,8 +1078,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
-
-
+        <p class="order-note">Наличие и стоимость доставки уточним до оплаты.</p>
       </div>
     </div>
   </div>
@@ -1141,7 +1086,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 <section class="section section--inverse product-details"><div class="container"><p class="eyebrow">О продукте</p><h2 id="p-about-title"></h2><p id="p-about-text" class="product-details__intro"></p>        <div class="accordion" id="product-accordion-2">
           <div class="accordion__item">
             <button class="accordion__trigger" aria-expanded="false" onclick="toggleAccordion(this)">
-              Как подавать
+              Вкус и подача
               <span class="accordion__icon" aria-hidden="true">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
@@ -1173,8 +1118,11 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 <!-- ══════════ 7. О НАС ══════════ -->
 <!-- ══════════ 8. КОНТАКТЫ ══════════ -->
 <div class="page" id="page-contacts">
-<section class="contact-head container"><h1>На связи с вами</h1><p>Поможем выбрать урбеч, ответим на вопросы о заказе и обсудим поставки для вашего бизнеса. Напишите нам — начнём с того, что важно именно вам.</p></section>
-<div class="container" style="margin-bottom:32px"><button class="btn btn--outline" onclick="openModal()">Обсудить поставки →</button></div><section class="container contact-form-section" aria-label="Написать hyon"><div class="contact-form-box"><form class="form" id="contact-form" novalidate onsubmit="submitContact(event)">
+<section class="contact-head container">
+    <div><h1>На связи с вами</h1><p>Поможем подобрать вкус, уточним детали заказа или обсудим поставки для вашего проекта.</p><ul class="contact-methods"><li><a href="tel:+12345678900"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4h3l1.5 4-2 1.5a10 10 0 004 4L12 11.5 16 13v3a1 1 0 01-1 1A13 13 0 013 5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>+1 (234) 567 89 00</span></a></li><li><a href="mailto:hyon@mail.ru"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m3 5 7 5 7-5" stroke="currentColor" stroke-width="1.4"/></svg><span>hyon@mail.ru</span></a></li><li><button type="button" onclick="openContactTelegram()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-4 18-6-5-4 3v-6L3 11 21 3Zm0 0L7 13m4 3 6-8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>@hyon_tg</span></button></li><li><svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M10 5v5l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>09:00 – 21:00 (ежедневно)</span></li></ul><button class="btn btn--outline" onclick="openModal()">Обсудить поставки <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <!-- Photo: Kaboompics / Pexels — https://www.pexels.com/photo/person-spreading-peanut-butter-on-toast-6659874/ --><img class="contact-details__photo" src="contact-breakfast.jpg" alt="Приготовление тоста с ореховой пастой за завтраком" width="1400" height="933" loading="lazy">
+  </section>
+<section class="container contact-form-section" aria-label="Написать hyon"><div class="contact-form-box"><h2>Написать нам</h2><form class="form" id="contact-form" novalidate onsubmit="submitContact(event)">
           <div class="field" id="f-name">
             <label class="field__label" for="in-name">Ваше имя</label>
             <input class="field__input" type="text" id="in-name" placeholder="Как к вам обращаться" aria-describedby="msg-name">
@@ -1182,7 +1130,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
           </div>
           <div class="field" id="f-email">
             <label class="field__label" for="in-email">Email</label>
-            <input class="field__input" type="email" id="in-email" placeholder="my_business@mail.ru" aria-describedby="msg-email">
+            <input class="field__input" type="email" id="in-email" placeholder="name@example.com" aria-describedby="msg-email">
             <p class="field__msg" id="msg-email" hidden>Проверьте формат адреса</p>
           </div>
           <div class="field" id="f-phone"><label class="field__label" for="in-phone">Телефон <span class="optional">(необязательно)</span></label><input class="field__input" type="tel" id="in-phone" autocomplete="tel" placeholder="+7 (999) 123-45-67" aria-describedby="msg-phone"><p class="field__msg" id="msg-phone" hidden>Укажите телефон: от 10 до 15 цифр</p></div>
@@ -1216,7 +1164,6 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
           <button class="btn btn--outline" onclick="resetContact()">Написать ещё</button>
         </div>
 </div></section>
-<section class="container contact-details" aria-labelledby="contact-heading"><div class="contact-details__head"><p class="eyebrow">Контакты</p><h2 id="contact-heading">Выбери удобный способ связи</h2></div><div class="contact-details__grid"><div><h3>Напиши напрямую</h3><p class="contact-details__text">По вопросам состава, доставки и текущих заказов — свяжитесь с нами удобным способом. Если хотите представить hyon в своём магазине или добавить урбеч в меню, расскажите о вашем проекте: обсудим ассортимент и условия поставок.</p><ul class="contact-methods"><li><a href="tel:+12345678900"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4h3l1.5 4-2 1.5a10 10 0 004 4L12 11.5 16 13v3a1 1 0 01-1 1A13 13 0 013 5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>+1 (234) 567 89 00</span></a></li><li><a href="mailto:hyon@mail.ru"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m3 5 7 5 7-5" stroke="currentColor" stroke-width="1.4"/></svg><span>hyon@mail.ru</span></a></li><li><button type="button" onclick="openContactTelegram()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-4 18-6-5-4 3v-6L3 11 21 3Zm0 0L7 13m4 3 6-8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>@hyon_tg</span></button></li><li><svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M10 5v5l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>09:00 – 21:00 (ежедневно)</span></li></ul></div><!-- Photo: Kaboompics / Pexels — https://www.pexels.com/photo/person-spreading-peanut-butter-on-toast-6659874/ --><img class="contact-details__photo" src="contact-breakfast.jpg" alt="Приготовление тоста с ореховой пастой за завтраком" width="1400" height="933" loading="lazy"></div></section>
 <section class="section--inverse contact-cta"><div class="container cta"><h2>Познакомьтесь<br>с коллекцией <img src="logo.svg" alt="hyon" width="170" height="75"></h2><div class="cta__right"><p>Урбечи из семян и орехов, чистые вкусы и сочетания с добавками. Посмотрите ассортимент и составы — для домашнего заказа или будущей закупки.</p><a class="btn btn--outline-inverse" href="#catalog">Перейти в каталог <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
 </div>
 </main>
@@ -1343,110 +1290,110 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 const CATS = [
   {key:'urb',     label:'Урбеч'},
   {key:'honey',   label:'Мёд и сиропы'},
-  {key:'granola', label:'Гранола и смеси для завтрака'},
-  {key:'bread',   label:'Хлебцы и крекеры'},
+  {key:'granola', label:'Гранола'},
+  {key:'bread',   label:'Хлебцы'},
   {key:'oils',    label:'Масла'},
   {key:'nuts',    label:'Орехи и сухофрукты'}
 ];
 
 const PRODUCTS = [
   {id:1, cat:'urb', title:'Классический урбеч', sub:'Лён и абрикос', price:'675 ₽', mass:'100 г',
-   tags:['лён и абрикосы'], img:'urbech-classic.jpg',
-   desc:'Сдержанный вкус с характерной лёгкой горчинкой и густая, обволакивающая текстура. Добавьте ложку в тёплую кашу или соедините с мёдом — найдите своё сочетание для первого завтрака без спешки.',
+   tags:['лён', 'абрикос'], note:'Густая паста с фруктовой сладостью и лёгкой горчинкой.',
+   desc:'Густая льняная паста с лёгкой горчинкой и мягкой сладостью абрикоса. Попробуйте на тёплом тосте с ломтиками груши.',
    aboutTitle:'Знакомая основа. Фруктовый акцент.',
    aboutText:'В этом сочетании абрикос смягчает характерную льняную горчинку и добавляет фруктовые ноты. Урбеч можно использовать как готовую пасту или добавлять в любые блюда — начните с небольшой ложки и подберите пропорцию под свой вкус.',
-   bullets:['Основа: перемолотые семена льна.','Вкус: льняной, с абрикосовой сладостью.','Текстура: густая паста.','Подача: с тостами, кашей или йогуртом.']},
+   bullets:['Добавьте ложку в тёплую кашу.','Смешайте с йогуртом и кусочками абрикоса.']},
 
   {id:2, cat:'urb', title:'Миндальный урбеч', sub:'Лён и миндаль', price:'720 ₽', mass:'100 г',
-   tags:['лён и миндаль'], img:'urbech-almond.jpg',
+   tags:['лён', 'миндаль'], note:'Кремовая паста с тонким ореховым ароматом.',
    desc:'Тонкий аромат миндаля, мягкие ореховые ноты и деликатное послевкусие. Нанесите на тёплый тост, добавьте к груше или попробуйте отдельно, чтобы почувствовать все оттенки.',
    aboutTitle:'Мягкий орех. Деликатный аромат.',
    aboutText:'Миндаль раскрывается постепенно: сначала нежная ореховая нота, затем тонкое сладковатое послевкусие. Лён добавляет плотность и делает текстуру удобной для намазывания.',
-   bullets:['Основа: семена льна и миндаль.','Вкус: ореховый, с миндальным ароматом.','Текстура: однородная, кремовая.','Подача: с тостами, фруктами или отдельно.']},
+   bullets:['Намажьте тёплый тост и добавьте ломтики груши.','Попробуйте с запечённым яблоком.']},
 
   {id:3, cat:'urb', title:'Урбеч из кешью с какао', sub:'Кешью и какао', price:'890 ₽', mass:'100 г',
-   tags:['кешью и какао'], img:'urbech-cashew.jpg',
+   tags:['кешью', 'какао', 'финики'], note:'Бархатистая паста с финиковой сладостью.',
    desc:'Нежный кешью, выразительное какао и финиковая сладость. Для тостов, свежих ягод и той самой ложки удовольствия к послеобеденному кофе.',
    aboutTitle:'Насыщенный шоколадный вкус.',
    aboutText:'Кешью создаёт кремовую, бархатистую основу, а какао добавляет глубину. Небольшое количество фиников связывает вкусы без лишней сладости — получается паста, которую хочется есть ложкой.',
-   bullets:['Основа: орехи кешью.','Вкус: шоколадный, с финиковой сладостью.','Текстура: кремовая, бархатистая.','Подача: с тостами, ягодами или кофе.']},
+   bullets:['Нанесите тонким слоем на вафлю.','Добавьте свежую малину или клубнику.']},
 
   {id:4, cat:'urb', title:'Урбеч из льна без добавок', sub:'Чистый лён', price:'640 ₽', mass:'100 г',
-   tags:['лён'],
+   tags:['лён'], note:'Плотная зернистая паста с горчинкой.',
    desc:'Один ингредиент и ничего больше. Плотная паста с чистым льняным вкусом для тех, кто читает состав и не ищет лишнего.',
    aboutTitle:'Один ингредиент.',
    aboutText:'Семена льна, перемолотые без добавок и подсластителей. Такой урбеч служит основой: его можно сочетать с мёдом, ягодами или добавлять в выпечку.',
-   bullets:['Основа: только семена льна.','Вкус: чистый льняной, с горчинкой.','Текстура: плотная, зернистая.','Подача: как основа для своих сочетаний.']},
+   bullets:['Смешайте с мёдом по вкусу.','Добавьте в овсянку с ягодами.']},
 
   {id:5, cat:'urb', title:'Урбеч из кунжута', sub:'Кунжут и мёд', price:'760 ₽', mass:'100 г',
-   tags:['кунжут и мёд'],
+   tags:['кунжут', 'мёд'], note:'Мягкая сладость и тёплый ореховый аромат.',
    desc:'Тёплый ореховый аромат кунжута и мягкая сладость мёда. Хорош ложкой, в соусах и как дополнение к выпечке.',
    aboutTitle:'Кунжут и мёд.',
    aboutText:'Обжаренный кунжут даёт глубокий ореховый вкус, мёд делает текстуру пластичной. Паста подходит и для десертов, и для несладких блюд.',
-   bullets:['Основа: семена кунжута.','Вкус: ореховый, с медовой нотой.','Текстура: пластичная паста.','Подача: с выпечкой, в соусах.']},
+   bullets:['Подавайте с блинами или оладьями.','Добавьте немного пасты в соус к печёным овощам.']},
 
   {id:6, cat:'urb', title:'Урбеч из тыквенных семечек', sub:'Тыква и соль', price:'780 ₽', mass:'100 г',
-   tags:['тыква и соль'],
+   tags:['тыквенные семечки', 'соль'], note:'Густая несладкая паста с ореховой нотой.',
    desc:'Плотная паста из тыквенных семечек с щепоткой соли. Несладкий вкус, который хорошо работает в салатах и на тостах.',
    aboutTitle:'Несладкий и плотный.',
    aboutText:'Тыквенные семечки дают густую текстуру и мягкий вкус, соль подчёркивает ореховые ноты. Урбеч хорошо держится на хлебе и не растекается.',
-   bullets:['Основа: тыквенные семечки.','Вкус: ореховый, с солью.','Текстура: очень густая.','Подача: тосты, салаты, соусы.']},
+   bullets:['Попробуйте на ржаном хлебе с огурцом.','Разведите водой и лимонным соком для заправки.']},
 
   {id:7, cat:'honey', title:'Мёд разнотравье', sub:'Сбор с луговых трав', price:'590 ₽', mass:'250 г',
-   tags:['мёд'],
+   tags:['мёд'], note:'Жидкий мёд с нежным цветочным ароматом.',
    desc:'Мягкий мёд с лугового разнотравья: цветочный аромат, спокойная сладость и жидкая текстура.',
    aboutTitle:'Луговой сбор.',
    aboutText:'Собирается в сезон цветения луговых трав. Подходит к чаю, кашам и как дополнение к урбечу.',
-   bullets:['Основа: мёд разнотравье.','Вкус: цветочный, умеренно сладкий.','Текстура: жидкая.','Подача: к чаю и завтракам.']},
+   bullets:['Подавайте к чаю в отдельной пиале.','Полейте сырники перед подачей.']},
 
-  {id:8, cat:'honey', title:'Сироп топинамбура', sub:'Без сахара', price:'420 ₽', mass:'250 г',
-   tags:['топинамбур'],
+  {id:8, cat:'honey', title:'Сироп топинамбура', sub:'Из клубней топинамбура', price:'420 ₽', mass:'250 г',
+   tags:['топинамбур'], note:'Мягкая сладость с карамельной нотой.',
    desc:'Мягкий сироп с карамельной нотой. Замена сахару в кашах, выпечке и напитках.',
    aboutTitle:'Карамельная нота.',
    aboutText:'Получают из клубней топинамбура. Сладость спокойная, без выраженной горечи, хорошо работает в горячих блюдах.',
-   bullets:['Основа: сироп топинамбура.','Вкус: карамельный.','Текстура: жидкая.','Подача: каши, выпечка, напитки.']},
+   bullets:['Полейте готовую кашу.','Размешайте в тёплом напитке.']},
 
   {id:9, cat:'granola', title:'Гранола с орехами', sub:'Овёс и миндаль', price:'480 ₽', mass:'300 г',
-   tags:['овёс и миндаль'],
+   tags:['овсяные хлопья', 'миндаль', 'мёд'], note:'Хрустящие хлопья с лёгкой медовой сладостью.',
    desc:'Крупные хлопья, миндаль и немного мёда. Хрустит в йогурте и не размокает в молоке слишком быстро.',
    aboutTitle:'Крупная и хрустящая.',
    aboutText:'Овсяные хлопья запекаются с мёдом и орехами до плотной корочки. Без изюма и цукатов — только основа и орехи.',
-   bullets:['Основа: овсяные хлопья.','Вкус: ореховый, умеренно сладкий.','Текстура: хрустящая.','Подача: с йогуртом или молоком.']},
+   bullets:['Залейте прохладным молоком.','Посыпьте йогурт перед подачей, чтобы сохранить хруст.']},
 
   {id:10, cat:'granola', title:'Гранола с ягодами', sub:'Овёс и сушёные ягоды', price:'460 ₽', mass:'300 г',
-   tags:['овёс и ягоды'],
-   desc:'Та же основа, но с кислинкой сушёных ягод. Хорошо уравновешивает сладкий йогурт.',
+   tags:['овсяные хлопья', 'сушёные ягоды'], note:'Хрустящие хлопья с ягодной кислинкой.',
+   desc:'Овсяные хлопья с кислинкой сушёных ягод. Хорошо уравновешивает сладкий йогурт.',
    aboutTitle:'Кислинка ягод.',
    aboutText:'Ягоды добавляются после запекания, поэтому сохраняют вкус и не дают горечи. Смесь получается чуть более кислой, чем ореховая.',
-   bullets:['Основа: овсяные хлопья.','Вкус: ягодный, с кислинкой.','Текстура: хрустящая.','Подача: с йогуртом.']},
+   bullets:['Смешайте с густым йогуртом.','Для сладости добавьте ломтики спелого банана.']},
 
   {id:11, cat:'bread', title:'Хлебцы льняные', sub:'Тонкие, с семенами', price:'210 ₽', mass:'120 г',
-   tags:['лён'],
+   tags:['цельнозерновая мука', 'лён'], note:'Тонкие и плотные, с мягким зерновым вкусом.',
    desc:'Тонкие хлебцы с семенами льна. Держат форму под пастой и не крошатся в руке.',
    aboutTitle:'Тонкие и плотные.',
    aboutText:'Печётся из цельнозерновой муки с добавлением семян льна. Хорошая пара к урбечу — не ломаются при намазывании.',
-   bullets:['Основа: цельнозерновая мука.','Вкус: нейтральный, зерновой.','Текстура: тонкая, плотная.','Подача: с урбечом и паштетами.']},
+   bullets:['Намажьте тонкий слой паштета.','Добавьте кружочки свежего огурца.']},
 
   {id:12, cat:'oils', title:'Масло льняное', sub:'Холодный отжим', price:'540 ₽', mass:'250 мл',
-   tags:['лён'],
+   tags:['лён'], note:'Выраженный аромат семян и лёгкая горчинка.',
    desc:'Нерафинированное масло холодного отжима. Для салатов и каш, не для жарки.',
    aboutTitle:'Холодный отжим.',
    aboutText:'Масло сохраняет вкус и аромат семян. Хранить в холодильнике, использовать без нагрева.',
-   bullets:['Основа: семена льна.','Вкус: с лёгкой горчинкой.','Текстура: жидкая.','Подача: салаты, каши, без нагрева.']},
+   bullets:['Заправьте готовый салат.','Добавляйте в кашу после приготовления, без нагрева.']},
 
   {id:13, cat:'nuts', title:'Миндаль обжаренный', sub:'Без соли', price:'690 ₽', mass:'200 г',
-   tags:['миндаль'],
+   tags:['миндаль'], note:'Хрустящие орехи сухой обжарки без соли.',
    desc:'Целый миндаль сухой обжарки без соли и масла. Для перекуса и как дополнение к завтраку.',
    aboutTitle:'Сухая обжарка.',
    aboutText:'Обжаривается без масла, поэтому вкус остаётся чистым. Хорошо хранится в закрытой банке.',
-   bullets:['Основа: миндаль.','Вкус: ореховый, без соли.','Текстура: хрустящая.','Подача: перекус, завтрак.']},
+   bullets:['Подавайте целиком к чаю.','Порубите и посыпьте кашу перед подачей.']},
 
   {id:14, cat:'nuts', title:'Сухофрукты ассорти', sub:'Курага, финик, инжир', price:'520 ₽', mass:'200 г',
-   tags:['курага, финик, инжир'],
+   tags:['курага', 'финики', 'инжир'], note:'Мягкие плоды с естественной сладостью.',
    desc:'Три вида сухофруктов без сахарного сиропа. Мягкие, с естественной сладостью.',
    aboutTitle:'Без сиропа.',
    aboutText:'Курага, финик и инжир сушатся без добавления сахара. Подходят к чаю и как дополнение к урбечу.',
-   bullets:['Основа: курага, финик, инжир.','Вкус: естественно сладкий.','Текстура: мягкая.','Подача: к чаю и завтраку.']}
+   bullets:['Нарежьте мелко и добавьте к творогу.','Подавайте к чаю вместе с орехами.']}
 ];
 
 const $ = id => document.getElementById(id);
@@ -1455,8 +1402,6 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;'
 const byId = id => PRODUCTS.find(p => p.id === Number(id));
 const priceOf = p => Number(p.price.replace(/[^\d]/g,''));
 const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const palette = ['#edd0b6','#e8dfc9','#e5d7c9','#e4dfcd','#eee3c8','#dce0ca'];
-const ingredients = {1:['linen','apricot'],2:['linen','almond'],3:['cashew','cacao'],4:['linen'],5:[],6:[],7:[],8:[],9:['almond'],10:[],11:['linen'],12:['linen'],13:['almond'],14:['apricot']};
 let state = {cat:'all', query:'', currentProduct:1, qty:0, homeOffset:0};
 let cart = [];
 try {
@@ -1468,8 +1413,7 @@ try {
 let overlay = null, returnFocus = null, toastTimer, recipeIndex = 0;
 document.addEventListener('keydown',()=>document.documentElement.dataset.input='keyboard',true);
 document.addEventListener('pointerdown',()=>document.documentElement.dataset.input='pointer',true);
-function keepCounterFocus(root){
-  const active=document.activeElement;
+function keepCounterFocus(root,active){
   if(root?.contains(active)&&active.disabled){root.querySelector('button:not(:disabled)')?.focus({preventScroll:true});}
 }
 let formTimers = new Map();
@@ -1489,17 +1433,15 @@ function playMotion(el,frames,duration=180){
 function reveal(el,direction=0,duration=180){return playMotion(el,[{opacity:.25,transform:`translateX(${direction*10}px)`},{opacity:1,transform:'translateX(0)'}],duration);}
 function updateNumber(el,value){const next=String(value);if(el.textContent===next)return;el.textContent=next;reveal(el,0,130);}
 function stopMotions(){for(const animation of activeMotions.values())animation.cancel();activeMotions.clear();}
-let closingOverlay=null;
+let closingOverlay=null,closingAnimation=null;
 document.addEventListener('keydown',()=>{stopMotions();if(closingOverlay){closeOverlay(false);if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});}},true);
 motionPreference.addEventListener('change',()=>{if(motionPreference.matches){stopMotions();if(closingOverlay){closeOverlay(false);if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});}}});
 function successMotion(root){reveal(root,0,220);const mark=root.querySelector('.success-mark,.form-success__icon');playMotion(mark,[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],240);}
 
 
-function coverHTML(p) {
-  const icon = (ingredients[p.id] || [])[0];
-  return `<div class="cover" aria-hidden="true" style="--cover-bg:${palette[(p.id-1)%palette.length]}"><div class="cover__top"><img src="logo.svg" alt=""><span>Коллекция вкусов</span></div><div class="cover__center">${icon?`<img src="${icon}.svg" alt="">`:''}<strong>${escapeHTML(p.sub)}</strong></div><div class="cover__bottom"><span>${escapeHTML(p.mass)}</span><span>hyon / на каждый день</span></div></div>`;
+function mediaHTML(p) {
+  return `<div class="pack pack--${p.id}" role="img" aria-label="${escapeHTML(p.title)}"></div>`;
 }
-function mediaHTML(p) { return p.img ? `<img src="${p.img}" alt="${escapeHTML(p.title)}" loading="lazy" width="600" height="600">` : coverHTML(p); }
 function cardCartHTML(p){
  const qty=cart.find(item=>item.id===p.id)?.qty||0;
  return `<div class="card-cart" data-card-cart="${p.id}"><button class="btn btn--outline card-cart__add" ${qty?'hidden':''} onclick="addToCart(${p.id},1,this)" aria-label="В корзину: ${escapeHTML(p.title)}">В корзину ${arrow}</button><div class="card-cart__selected" ${qty?'':'hidden'}><div class="counter"><button class="counter__btn" data-card-minus ${qty===0?'disabled':''} onclick="changeCardCart(${p.id},-1)" aria-label="Уменьшить: ${escapeHTML(p.title)}">−</button><output class="counter__value" aria-label="Количество в корзине: ${escapeHTML(p.title)}">${qty}</output><button class="counter__btn" data-card-plus ${qty===99?'disabled':''} onclick="changeCardCart(${p.id},1)" aria-label="Увеличить: ${escapeHTML(p.title)}">+</button></div></div></div>`;
@@ -1514,7 +1456,7 @@ function syncCardCarts(){
   if(root.contains(active)&&!overlay){
     if(!qty&&active!==add)add.focus({preventScroll:true});
     else if(qty&&active===add)plus.focus({preventScroll:true});
-    else if(active.disabled)keepCounterFocus(root.querySelector('.counter'));
+    else if(active.disabled)keepCounterFocus(root.querySelector('.counter'),active);
   }
  });
 }
@@ -1524,19 +1466,35 @@ function changeCardCart(id,delta){
  if(item.qty===1){cart=cart.filter(x=>x.id!==id);saveCart();showToast('Товар удалён из корзины');return;}item.qty--;
  saveCart();showToast(`${byId(id).title}: ${item.qty} шт. в корзине`);
 }
-const tasteNotes={1:'Фруктовый акцент',2:'Мягкий ореховый вкус',3:'Насыщенное какао'};
 function cardHTML(p) {
-  return `<article class="card"><a class="card__media" href="#product/${p.id}" aria-label="Подробнее: ${escapeHTML(p.title)}">${mediaHTML(p)}</a><h3><a href="#product/${p.id}">${escapeHTML(p.title)}</a></h3><p class="card__desc">${escapeHTML(p.desc)}</p>${tasteNotes[p.id]?`<p class="t-sm" style="margin-top:12px;color:var(--text-muted)">${tasteNotes[p.id]}</p>`:''}<div class="card__meta">${(ingredients[p.id]||[]).map(x=>`<img src="${x}.svg" alt="" loading="lazy">`).join('')}<span>${escapeHTML(p.tags.join(', '))}</span></div><div class="card__purchase"><div class="card__price">${money(priceOf(p))}<span class="card__mass">${escapeHTML(p.mass)}</span></div>${cardCartHTML(p)}</div></article>`;
+  const name=p.cat==='urb'?p.sub:p.title;
+  return `<article class="card" data-product-id="${p.id}">
+    <a class="card__media" href="#product/${p.id}" aria-label="Подробнее: ${escapeHTML(name)}">${mediaHTML(p)}</a>
+    <h3><a href="#product/${p.id}">${escapeHTML(name)}</a></h3>
+    <p class="card__desc">${escapeHTML(p.note)}</p>
+    <div class="card__purchase"><div class="card__price">${money(priceOf(p))}<span class="card__mass">${escapeHTML(p.mass)}</span></div>${cardCartHTML(p)}</div>
+  </article>`;
 }
 function renderHome(){
   const featured=PRODUCTS.filter(p=>p.cat==='urb');
   $('home-grid').innerHTML=Array.from({length:3},(_,i)=>cardHTML(featured[(state.homeOffset+i)%featured.length])).join('');
 }
 function slideHome(delta){ state.homeOffset=(state.homeOffset+delta*3+6)%6;renderHome(); }
-function showStarter(){state.cat='starter';state.query='';$('search-input').value='';goTo('catalog');}
+function resetCatalog(category){
+  catalogReturn=null;state.cat=category;state.query='';$('search-input').value='';
+}
 function renderTabs(){
   $('tabs').innerHTML=[{key:'all',label:'Вся коллекция'},{key:'starter',label:'Для знакомства'},...CATS].map(c=>`<button class="tabs__item${c.key===state.cat?' is-active':''}" aria-pressed="${c.key===state.cat}" onclick="setCat('${c.key}')">${c.label}</button>`).join('');
-  const active=$('tabs').querySelector('.is-active'),indicator=document.createElement('span');indicator.className='tab-indicator';indicator.setAttribute('aria-hidden','true');$('tabs').append(indicator);indicator.style.cssText=`left:${active.offsetLeft}px;top:${active.offsetTop+active.offsetHeight-2}px;width:${active.offsetWidth}px`;
+  const indicator=document.createElement('span');
+  indicator.className='tab-indicator';indicator.setAttribute('aria-hidden','true');
+  $('tabs').append(indicator);alignTabs();
+}
+function alignTabs(){
+  const tabs=$('tabs'),tab=tabs.querySelector('.is-active');
+  if(!tab?.offsetWidth)return;
+  tabs.querySelector('.tab-indicator').style.cssText=`left:${tab.offsetLeft}px;top:${tab.offsetTop+tab.offsetHeight-2}px;width:${tab.offsetWidth}px`;
+  if(tab.offsetLeft<tabs.scrollLeft||tab.offsetLeft+tab.offsetWidth>tabs.scrollLeft+tabs.clientWidth)
+    tabs.scrollLeft=tab.offsetLeft-(tabs.clientWidth-tab.offsetWidth)/2;
 }
 function normalize(s){return s.toLocaleLowerCase('ru').replaceAll('ё','е').trim();}
 function filtered(){
@@ -1545,18 +1503,21 @@ function filtered(){
 }
 function renderCatalog(){
   renderTabs();
-  const list=filtered();$('taste-help').textContent=state.cat==='starter'?'Три разных характера: фруктовый акцент, мягкий миндаль и насыщенное какао. Начните с привычного вам вкуса.':'Выбирайте по вкусу: мягкий ореховый, фруктовый или насыщенный шоколадный. Подборка «Для знакомства» поможет начать.';
+  const list=filtered();
+  $('taste-help').hidden=state.cat!=='starter';
+  $('taste-help').textContent='Начните с фруктового, орехового или шоколадного вкуса.';
   $('catalog-grid').innerHTML=list.map(cardHTML).join('');
   $('catalog-empty').hidden=list.length>0;
   $('result-count').textContent=`Найдено товаров: ${list.length}`;
 }
 function setCat(key){
   if(state.cat===key)return;
-  const before=$('tabs').querySelector('.is-active')?.getBoundingClientRect();
+  const before=$('tabs').querySelector('.is-active');
+  const left=before.offsetLeft,width=before.offsetWidth;
   state.cat=key;renderCatalog();
   reveal($('catalog-grid'),0,180);
-  const indicator=$('tabs').querySelector('.tab-indicator'),after=$('tabs').querySelector('.is-active')?.getBoundingClientRect();
-  if(before&&after&&indicator)playMotion(indicator,[{transform:`translateX(${before.left-after.left}px) scaleX(${before.width/after.width})`},{transform:'translateX(0) scaleX(1)'}],200);
+  const indicator=$('tabs').querySelector('.tab-indicator'),after=$('tabs').querySelector('.is-active');
+  if(before&&after&&indicator)playMotion(indicator,[{transform:`translateX(${left-after.offsetLeft}px) scaleX(${width/after.offsetWidth})`},{transform:'translateX(0) scaleX(1)'}],200);
   const tab=[...$('tabs').children].find(b=>b.getAttribute('aria-pressed')==='true');
   tab?.focus({preventScroll:true});
 }
@@ -1575,12 +1536,27 @@ function goTo(name,id){
   closeOverlay(false);
   if(location.hash===hash)renderRoute();else location.hash=hash;
 }
+history.scrollRestoration='manual';
+let catalogReturn=null;
+function catalogPosition(){
+  const link=document.activeElement.closest('#catalog-grid a');
+  return {cat:state.cat,query:state.query,top:window.scrollY,href:link?.getAttribute('href'),media:link?.classList.contains('card__media')};
+}
+// Store the current history entry before the browser follows a page link.
+document.addEventListener('click',event=>{
+  if(location.hash==='#catalog'&&event.target.closest('a[href^="#"]:not([href="#catalog"])'))
+    history.replaceState({catalog:catalogPosition()},'');
+},true);
 function renderRoute(initial=false){
   let [name,id]=(location.hash.slice(1)||'home').split('/');
   if(name==='about'){name='info';history.replaceState(null,'','#info');}
   if(!['home','catalog','product','info','contacts'].includes(name))name='home';
   if(name==='product'&&!byId(id))name='catalog';
   closeOverlay(false);
+  if($('page-catalog').classList.contains('is-active')&&name==='product')catalogReturn=catalogPosition();
+  else if(name!=='product'&&name!=='catalog')catalogReturn=null;
+  const restore=name==='catalog'&&(history.state?.catalog||catalogReturn);
+  if(name==='catalog')catalogReturn=null;
   document.querySelectorAll('.page form').forEach(cancelSubmit);
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('is-active',el.id==='page-'+name));
   document.querySelectorAll('[data-nav]').forEach(a=>{
@@ -1588,19 +1564,27 @@ function renderRoute(initial=false){
     a.classList.toggle('is-active',active);
     if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  if(name==='catalog')renderCatalog();
+  if(name==='catalog'){
+    if(restore){state.cat=restore.cat;state.query=restore.query;}
+    $('search-input').value=state.query;renderCatalog();
+    history.replaceState(null,'');
+  }
   if(name==='product'){loadProduct(Number(id));renderRelated(Number(id));}
   const page=$('page-'+name), heading=page.querySelector('h1');
   document.title='hyon — '+(heading?.textContent||'Коллекция урбеча');
-  window.scrollTo({top:0,behavior:'instant'});
-  if(!initial&&heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+  window.scrollTo({top:restore?.top||0,behavior:'instant'});
+  if(!initial&&heading){
+    heading.tabIndex=-1;
+    const link=restore?.href&&[...$('catalog-grid').querySelectorAll(restore.media?'.card__media':'h3 a')].find(a=>a.getAttribute('href')===restore.href);
+    (link||heading).focus({preventScroll:true});
+  }
 }
 window.addEventListener('hashchange',()=>renderRoute());
 function scrollNext(){document.querySelector('#home-grid').closest('section').scrollIntoView({behavior:(document.documentElement.dataset.input==='keyboard'||matchMedia('(prefers-reduced-motion: reduce)').matches)?'instant':'smooth'});}
 function loadProduct(id){
   const p=byId(id);if(!p)return;
   state.currentProduct=id;state.qty=0;
-  const map={'crumb-current':p.title,'p-title':p.title,'p-sub':p.sub,'p-desc':p.desc,'p-mass':p.mass,'p-price':p.price,'p-about-title':p.aboutTitle,'p-about-text':p.aboutText,'p-composition':'Основные ингредиенты: '+p.tags.join(', ')+'.','p-cat':CATS.find(c=>c.key===p.cat).label};
+  const map={'crumb-current':p.title,'p-title':p.title,'p-sub':p.sub,'p-desc':p.desc,'p-unit':p.cat==='oils'?'Объём':'Масса','p-mass':p.mass,'p-price':p.price,'p-about-title':p.aboutTitle,'p-about-text':p.aboutText,'p-composition':'Основные ингредиенты: '+p.tags.join(', ')+'.','p-cat':CATS.find(c=>c.key===p.cat).label};
   Object.entries(map).forEach(([id,text])=>$(id).textContent=text);
   $('p-img').innerHTML=mediaHTML(p);
   $('p-tags').innerHTML=p.tags.map(t=>`<span class="badge">${escapeHTML(t)}</span>`).join('');
@@ -1609,7 +1593,9 @@ function loadProduct(id){
     item.classList.remove('is-open');item.querySelector('button').setAttribute('aria-expanded','false');
     const panel=item.querySelector('.accordion__panel');panel.style.maxHeight='0px';panel.inert=true;
   });
+  document.querySelector('.recipes').hidden=p.cat!=='urb';
   syncProductQty();recipeIndex=0;renderRecipe();
+  document.dispatchEvent(new CustomEvent('hyon:product',{detail:p}));
 }
 function renderRelated(id){const p=byId(id);const list=PRODUCTS.filter(x=>x.id!==id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,3);$('related-grid').innerHTML=list.map(cardHTML).join('');}
 function syncProductQty(){
@@ -1617,9 +1603,9 @@ function syncProductQty(){
  state.qty=item?.qty||0;
  document.querySelector('.product__actions>.btn').dataset.inCart=String(!!item);
  updateNumber($('p-qty'),state.qty);
- const buttons=document.querySelectorAll('.product__actions .counter__btn');
+ const buttons=document.querySelectorAll('.product__actions .counter__btn'),active=document.activeElement;
  buttons[0].disabled=state.qty===0;buttons[1].disabled=state.qty===99;
- keepCounterFocus(buttons[0].parentElement);
+ keepCounterFocus(buttons[0].parentElement,active);
  document.querySelector('.product__actions>.btn').textContent=item?'Перейти в корзину':'В корзину';
 }
 function changeQty(delta){
@@ -1640,13 +1626,16 @@ const RECIPES=[
   {title:'Ложка к любимому завтраку',text:'Добавьте немного урбеча в тёплую кашу или натуральный йогурт. Начните с чайной ложки и подберите пропорцию под свой вкус.',img:'process-texture.jpg',alt:'Ореховая паста после измельчения, крупный план'},
   {title:'В домашней заправке',text:'Смешайте несладкий урбеч с небольшим количеством воды и лимонного сока. Добавляйте жидкость понемногу до нужной густоты и подавайте к овощам.',img:'journal-3.jpg',alt:'Блюдо с овощами и заправкой'}
 ];
-function renderRecipe(){const r=RECIPES[recipeIndex];$('recipe-title').textContent=r.title;$('recipe-text').textContent=r.text;$('recipe-image').src=r.img;$('recipe-image').alt=r.alt;$('recipe-index').textContent=`${recipeIndex+1} / 3`;}
+function renderRecipe(){const savory=[4,6].includes(state.currentProduct);
+  const r=recipeIndex===2&&!savory
+    ? {title:'К фруктовой тарелке',text:'Нарежьте яблоко и грушу дольками. Положите немного урбеча в пиалу и обмакивайте в него фрукты.',img:'process-ready.jpg',alt:'Банка урбеча с ложкой'}
+    : RECIPES[recipeIndex];$('recipe-title').textContent=r.title;$('recipe-text').textContent=r.text;$('recipe-image').src=r.img;$('recipe-image').alt=r.alt;$('recipe-index').textContent=`${recipeIndex+1} / 3`;}
 function changeRecipe(delta){recipeIndex=(recipeIndex+delta+3)%3;renderRecipe();['recipe-image','recipe-title','recipe-text','recipe-index'].forEach(id=>reveal($(id),Math.sign(delta),220));}
 // Process photography: Pexels / Towfiqu barbhuiya (8817793), Roman Odintsov (5847240, 5149349).
 const PROCESS=[
- {title:'Всё начинается со вкуса',text:'У каждого ореха и семени свой характер: мягкая сладость, деликатная терпкость, насыщенное послевкусие. Наша работа начинается с ингредиентов — именно они определяют, каким будет урбеч в вашей ложке.',steps:[['Этап','выбор ингредиентов'],['Внимание','к вкусу'],['Результат','основа характера']],img:'process-ingredients.jpg',alt:'Разные орехи в керамических чашах'},
- {title:'Текстура имеет значение',text:'Помол раскрывает вкус семян и орехов и превращает их в густую пасту. Мы уделяем внимание её консистенции: тому, как урбеч тянется за ложкой, ложится на тост и ощущается с первого мгновения.',steps:[['Этап','помол'],['Внимание','к текстуре'],['Результат','густая паста']],img:'process-texture.jpg',alt:'Ореховая паста после измельчения, крупный план'},
- {title:'Готово стать частью вашего дня',text:'Мы создаём урбеч, который хочется не только попробовать, но и оставить на своей кухне. Для тёплых тостов, любимой каши, неожиданных сочетаний — и удовольствия найти что-то своё в привычном завтраке.',steps:[['Этап','готовый урбеч'],['Внимание','к каждой порции'],['Результат','ваше сочетание']],img:'process-ready.jpg',alt:'Готовая ореховая паста в стеклянной банке с ложкой'}
+ {title:'Орехи и семена',text:'Лён даёт лёгкую горчинку, миндаль добавляет сладость, а кешью делает пасту нежнее.',steps:[['Лён','горчинка'],['Миндаль','сладость'],['Кешью','нежность']],img:'process-ingredients.jpg',alt:'Орехи в керамических чашах'},
+ {title:'Как получается паста',text:'При помоле семена и орехи выделяют масло. Оно связывает мелкие частицы, и рассыпчатая крошка становится густой пастой.',steps:[['Сначала','крошка'],['При помоле','масло'],['В итоге','паста']],img:'process-texture.jpg',alt:'Ореховая паста крупным планом'},
+ {title:'Первая ложка',text:'Попробуйте урбеч отдельно, а затем добавьте к завтраку. Густую пасту удобно намазать на тост, кремовую — размешать в каше.',steps:[['К тосту','миндаль'],['К каше','абрикос'],['К ягодам','какао']],img:'process-ready.jpg',alt:'Ореховая паста в стеклянной банке с ложкой'}
 ];
 function initProcess(){document.querySelectorAll('.process').forEach(root=>{
   let index=0;
@@ -1666,7 +1655,16 @@ function toggleTape(button){
   button.querySelector('svg').innerHTML=paused?'<path d="m5 3 8 5-8 5V3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>':'<path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="1.5"/>';
 }
 
-function showToast(msg){$('toast-text').textContent=msg;$('toast').classList.add('is-visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('is-visible'),4000);}
+function hideToast(){
+  clearTimeout(toastTimer);
+  $('toast').classList.remove('is-visible');
+  $('toast').hidden=true;
+}
+function showToast(msg){
+  if(overlay)return;
+  $('toast').hidden=false;
+  $('toast-text').textContent=msg;$('toast').classList.add('is-visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('is-visible'),2000);
+}
 function saveCart(){try{localStorage.setItem('hyon-cart-v1',JSON.stringify(cart));}catch(_){}updateCartBadge();syncCardCarts();syncProductQty();}
 function cartCount(){return cart.reduce((n,item)=>n+item.qty,0);}
 function cartTotal(){return cart.reduce((n,item)=>n+priceOf(byId(item.id))*item.qty,0);}
@@ -1676,7 +1674,8 @@ function addToCart(id,qty,button){
   if(old>=99){showToast('В корзине уже 99 единиц этого товара');return;}
   const added=Math.min(qty,99-old);if(item)item.qty+=added;else cart.push({id,qty:added});
   saveCart();showToast(`${p.title} — добавлено: ${added} шт.`);
-  const trigger=document.querySelector('.cart-trigger');trigger.classList.remove('is-bumped');requestAnimationFrame(()=>trigger.classList.add('is-bumped'));
+  const trigger=document.querySelector('.cart-trigger');trigger.classList.remove('is-bumped');
+  if(canAnimate())requestAnimationFrame(()=>trigger.classList.add('is-bumped'));
   if(button&&!button.closest('[data-card-cart]')){const text=button.innerHTML;button.innerHTML='Добавлено';button.disabled=true;setTimeout(()=>{if(button.isConnected){button.innerHTML=text;button.disabled=false;}},650);}
 }
 function renderCart(focusKey){
@@ -1686,10 +1685,18 @@ function renderCart(focusKey){
   else $('cart-items').innerHTML=cart.map(item=>{const p=byId(item.id);return `<article class="cart-row" data-cart-id="${p.id}"><a class="cart-thumb" href="#product/${p.id}" aria-label="${escapeHTML(p.title)}">${mediaHTML(p)}</a><div><a class="cart-row__title" href="#product/${p.id}">${escapeHTML(p.title)}</a><p class="cart-row__meta">${p.mass} · ${money(priceOf(p))} / шт.</p><div class="cart-row__actions"><div class="counter"><button class="counter__btn" data-cart-focus="minus-${p.id}"  aria-label="Уменьшить: ${escapeHTML(p.title)}" onclick="changeCart(${p.id},-1)">−</button><span class="counter__value">${item.qty}</span><button class="counter__btn" data-cart-focus="plus-${p.id}" ${item.qty===99?'disabled':''} aria-label="Увеличить: ${escapeHTML(p.title)}" onclick="changeCart(${p.id},1)">+</button></div><span class="cart-row__sum">${money(priceOf(p)*item.qty)}</span></div><button class="remove-btn" data-cart-focus="remove-${p.id}" onclick="removeCart(${p.id})" aria-label="Удалить: ${escapeHTML(p.title)}">Удалить</button></div></article>`;}).join('');
   $('cart-items').querySelectorAll('[data-cart-id]').forEach(row=>{if(oldValues.has(row.dataset.cartId)&&oldValues.get(row.dataset.cartId)!==row.querySelector('.counter__value').textContent){reveal(row.querySelector('.counter__value'),0,130);reveal(row.querySelector('.cart-row__sum'),0,130);}});
   updateNumber($('cart-total'),money(cartTotal()));
-  if(focusKey){const focus=$('cart-items').querySelector(`[data-cart-focus="${focusKey}"]:not(:disabled)`);const row=$('cart-items').querySelector(`[data-cart-focus="${focusKey}"]`)?.closest('.cart-row');(focus||row?.querySelector('.counter__btn:not(:disabled)')||$('cart-dialog').querySelector('.modal__close')).focus({preventScroll:true});}
+  if(focusKey){
+    const button=$('cart-items').querySelector(`[data-cart-focus="${focusKey}"]`);
+    const focus=button?.disabled?button.closest('.cart-row').querySelector('.counter__btn:not(:disabled)'):button;
+    const target=focus||$('cart-dialog').querySelector('.modal__close');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
 }
-function changeCart(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;if(item.qty===1&&delta<0){removeCart(id);return;}item.qty=Math.max(1,Math.min(99,item.qty+delta));saveCart();renderCart((delta>0?'plus-':'minus-')+id);showToast(`В корзине: ${cartCount()} шт. · ${money(cartTotal())}`);}
-function removeCart(id){
+function changeCart(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;if(item.qty===1&&delta<0){removeCart(id,'minus');return;}item.qty=Math.max(1,Math.min(99,item.qty+delta));saveCart();renderCart((delta>0?'plus-':'minus-')+id);showToast(`В корзине: ${cartCount()} шт. · ${money(cartTotal())}`);}
+function removeCart(id,action='remove'){
+  const index=cart.findIndex(item=>item.id===id);
+  if(index<0)return;
   const rows=[...$('cart-items').querySelectorAll('[data-cart-id]')];
   const positions=new Map(rows.map(row=>[row.dataset.cartId,row.getBoundingClientRect().top]));
   const removed=rows.find(row=>Number(row.dataset.cartId)===id);
@@ -1700,7 +1707,9 @@ function removeCart(id){
     document.body.append(ghost);const animation=playMotion(ghost,[{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(14px)'}],140);
     if(animation)animation.finished.then(()=>ghost.remove(),()=>ghost.remove());else ghost.remove();
   }
-  cart=cart.filter(x=>x.id!==id);saveCart();renderCart(cart.length?'remove-'+cart[0].id:'empty');
+  cart.splice(index,1);saveCart();
+  const adjacent=cart[index]||cart[index-1];
+  renderCart(adjacent?action+'-'+adjacent.id:'empty');
   $('cart-items').querySelectorAll('[data-cart-id]').forEach(row=>{const offset=positions.get(row.dataset.cartId)-row.getBoundingClientRect().top;if(offset)playMotion(row,[{transform:`translateY(${offset}px)`},{transform:'translateY(0)'}],220);});
   if(!cart.length)reveal($('cart-items').firstElementChild,0,180);
   showToast('Товар удалён из корзины');
@@ -1708,8 +1717,11 @@ function removeCart(id){
 
 function setBackgroundInert(active){document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link').forEach(el=>el.inert=active);}
 function openOverlay(id,focusSelector){
+  hideToast();
   const previous=overlay?returnFocus:document.activeElement;
   closeOverlay(false);returnFocus=previous;overlay=$(id);overlay.classList.add('is-open');
+  const box=overlay.querySelector('.modal__box');
+  if(box)box.scrollTop=0;
   document.body.style.overflow='hidden';setBackgroundInert(true);
   document.querySelector('.header__burger').setAttribute('aria-expanded',String(id==='mobile-menu'));
   const target=focusSelector?overlay.querySelector(focusSelector):overlay.querySelector('button, input, a[href]');
@@ -1718,15 +1730,16 @@ function openOverlay(id,focusSelector){
 function closeOverlay(restore=true){
   if(!overlay)return;
   if(restore&&canAnimate()&&overlay.classList.contains('modal')&&!closingOverlay){
-    const old=overlay;closingOverlay=old;
+    const old=overlay;closingOverlay=old;old.inert=true;
     old.querySelectorAll('form').forEach(cancelSubmit);
     const box=old.querySelector('.modal__box'),scrim=old.querySelector('.modal__scrim');
     const animation=playMotion(box,[{opacity:1,transform:'none'},{opacity:old.classList.contains('drawer')?1:0,transform:old.classList.contains('drawer')?'translateX(100%)':'translateY(8px)'}],200);
     playMotion(scrim,[{opacity:1},{opacity:0}],180);
-    if(animation){animation.finished.then(()=>{if(closingOverlay===old){closingOverlay=null;closeOverlay(false);if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});}},()=>{});return;}
+    closingAnimation=animation;
+    if(animation){animation.finished.then(()=>{if(closingOverlay===old&&closingAnimation===animation){closingOverlay=null;closeOverlay(false);if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});}},()=>{});return;}
   }
-  closingOverlay=null;
-  const old=overlay;old.querySelectorAll('.modal__box,.modal__scrim').forEach(el=>activeMotions.get(el)?.cancel());old.classList.remove('is-open');overlay=null;
+  closingOverlay=null;closingAnimation=null;
+  const old=overlay;old.inert=false;old.querySelectorAll('.modal__box,.modal__scrim').forEach(el=>activeMotions.get(el)?.cancel());old.classList.remove('is-open');overlay=null;
   document.body.style.overflow='';setBackgroundInert(false);
   document.querySelector('.header__burger').setAttribute('aria-expanded','false');
   old.querySelectorAll('form').forEach(form=>cancelSubmit(form));
@@ -1749,7 +1762,8 @@ function startCheckout(){
   if(!cart.length)return;
   $('checkout-content').hidden=false;$('order-success').hidden=true;
   $('checkout-summary').innerHTML=cart.map(item=>`<div><span>${escapeHTML(byId(item.id).title)} × ${item.qty}</span><span>${money(priceOf(byId(item.id))*item.qty)}</span></div>`).join('')+`<div><strong>Итого</strong><strong>${money(cartTotal())}</strong></div>`;
-  openOverlay('checkout-dialog','#o-in-name');
+  $('checkout-title').tabIndex=-1;
+  openOverlay('checkout-dialog','#checkout-title');
 }
 function finishOrder(){goTo('catalog');}
 function openMessage(title,paragraphs){$('message-title').textContent=title;$('message-content').innerHTML=paragraphs.map(t=>`<p>${escapeHTML(t)}</p>`).join('');openOverlay('message-dialog');reveal($('message-content'),0,220);}
@@ -1793,10 +1807,11 @@ function submitCheckout(e){
   setFieldError('o-name','o-msg-name',!nameOK);setFieldError('o-phone','o-msg-phone',!phoneOK);const consent=consentValid('o-consent','o-msg-consent');
   if(!nameOK||!phoneOK||!consent){focusError(form);return;}
   const total=cartTotal(),count=cartCount();
-  simulateSubmit(form,()=>{form.reset();cart=[];saveCart();$('checkout-content').hidden=true;$('order-success').hidden=false;$('order-success-text').textContent=`Вы выбрали ${count} шт. на ${money(total)}. Заявка подготовлена. Менеджер подтвердит наличие, доставку и итоговую стоимость до оплаты.`;$('order-success').querySelector('h3').focus();successMotion($('order-success'));});
+  simulateSubmit(form,()=>{form.reset();cart=[];saveCart();$('checkout-content').hidden=true;$('order-success').hidden=false;$('order-success-text').textContent=`Вы выбрали ${count} шт. на ${money(total)}. Это демонстрация. Заявка не отправлена, оплата не проводилась.`;$('order-success').querySelector('h3').focus();successMotion($('order-success'));});
 }
 function clearErrors(form){form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));form.querySelectorAll('.field--error').forEach(el=>el.classList.remove('field--error'));form.querySelectorAll('.field__msg,.check__msg').forEach(el=>el.hidden=true);}
 document.querySelectorAll('form').forEach(form=>{
+  form.addEventListener('input',()=>cancelSubmit(form));
   form.querySelectorAll('input,textarea').forEach(input=>{
     if(input.type!=='checkbox')input.maxLength=input.tagName==='TEXTAREA'?1500:input.type==='tel'?30:120;
     input.addEventListener('input',()=>{
@@ -1823,18 +1838,25 @@ document.querySelectorAll('a[onclick]').forEach(a=>{
 });
 document.addEventListener('click',e=>{
   const link=e.target.closest('a[href]');
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(link?.matches('a[href="#catalog"]')&&!link.closest('.breadcrumb')){
+    resetCatalog(link.matches('.intro .btn,.header__cta,.mobile-menu__foot .btn,.cta__btns .btn')?'urb':'all');
+  }
   if(link&&link.getAttribute('href')===location.hash&&link.getAttribute('href').startsWith('#')){e.preventDefault();closeOverlay(false);renderRoute();}
 });
-document.querySelectorAll('.cta__btns .btn').forEach(a=>{if(a.textContent.includes('вкус')){a.href='#catalog';a.onclick=e=>{e.preventDefault();e.stopPropagation();showStarter();};}});
-document.querySelector('.tape__head a').onclick=e=>{e.preventDefault();openModal();};
+document.querySelectorAll('a[onclick*="showStarter"]').forEach(link=>{
+  link.href='#catalog';link.removeAttribute('onclick');
+});
 document.querySelectorAll('.post .card__link').forEach((a,index)=>{a.textContent='Читать историю';a.insertAdjacentHTML('beforeend',arrow);a.addEventListener('click',e=>{e.preventDefault();const stories=[['Время для завтрака','Тост с грушей, тёплая каша или йогурт с ягодами — попробуйте добавить немного урбеча в привычный завтрак. Начните с чайной ложки и найдите любимое сочетание.'],['От семени к пасте','При помоле орехи и семена выделяют собственное масло. Оно связывает мелкие частицы и создаёт характерную густую текстуру урбеча.'],['Попробуйте по-новому','Несладкий урбеч можно развести водой и лимонным соком до консистенции соуса. Добавляйте жидкость постепенно и пробуйте заправку перед подачей.']];openMessage(stories[index][0],[stories[index][1]]);});});
 document.querySelectorAll('.footer__socials a,.journal__head .sec-nav button').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openMessage(el.getAttribute('aria-label')||'Социальные сети',['В демонстрационном сайте эта ссылка показывает пример перехода. Адрес официальной страницы будет добавлен перед запуском.']);}));
 document.querySelectorAll('.footer__bottom a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openMessage(a.textContent,['Это демонстрационный сайт. Формы не передают ваши данные, заказ и оплата не выполняются. В браузере сохраняется только состав корзины.','Перед запуском магазина здесь будет опубликован соответствующий документ с реквизитами продавца и условиями.']);}));
 document.querySelectorAll('.accordion__panel').forEach((panel,i)=>{panel.id='accordion-panel-'+i;panel.inert=true;panel.previousElementSibling?.setAttribute('aria-controls',panel.id);});
 document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();$('main').focus();$('main').scrollIntoView({behavior:'instant'});});
-window.addEventListener('resize',()=>{const active=$('tabs').querySelector('.is-active'),indicator=$('tabs').querySelector('.tab-indicator');if(active&&indicator)indicator.style.cssText=`left:${active.offsetLeft}px;top:${active.offsetTop+active.offsetHeight-2}px;width:${active.offsetWidth}px`;});
+window.addEventListener('resize',alignTabs);
+document.fonts.ready.then(alignTabs);
 renderHome();renderCatalog();renderRecipe();initProcess();updateCartBadge();renderRoute(true);
 
 </script>
+<script src="gallery.js"></script>
 </body>
 </html>
