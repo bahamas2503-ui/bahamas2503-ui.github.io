@@ -1,0 +1,25 @@
+# Фильмы
+
+Год указан по первой премьере. Ссылки ведут на карточки фильмов и исходные постеры Кинопоиска. Права на изображения принадлежат их правообладателям.
+
+- f01.jpg — [Хамнет](https://www.kinopoisk.ru/film/5454868/), [постер](https://st.kp.yandex.net/images/film_big/5454868.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=73465374)
+- f02.jpg — [Увидеть всё](https://www.kinopoisk.ru/film/14001130/), [постер](https://st.kp.yandex.net/images/film_big/14001130.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=84163385)
+- f03.jpg — [Обсессия](https://www.kinopoisk.ru/film/10355286/), [постер](https://st.kp.yandex.net/images/film_big/10355286.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=81007522)
+- f04.jpg — [Выживут только любовники](https://www.kinopoisk.ru/film/565819/), [постер](https://st.kp.yandex.net/images/film_big/565819.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=34888850)
+- f05.jpg — [Закулисье реальности](https://www.kinopoisk.ru/film/5452841/), [постер](https://st.kp.yandex.net/images/film_big/5452841.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=72961634)
+- f06.jpg — [Гарри Поттер и философский камень](https://www.kinopoisk.ru/film/689/), [постер](https://st.kp.yandex.net/images/film_big/689.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=667361)
+- f07.jpg — [Гарри Поттер и Тайная комната](https://www.kinopoisk.ru/film/688/), [постер](https://st.kp.yandex.net/images/film_big/688.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=667368)
+- f08.jpg — [Гарри Поттер и узник Азкабана](https://www.kinopoisk.ru/film/322/), [постер](https://st.kp.yandex.net/images/film_big/322.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=667371)
+- f09.jpg — [Гарри Поттер и Кубок огня](https://www.kinopoisk.ru/film/8408/), [постер](https://st.kp.yandex.net/images/film_big/8408.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=667372)
+- f10.jpg — [Гарри Поттер и Орден Феникса](https://www.kinopoisk.ru/film/48356/), [постер](https://st.kp.yandex.net/images/film_big/48356.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=670407)
+- f11.jpg — [Гарри Поттер и Принц-полукровка](https://www.kinopoisk.ru/film/89515/), [постер](https://st.kp.yandex.net/images/film_big/89515.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=858575)
+- f12.jpg — [Гарри Поттер и Дары Смерти. Часть 1](https://www.kinopoisk.ru/film/276762/), [постер](https://st.kp.yandex.net/images/film_big/276762.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=9834441)
+- f13.jpg — [Гарри Поттер и Дары Смерти. Часть 2](https://www.kinopoisk.ru/film/407636/), [постер](https://st.kp.yandex.net/images/film_big/407636.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=31941988)
+- f14.jpg — [Тайный дневник Верити](https://www.kinopoisk.ru/film/6789621/), [постер](https://st.kp.yandex.net/images/film_big/6789621.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=69179021)
+- f15.jpg — [Легенда о Зелёном рыцаре](https://www.kinopoisk.ru/film/1209476/), [постер](https://st.kp.yandex.net/images/film_big/1209476.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=58977186)
+- f16.jpg — [Код 3](https://www.kinopoisk.ru/film/7859199/), [постер](https://st.kp.yandex.net/images/film_big/7859199.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=75302199)
+- f17.jpg — [Достать ножи](https://www.kinopoisk.ru/film/1188529/), [постер](https://st.kp.yandex.net/images/film_big/1188529.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=58400663)
+- f18.jpg — [Убийство в Восточном экспрессе](https://www.kinopoisk.ru/film/817969/), [постер](https://st.kp.yandex.net/images/film_big/817969.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=48645727)
+- f19.jpg — [Гран Торино](https://www.kinopoisk.ru/film/408410/), [постер](https://st.kp.yandex.net/images/film_big/408410.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=17016725)
+- f20.jpg — [Одиссея](https://www.kinopoisk.ru/film/6385370/), [постер](https://st.kp.yandex.net/images/film_big/6385370.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=78079604)
+- f21.jpg — [Ослеплённый желаниями](https://www.kinopoisk.ru/film/12330/), [постер](https://st.kp.yandex.net/images/film_big/12330.jpg), [сведения о фильме](https://en.wikipedia.org/?curid=1113205)

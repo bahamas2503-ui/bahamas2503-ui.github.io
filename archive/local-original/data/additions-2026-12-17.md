@@ -1,0 +1,16 @@
+# Пополнение архива 17 декабря 2026 года
+
+- [Надежда](https://www.kinopoisk.ru/film/5230825/), 2026 · На Хон-джин · [Обложка](https://st.kp.yandex.net/images/film_big/5230825.jpg)
+- [Удачи, веселья, не сдохни](https://www.kinopoisk.ru/film/463492/), 2025 · Гор Вербински · [Обложка](https://st.kp.yandex.net/images/film_big/463492.jpg)
+- [Земмельвейс](https://www.kinopoisk.ru/film/5069690/), 2023 · Лайош Кольтаи · [Обложка](https://st.kp.yandex.net/images/film_big/5069690.jpg)
+- [Майкл](https://www.kinopoisk.ru/film/5437614/), 2026 · Антуан Фукуа · [Обложка](https://st.kp.yandex.net/images/film_big/5437614.jpg)
+- [Давление](https://www.kinopoisk.ru/film/6606844/), 2026 · Энтони Марас · [Обложка](https://st.kp.yandex.net/images/film_big/6606844.jpg)
+- [Следствие ведут овечки](https://www.kinopoisk.ru/film/6447742/), 2026 · Кайл Балда · [Обложка](https://st.kp.yandex.net/images/film_big/6447742.jpg)
+- [Дьявол носит Prada 2](https://www.kinopoisk.ru/film/6373982/), 2026 · Дэвид Фрэнкел · [Обложка](https://st.kp.yandex.net/images/film_big/6373982.jpg)
+- [Вот это драма!](https://www.kinopoisk.ru/film/6530127/), 2026 · Кристоффер Боргли · [Обложка](https://st.kp.yandex.net/images/film_big/6530127.jpg)
+- [Миссис Уилсон](https://www.kinopoisk.ru/series/1046441/), 2018 · Ричард Лэкстон · [Обложка](https://st.kp.yandex.net/images/film_big/1046441.jpg)
+- [Одни из нас](https://www.kinopoisk.ru/series/839458/), 2023 · Крэйг Мэйзин, Нил Дракманн · [Обложка](https://st.kp.yandex.net/images/film_big/839458.jpg)
+- [Здесь была Бритт-Мари](https://www.litres.ru/book/fredrik-bakman/zdes-byla-britt-mari-34115682/), 2014 · Фредрик Бакман · [Обложка](https://cv3.litres.ru/pub/c/cover_415/34115682.jpg)
+- [Тени в раю](https://www.litres.ru/book/erih-mariya-remark/teni-v-rau-69379729/), 1971 · Эрих Мария Ремарк · [Обложка](https://cv3.litres.ru/pub/c/cover_415/69379729.jpg)
+- [Вегетарианка](https://www.litres.ru/book/gan-han/vegetarianka-27351684/), 2007 · Хан Ган · [Обложка](https://cv3.litres.ru/pub/c/cover_415/27351684.jpg)
+- [Плетёный муж](https://www.kinopoisk.ru/film/11095481/), 2026 · Алекс Хьюстон Фишер, Элинор Уилсон · [Обложка](https://st.kp.yandex.net/images/film_big/11095481.jpg)
