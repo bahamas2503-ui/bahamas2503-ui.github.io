@@ -1,0 +1,120 @@
+#page:has(> .share-layout) { padding: 0 }
+.share-layout {
+  overflow: clip;
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 28vw, 380px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.share-layout > :is(.panel-head, .panel-scroll, .panel-foot) {
+  grid-column: 2;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+}
+#sample {
+  grid-area: 1 / 1 / -1 / 2;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--gutter);
+  scrollbar-width: thin;
+}
+#sample .poster { animation: none }
+
+.share-item, button#switch-preview { display: none }
+.share-hint, .options small {
+  color: #555;
+  text-transform: none;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.share-layout .options { margin-top: 24px }
+.options label.panel-section {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 16px;
+  min-height: var(--row-height);
+  padding-block: 10px;
+}
+.options small {
+  display: block;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.options label:has(:checked) .panel-index {
+  background: black;
+  color: white;
+  border-color: black;
+}
+.options label:has(:disabled), .options input:disabled { cursor: default }
+#create { max-height: 50dvh; overflow: auto }
+#create > * { flex: none }
+#create input { text-transform: none; text-overflow: ellipsis }
+#create [role=status] { font-weight: bold }
+@media (prefers-reduced-motion: no-preference) {
+  .share-layout > :is(.panel-head, .panel-scroll, .panel-foot) { animation: drawer-in var(--drawer-time) var(--ease-drawer) }
+}
+@media (max-width: 749px) {
+  .share-layout { grid-template-columns: minmax(0, 1fr) }
+  .share-layout > :is(.panel-head, .panel-scroll, .panel-foot) { grid-column: 1; border: 0 }
+  .share-layout .panel-head h1 { font-size: clamp(18px, 5.6vw, 24px) }
+  .share-layout .panel-close, .share-layout:not(.show-preview) #sample,
+  .share-layout.show-preview .panel-scroll { display: none }
+  button#switch-preview { display: inline-flex; font-size: 12px }
+  #sample { grid-area: 2 / 1; padding-inline: 22px }
+  #sample .work { padding-block: 8px 24px }
+  .share-item { display: flex; align-items: center; gap: 16px; margin-bottom: 16px }
+  .share-item .poster { margin: 0; max-width: 44px; --poster-height: 66px; flex: none }
+  .share-layout .options { margin-top: 16px }
+}
+
+.share-notes { padding: 12px 0 16px; font-size: 14px; line-height: 1.45; text-transform: none }
+.share-notes > div { margin-top: 12px; border-left: 2px solid #ddd }
+.share-notes > div:has([aria-pressed=true]) { border-color: black; background: var(--paper) }
+.share-notes button[aria-pressed] {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  padding: 12px;
+  text-align: left;
+  white-space: normal;
+  text-transform: none;
+}
+.share-notes button[aria-pressed=false] svg { visibility: hidden }
+.share-notes b { font-size: 13px; font-variant-numeric: tabular-nums }
+.share-notes button > span { grid-column: 1 / -1; white-space: pre-wrap; overflow-wrap: anywhere }
+.share-notes button.under { padding-inline: 12px; text-transform: none; min-height: 44px }
+#create button:disabled { opacity: .5 }
+#create .create-label { display: flex; align-items: center; gap: 8px }
+#create .review-label { display: none }
+@media (max-width: 749px) {
+  .share-layout:not(.show-preview):has([value=thoughts]:checked) #create .create-label { display: none }
+  .share-layout:not(.show-preview):has([value=thoughts]:checked) #create .review-label { display: block }
+}
+
+.guest-error { margin: 12dvh auto; max-width: 360px; text-align: center; font-size: 16px; line-height: 1.5; text-transform: none }
+.guest-error button { margin-top: 16px; font-size: 13px }
+.work:not(:has(> .poster)) .info { margin-top: 0 }
+.work .info p, .work .note h2 { font-size: 14px; line-height: 1.45; text-transform: none; color: #555 }
+.work .info h1 { font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -.035em; line-height: 1.1 }
+.work .note p { margin-top: 8px }
+.work .recommendation { border-top: 1px solid; padding-top: 18px }
+.work .recommendation h2 { color: black }
+.work .recommendation p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45 }
+.work .score svg { max-width: 100% }
+.work .poster { --poster-height: min(25dvh, 48vw, 200px) }
+#sample, #page:has(> .work) { container-type: inline-size }
+@container (min-width: 660px) {
+  .work:has(> .poster) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(32px, 6cqi, 80px);
+    max-width: 1060px;
+    align-items: start;
+  }
+  .work:has(> .poster) .info, .work:has(> .poster) h1 { margin-top: 0; text-align: left }
+  .work:has(> .poster) .info p + h1 { margin-top: 8px }
+  .work:has(> .poster) .score { justify-content: flex-start }
+  .work .poster { --poster-height: min(68dvh, 580px); margin-block: 0 }
+}

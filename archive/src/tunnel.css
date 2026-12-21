@@ -1,0 +1,75 @@
+body:has(#login) #header { display: none }
+body:has(#login) main { inset: 0 }
+#page:has(#login) { padding: 0; background: #060606; color: white; isolation: isolate }
+.entrance {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 44px 24px;
+}
+.tunnel {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: #060606;
+}
+.tunnel canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .32s }
+.tunnel canvas.ready { opacity: 1 }
+.entrance .tunnel-toggle[hidden], .tunnel.fallback canvas { display: none }
+.tunnel.fallback { background: #060606 url('./entrance.webp') center / cover }
+@media (prefers-reduced-motion: reduce) { .tunnel canvas { transition: none } }
+.tunnel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 66% 68% at center, #060606 24%, rgb(6 6 6 / 96%) 34%, rgb(6 6 6 / 35%) 58%, transparent 85%);
+}
+#login {
+  position: relative;
+  width: min(100%, 300px);
+  display: grid;
+  gap: 20px;
+  color: #fff;
+  background: #060606;
+  box-shadow: 0 0 54px 30px #060606;
+}
+#login h1 { font: 700 26px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.06em; white-space: nowrap }
+#login .login-caption { text-align: center; margin-top: 10px; font-size: 11px; color: #bbb }
+#login input {
+  text-transform: none;
+  text-align: center;
+  color: white;
+  font-size: 16px;
+  border-color: #777;
+  border-width: 0 0 1px;
+  padding: 12px 0;
+  border-radius: 0;
+  color-scheme: dark;
+}
+#login input::placeholder { font-size: 12px; color: #bbb }
+#login input:focus { border-color: white }
+#login .primary { color: #000; background: #fff; height: 44px }
+#login [role=alert] { text-align: center; text-transform: none; line-height: 1.4 }
+.entrance .tunnel-toggle {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 20px;
+  width: 40px;
+  background: #060606bf;
+  border: 1px solid #ffffff73;
+  border-radius: 50%;
+  color: white;
+}
+.tunnel-toggle::before { content: ''; width: 10px; height: 12px; border-inline: 3px solid; box-sizing: border-box }
+.still .tunnel-toggle::before { border: 7px solid transparent; border-left: 11px solid; width: 0; height: 0; margin-right: -9px }
+@media (max-width: 680px) {
+  #login { width: min(100%, 244px); box-shadow: 0 0 28px 20px #060606 }
+  #login h1 { font-size: min(6vw, 21px) }
+  .entrance .tunnel-toggle { right: 12px }
+}
+
+#login h1 { text-align: center }

@@ -1,0 +1,132 @@
+.top-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 32%);
+  grid-template-rows: auto auto 1fr;
+  gap: 20px clamp(28px, 5vw, 100px);
+  max-width: 1540px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.top-heading { padding-top: clamp(16px, 4dvh, 60px) }
+.top-heading h1 {
+  margin-top: 10px;
+  text-align: left;
+  font-size: clamp(26px, 2.6vw, 48px);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.top-note {
+  display: block;
+  margin-top: 8px;
+  text-transform: none;
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #555;
+}
+.top-heading .top-note { margin-top: 16px }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+#top-view .top-actions button { min-width: 44px; min-height: 44px }
+#top-share { flex: 1 }
+.top-actions [role=alert] { width: 100%; text-transform: none }
+.top-stage {
+  --rank-width: 35%;
+  grid-area: 1 / 1 / 4 / 2;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  height: calc(100dvh - var(--bar));
+  padding-block: 12px;
+  overflow: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.top-work { margin-block: auto }
+.top-art {
+  --poster-height: min(52dvh, 660px, 48vw);
+  display: grid;
+  grid-template-columns: var(--rank-width) minmax(0, 1fr);
+  grid-template-rows: 100%;
+  align-items: start;
+  height: var(--poster-height);
+}
+.top-rank {
+  font-size: min(15vw, 24dvh, 248px);
+  line-height: .78;
+  font-weight: bold;
+  letter-spacing: -.09em;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.top-art .poster { height: 100%; margin: 0 auto; object-position: center top }
+.top-captions, .top-controls { margin-inline-start: var(--rank-width) }
+.top-captions { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start }
+.top-captions > div { grid-area: 1 / 1 }
+.top-captions > [aria-hidden=true] { visibility: hidden }
+.top-work h2 {
+  margin: clamp(12px, 3dvh, 32px) auto 8px;
+  max-width: 34ch;
+  font-size: clamp(20px, 2vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+.top-rating { display: inline-flex; gap: 5px; align-items: center; margin-top: 10px }
+.top-rating svg { width: 16px; height: 16px; fill: currentColor }
+.top-controls { display: flex; align-items: center; justify-content: center; gap: 12px }
+#top-view .top-controls button { width: 44px; min-height: 44px }
+.top-controls button:last-child svg { transform: rotate(180deg) }
+.top-controls [aria-disabled=true] { opacity: .3; cursor: default }
+.top-positions { list-style: none; padding: 0; margin: 0 }
+.top-positions li { border-top: 1px solid #ddd }
+#top-view .top-positions button {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 18px 8px;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.top-positions .top-note { font-weight: 400; font-size: 14px }
+.top-positions .top-note:empty { display: none }
+.top-positions button[aria-current] {
+  font-weight: bold;
+  background-color: var(--paper);
+  box-shadow: inset 2px 0 currentColor;
+}
+#top-membership { margin-top: 28px; overflow-wrap: anywhere }
+#top-membership h2 { font-size: 14px; margin-bottom: 8px }
+#top-membership small, #top-membership p { color: #555; text-transform: none; font-size: 12px }
+#top-membership small { white-space: nowrap; margin-left: 6px }
+#top-membership label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  gap: 16px;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+}
+#top-membership input { flex: none }
+#top-membership fieldset { margin: 16px 0; padding: 0; border: 0; min-width: 0 }
+#top-membership legend { padding: 0; font-weight: bold }
+#top-membership fieldset label { justify-content: start; gap: 10px }
+#top-membership fieldset p { margin-block: 14px }
+#top-membership fieldset button { width: auto; margin-right: 12px }
+#top-membership input[type=radio] { width: 18px; height: 18px; padding: 0; accent-color: black }
+
+@media (max-width: 760px), (max-height: 490px) {
+  #top-choose span { display: none }
+  .top-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 570px }
+  .top-stage { --rank-width: 38%; grid-area: auto; position: static; height: auto; padding-block: 8px 0; overflow: visible }
+  .top-art { --poster-height: min(41dvh, 72vw) }
+  .top-rank { font-size: min(31vw, 28dvh, 190px) }
+  .top-heading { padding-top: 6px }
+  .top-heading h1 { font-size: 24px }
+  .top-heading .top-note { margin-top: 10px }
+  .top-controls { margin-top: 8px }
+}

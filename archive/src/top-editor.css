@@ -1,0 +1,102 @@
+dialog.top-editor { width: min(460px, 100%) }
+.top-editor .panel-scroll { overflow-anchor: none }
+.top-editor #top-name { font-size: 20px; font-weight: bold; letter-spacing: -.025em }
+.top-editor :is(textarea, input[type=search]) { font-size: 16px; border-color: var(--line) }
+.top-editor :is(textarea, input)::placeholder { font-size: 12px }
+.top-editor #top-name::placeholder { font-size: inherit }
+.top-editor :is(textarea, input[type=search]):focus { border-color: black }
+.top-editor button:disabled { cursor: default }
+.rank-limit, .rank-summary, .rank-line, .rank-results label, .rank-source {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.rank-limit, .rank-summary { margin: 18px 0 }
+.rank-limit b, .rank-summary b { margin-right: auto; flex: none }
+.top-editor .rank-limit button { width: auto; flex: 1 1 0; min-width: 40px; padding-inline: 8px; border: 1px solid var(--line) }
+.rank-limit button[aria-pressed=true] { color: white; background: black; border-color: black }
+.top-editor .rank-limit input { flex: none; width: 52px; text-align: center; padding: 8px 0; font-size: 16px }
+.rank-source { justify-content: space-between }
+.rank-source input, .rank-results input { flex: none }
+.rank-results {
+  max-height: clamp(135px, 24dvh, 300px);
+  overflow: auto;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line);
+}
+.rank-results label { padding: 6px 0; border-top: 1px solid var(--paper) }
+.rank-results label:has(:disabled) { color: #777; cursor: default }
+.rank-results p { color: #666; padding: 14px 0; text-transform: none }
+.rank-results button, .top-editor .rank-fill { width: 100%; margin-block: 4px }
+.rank-cover {
+  flex: none;
+  width: 30px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
+.rank-cover img { width: 30px; height: 44px; object-fit: cover }
+.rank-title { flex: 1; min-width: 0; line-height: 1.25; font-weight: bold }
+.rank-title .keep { white-space: normal }
+.rank-title small { display: block; color: #555; font-size: 12px; text-transform: none; font-weight: 400; margin-top: 3px }
+.top-editor ol { padding: 0; margin: 0; list-style: none }
+.top-editor ol:empty::after { content: 'Выберите произведения для топа'; text-transform: none; color: #666 }
+.top-editor li { padding-top: 10px; background: white; border-top: 1px solid var(--line) }
+.rank-line { gap: 0 }
+.rank-line .rank-title { margin-inline: 8px 4px }
+.top-editor .rank-line button { width: 36px; flex: none }
+.rank-line button svg { width: 15px }
+.rank-line button:first-of-type svg { transform: rotate(-90deg) }
+.rank-line button:nth-of-type(2) svg { transform: rotate(90deg) }
+.rank-grip {
+  width: 36px;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 48px;
+  margin-left: -6px;
+  font-size: 16px;
+  font-weight: bold;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.rank-grip::after { content: ''; margin-top: 5px; width: 14px; height: 3px; border-block: 1px solid }
+.top-editor .lifted { position: relative; z-index: 1; box-shadow: 0 4px 16px #0002 }
+.lifted .rank-grip { cursor: grabbing }
+@media (prefers-reduced-motion: no-preference) {
+  .top-editor .sorting li:not(.lifted) { transition: transform 165ms var(--ease-out) }
+}
+.top-editor li summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 40px;
+  color: #555;
+  cursor: pointer;
+  list-style: none;
+}
+.top-editor li summary::-webkit-details-marker { display: none }
+.top-editor li summary svg { width: 14px }
+.top-editor li details[open] summary svg { transform: rotate(45deg) }
+.top-editor li:has(textarea:not(:placeholder-shown)) summary { font-weight: bold; color: black }
+.top-editor .panel-foot span { margin-left: auto }
+.top-editor [role=alert] { color: #96251d; text-transform: none; max-height: 14dvh; overflow: auto }
+@media (max-width: 380px) {
+  .top-editor .panel-head h1 { font-size: 20px }
+  .rank-limit { gap: 4px }
+  .top-editor .rank-limit button { padding-inline: 3px }
+}
+@media (max-width: 480px), (pointer: coarse) {
+  .rank-line { margin-right: -10px }
+  .rank-grip { width: 44px; margin-left: -10px }
+  .top-editor .rank-line button, .top-editor .rank-limit button, .top-editor .panel-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .top-editor li summary, .top-editor li button, .top-editor .rank-fill, .rank-results button { min-height: 44px }
+}

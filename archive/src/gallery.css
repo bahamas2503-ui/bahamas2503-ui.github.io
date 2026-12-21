@@ -1,0 +1,781 @@
+:root { --gallery-panel-width: clamp(292px, 28vw, 380px) }
+.gallery {
+  --heading-axis: 32px;
+  --line: #d7d7d7;
+  --ease: cubic-bezier(.19,1,.22,1);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gallery-panel-width);
+}
+.gallery-stage, .gallery-track {
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+  overflow: clip;
+}
+.gallery-stage:has(.collection-summary[open]) {
+  overflow: visible;
+  z-index: 1;
+}
+.gallery-track {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: -3px;
+}
+.gallery button.gallery-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.5);
+  transform-origin: 50% 100%;
+  transition: none;
+  box-shadow: 0 10px 24px -11px #0003, 0 2px 6px #0001;
+}
+.gallery-card::before {
+  content: '';
+  position: absolute;
+  inset: 98% -6% -4%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #0006, #0000 70%);
+  filter: blur(5px);
+}
+.gallery-card > * {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--paper);
+}
+.gallery-card .blank {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-wrap: balance;
+  place-items: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: clamp(11px, var(--size) * .13, 1rem);
+  line-height: 1.3;
+  padding: 8%;
+  overflow: hidden;
+}
+.gallery-expanded .gallery-card[aria-current=true] .blank { color: transparent }
+.gallery-expanded .gallery-track { cursor: zoom-out }
+.gallery-expanded :is(.gallery-card, .gallery-controls, .collection-head),
+.gallery-expanded :is(.gallery-controls, .collection-head) * { pointer-events: none }
+.gallery-expanded .gallery-card[aria-current=false],
+.gallery-expanded .collection-head, .gallery-expanded .gallery-controls { opacity: 0 !important }
+.gallery-controls {
+  position: absolute;
+  bottom: clamp(12px, 3.5vh, 36px);
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 18px);
+}
+.gallery-controls > button { position: relative; width: 44px; height: 44px; flex: none }
+.gallery-controls > button::before {
+  content: '';
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.55);
+}
+@media (hover: hover) {
+  .gallery-controls > button:hover::before { opacity: .25; transform: scale(1) }
+}
+.gallery-next svg, .gallery-open svg { transform: rotate(180deg) }
+.gallery-play[aria-pressed=true] path:first-child, .gallery-play[aria-pressed=false] path:last-child { display: none }
+.gallery-segments { display: flex; flex: 1; min-width: 0; gap: 6px }
+.gallery-controls button.gallery-segment {
+  flex: 0 1 44px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  color: #676767;
+  position: relative;
+}
+.gallery-controls .gallery-segment[aria-current=true] { flex-basis: 200px; color: black }
+.gallery-segment span { overflow: hidden; text-overflow: ellipsis; line-height: 12px }
+.gallery-segment b { font-weight: 400; margin-left: 5px }
+.gallery-segment[aria-current=false] b { display: none }
+.gallery-segment i, .gallery-segment::before {
+  display: block;
+  background: #ddd;
+  height: 2px;
+  width: 100%;
+}
+.gallery-segment::before { content: ''; position: absolute; top: calc(50% - 11px) }
+.gallery-segment i { position: relative; transform-origin: left }
+.gallery-segment.is-past i { background: #999 }
+.gallery-segment[aria-current=true] i { background: black }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-info .gallery-info, .gallery.is-editing .gallery-info {
+    animation: drawer-in var(--work-enter) var(--ease-out);
+  }
+  .slide-info .gallery.is-editing .gallery-info { animation-name: edit-in }
+}
+@keyframes edit-in { from { transform: translateX(100%) } }
+.gallery-info {
+  --pad: clamp(20px, 2.2vw, 32px);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  padding-block: 0 max(24px, 3.5vh);
+}
+.gallery-reading {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  position: relative;
+  padding: clamp(16px, 4vh, 46px) var(--pad) 24px;
+}
+.gallery-credit {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.gallery-rating { display: flex; align-items: center; gap: 8px; margin-left: auto; white-space: nowrap }
+.gallery-rating svg { width: 16px; height: 16px }
+.gallery-rating.rated svg { fill: currentColor }
+.gallery-rating button:not(.archive-card) { transition: none }
+.gallery-rating > button:not(.archive-card) {
+  min-height: 44px;
+  min-width: 48px;
+  justify-content: flex-end;
+  padding-inline: 5px;
+  margin: -13px -5px -13px 0;
+  gap: 5px;
+  text-transform: none;
+  text-underline-offset: 4px;
+  text-decoration-color: #aaa;
+}
+.gallery-rating:not(.rated) > button, .gallery-rating > button:focus-visible { text-decoration-line: underline }
+.rating-error { overflow-wrap: anywhere; max-height: 45dvh; overflow: auto; text-transform: none }
+.gallery-rating > button[aria-busy] { opacity: .5; cursor: wait }
+.rating-picker {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(250px, 100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: white;
+  color: black;
+  box-shadow: 0 8px 26px #0002;
+  transform-origin: top right;
+  font-size: 15px;
+}
+.rating-picker:popover-open { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px }
+.rating-picker button:not(.archive-card) { min-height: 44px; text-transform: none }
+.rating-confirm { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px }
+.rating-confirm p { grid-column: 1 / -1; margin: 6px 0 10px; text-align: center; font-size: 15px; line-height: 1.4; text-transform: none; text-wrap: balance }
+.rating-confirm [data-cancel] { border: 1px solid var(--line) }
+.rating-confirm [data-confirm] { background: black; color: white }
+.rating-picker button[data-rating=""] { grid-column: 1 / -1; border-top: 1px solid var(--line); font-size: 13px }
+.rating-picker button:disabled { cursor: default }
+.rating-picker button[aria-pressed=true] { color: white; background: black }
+@media (hover: hover) and (pointer: fine) {
+  .gallery-rating > button:hover { text-decoration-line: underline }
+  .rating-picker button[aria-pressed=false]:hover { background: var(--paper) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.keyboard) .rating-picker.animate:popover-open { animation: rating-in 150ms var(--ease-out) }
+  body:not(.keyboard) .gallery-rating button:active:enabled { transform: scale(.97) }
+}
+@keyframes rating-in { from { opacity: 0; transform: scale(.97) } }
+.gallery-info h2 {
+  margin: 20px 0 12px;
+  font-size: clamp(23px, 2vw, 30px);
+  letter-spacing: -.035em;
+  line-height: 1.06;
+}
+.gallery-creator, .gallery-genres { margin-top: 6px; font-size: 15px; line-height: 1.45 }
+.gallery-credit, .gallery-creator, .gallery-genres, .gallery-date, .gallery-reading #list .row {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.gallery-genres { color: #474747 }
+.gallery-date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 16px;
+  color: #666;
+  font-size: 13px;
+}
+.gallery-date time { color: #111 }
+.gallery-row { border-top: 1px solid var(--line) }
+.gallery-row:first-of-type { margin-top: clamp(24px, 6vh, 60px) }
+.gallery-row:last-of-type { border-bottom: 1px solid var(--line) }
+.gallery-row summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  cursor: pointer;
+  column-gap: 16px;
+  min-height: clamp(48px, 8vh, 76px);
+}
+.gallery-row summary small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  grid-column: 2 / -1;
+  text-transform: none;
+  color: #555;
+  line-height: 1.4;
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.gallery-row[open] small { display: none }
+.gallery-row summary:has(small) { grid-template-rows: clamp(48px, 8vh, 76px) }
+.gallery-row summary::-webkit-details-marker { display: none }
+.gallery-row summary > span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #666;
+  border: 1px solid var(--line);
+  padding: 5px;
+  border-radius: 50%;
+  min-width: 28px;
+  text-align: center;
+}
+.gallery-row summary svg { margin-left: auto; width: 16px }
+.gallery-row[open] svg { transform: rotate(45deg) }
+.gallery-row[open] summary > span { color: white; background: black; border-color: black }
+.gallery-row p { white-space: pre-wrap; text-transform: none; line-height: 1.55; font-size: 16px; padding-bottom: 24px }
+.gallery-info button.gallery-action {
+  font-size: 13px;
+  flex: none;
+  margin: 16px var(--pad) 0;
+  min-height: 52px;
+}
+
+.gallery-caption span:empty { display: none }
+.gallery-reading #list h3 { font: inherit; font-weight: bold; margin: 22px 0 4px }
+.gallery-reading #list .row { font-size: 13px; color: #555; border-bottom: 1px solid var(--line) }
+.gallery-reading #list button { color: #000 }
+.gallery-expanded .gallery-reading {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+.gallery-expanded .gallery-reading > * { flex: none }
+.gallery-footer {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 12px;
+}
+.gallery-info button.gallery-action,
+.gallery-info .gallery-tools button {
+  justify-content: flex-start;
+  text-align: left;
+  padding-inline: var(--action-pad, 12px);
+  gap: 8px;
+  font-size: 12px;
+  white-space: normal;
+}
+.gallery-info :is(.gallery-action, .gallery-tools) svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+#editor #delete {
+  color: #555;
+  width: 100%;
+  margin: 24px 0 0;
+  min-height: 48px;
+  border-top: 1px solid var(--line);
+}
+#add-to-collection strong { margin-left: auto; font-variant-numeric: tabular-nums }
+#add-to-collection:has(strong:not([hidden])) svg { fill: currentColor }
+.gallery-tools {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  margin-bottom: 14px;
+}
+@container (max-width: 290px) {
+  .gallery-info .gallery-tools button { padding-inline-end: 5px; gap: 5px }
+}
+.gallery-tools::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 20px;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+@media (min-width: 750px) and (max-width: 1150px), (min-width: 500px) and (max-width: 749px) and (max-height: 480px) {
+  .gallery-info { --action-pad: 8px }
+}
+.gallery-info .gallery-tools button { min-height: clamp(48px, 7vh, 60px) }
+#delete-dialog { overflow-wrap: anywhere }
+#delete-dialog p { line-height: 1.5; text-transform: none; margin: 16px 0 }
+#delete-dialog h2 { font-size: 17px; line-height: 1.25; margin: 0 }
+/* Align the first line of metadata with the caption and close control in two-column layouts. */
+@media (min-width: 750px), (min-width: 500px) and (max-height: 480px) {
+  .gallery-expanded .gallery-credit { line-height: 18px }
+}
+.gallery-zoom { position: absolute; inset: 0; pointer-events: none }
+.gallery-caption {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: absolute;
+  top: var(--heading-axis);
+  transform: translateY(-50%);
+  left: var(--gutter);
+  right: calc(60px + var(--gutter));
+  line-height: 1.1;
+}
+.gallery-caption span { flex: none; white-space: nowrap; color: #666; letter-spacing: .08em }
+.gallery-caption b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px }
+.has-sidebar-space .gallery-caption {
+  right: auto;
+  max-width: calc(var(--side-space) - var(--gutter) - 24px);
+}
+.gallery button.gallery-close {
+  position: absolute;
+  top: var(--heading-axis);
+  transform: translateY(-50%);
+  right: var(--gutter);
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+/* The header and poster share one axis. Keep the track below the header
+   so zoom and the return flight still use the same poster coordinates. */
+#page:has(.gallery-expanded), #collection-view.returning:has(.gallery-expanded) {
+  top: calc(-1 * var(--bar));
+}
+#collection-view .gallery-expanded { top: var(--bar) }
+.gallery-expanded .gallery-stage { overflow: visible }
+.gallery-expanded button.gallery-close { top: calc(var(--bar) / -2) }
+.gallery.is-editing .gallery-close { display: none }
+body:has(#page .gallery-expanded) #header:has(#back) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  width: calc(100% - var(--gallery-panel-width));
+  background: transparent;
+  pointer-events: none;
+}
+body:has(#page .gallery-expanded) #header :is(#back, .brand) { pointer-events: auto }
+@media (min-width: 750px), (min-width: 500px) and (max-height: 480px) {
+  .gallery-expanded .gallery-info { margin-top: calc(-1 * var(--bar)) }
+  .gallery-expanded .gallery-reading { padding-top: calc(var(--bar) / 2 - 9px) }
+}
+@media (max-width: 749px) {
+  :root { --gallery-panel-width: 0px }
+}
+@media (max-width: 749px) and (max-height: 480px) and (min-width: 500px) {
+  :root { --gallery-panel-width: max(42%, 270px) }
+  body:has(#page .gallery-expanded) .brand { font-size: clamp(12px, 2.4vw, 18px) }
+  @media (max-width: 540px) {
+    body:has(#page .gallery-expanded) #header:has(#back) { padding-inline: 4px }
+    .gallery-expanded button.gallery-close { right: 4px }
+  }
+}
+/* Only the area outside the poster dismisses the enlarged work. */
+.gallery-zoom::before { content: '' }
+.gallery-zoom::before, .gallery button.gallery-add-cover {
+  position: absolute;
+  top: calc(50% + var(--poster-offset));
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--zoom);
+  height: calc(var(--zoom) * 1.5);
+  pointer-events: auto;
+}
+.gallery button.gallery-add-cover {
+  flex-direction: column;
+  white-space: normal;
+  padding-inline: 4px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.gallery-add-cover svg {
+  width: clamp(22px, calc(var(--zoom) * .2), 68px);
+  height: auto;
+  stroke-width: 1.2;
+}
+.gallery-add-cover span { text-decoration: underline; text-underline-offset: 3px }
+.gallery.is-editing .gallery-add-cover { display: none }
+.gallery-track.dragging, .gallery-track.dragging button { cursor: grabbing }
+
+@media (min-width: 750px) and (max-height: 740px) {
+  .gallery { --heading-axis: 24px }
+  .gallery-expanded .gallery-reading h2 { margin-top: 12px }
+  .gallery-expanded .gallery-row:first-of-type { margin-top: 18px }
+  .gallery-expanded .gallery-row summary { min-height: 44px }
+  .gallery-expanded .gallery-row summary:has(small) { grid-template-rows: 44px }
+  .gallery-tools { margin-bottom: 4px }
+}
+@media (max-width: 749px) {
+  .gallery { grid-template-columns: minmax(0,1fr); grid-template-rows: 54% 46% }
+  .gallery-info {
+    --pad: 18px;
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding-block: 0 max(14px, env(safe-area-inset-bottom));
+  }
+  .gallery-reading { padding-block: 14px }
+  .gallery-expanded:not(.is-editing) { --full-stage: clamp(38%, 100% - 315px, 48%); grid-template-rows: var(--full-stage) 1fr }
+  .gallery-info .gallery-tools { margin-bottom: 4px }
+  .gallery-info .gallery-tools button { min-height: 44px }
+  .gallery-info h2 { font-size: 19px; margin: 8px 0 }
+  .gallery-row:first-of-type { margin-top: 14px }
+  .gallery-row summary { min-height: 44px }
+  .gallery-row summary:has(small) { grid-template-rows: 44px }
+  .gallery-row summary small { -webkit-line-clamp: 1; margin-bottom: 10px }
+  .gallery-info button.gallery-action { min-height: 44px; margin-top: 8px }
+  .gallery-controls { bottom: 4px; gap: 4px }
+}
+@media (max-width: 749px) and (max-height: 480px) and (min-width: 500px) {
+  .gallery { grid-template-columns: minmax(0,1fr) 42%; grid-template-rows: 100% }
+  .gallery.gallery-expanded { grid-template-columns: minmax(0,1fr) var(--gallery-panel-width); grid-template-rows: 100% }
+  .gallery-info { border-top: none; border-left: 1px solid var(--line) }
+}
+@media (max-height: 550px) {
+  .gallery-controls { bottom: 0 }
+  .gallery-reading { padding-block: 10px }
+  .gallery-info { padding-bottom: 10px }
+  .gallery-info button.gallery-action { min-height: 40px; margin-top: 6px }
+  .gallery { --heading-axis: 24px }
+}
+
+.archive-cover.in-transit { visibility: hidden }
+:is(.gathering, .returning) :is(.gallery-track, .gallery-stage) { overflow: visible }
+:is(.gathering, .returning) .gallery-stage { z-index: 1 }
+.returning { pointer-events: none }
+@keyframes gallery-rise {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px) }
+}
+@keyframes gallery-fade { from { opacity: 0 } }
+@keyframes gallery-sweep {
+  from { transform: translateX(-130%) skewX(-12deg); opacity: 0 }
+  18% { opacity: 1 }
+  to { transform: translateX(330%) skewX(-12deg); opacity: 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-credit, .gallery-info h2, .gallery-creator, .gallery-genres, .gallery-date { animation: gallery-rise .22s var(--ease) backwards }
+  .gallery-row { animation: gallery-rise .22s var(--ease) calc(var(--i) * .025s) backwards }
+  .gallery-controls, .collection-head { transition: opacity .22s var(--ease) .05s }
+  .gallery-expanded button.gallery-card[aria-current=false], .gallery-expanded .gallery-controls,
+  .gallery-expanded .collection-head { transition: opacity .35s }
+  .gallery-row summary > span { transition: color .24s, background-color .24s, border-color .24s }
+  .gallery-row summary svg { transition: transform .24s }
+  .gallery-caption, .gallery-close { animation: gallery-fade .22s .05s backwards }
+  .gallery-controls > button::before { transition: transform .2s var(--ease), opacity .2s }
+  .gallery-controls > button svg { transition: transform .22s cubic-bezier(.2,1.6,.4,1) }
+  @media (hover: hover) {
+    .gallery-prev:hover svg { transform: translateX(-4px) }
+    .gallery-next:hover svg { transform: translateX(4px) rotate(180deg) }
+  }
+  .gallery-controls button.gallery-segment { transition: flex-basis .26s cubic-bezier(.2,1.25,.3,1), color .3s }
+  .gallery-sweep {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    width: 42%;
+    z-index: 1550;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, #fff4 42%, #fff9 50%, #fff4 58%, transparent);
+    mix-blend-mode: soft-light;
+    animation: gallery-sweep .3s cubic-bezier(.4,0,.2,1);
+  }
+}
+
+/* The same related works follow the notes on smaller screens. */
+.related {
+  --thumb: 54px;
+  margin-block: 14px 20px;
+}
+.gallery-zoom .related {
+  overscroll-behavior: contain;
+  --thumb: min(clamp(52px, 8vh, 82px), calc(var(--side-space) * .22));
+  max-height: calc(100% - var(--heading-axis) - 48px);
+  overflow: auto;
+  scrollbar-width: thin;
+  position: absolute;
+  pointer-events: auto;
+  top: calc(var(--heading-axis) - 8px);
+  left: var(--gutter);
+  width: min(292px, calc(var(--side-space) - var(--gutter) - 24px));
+  margin: 0;
+}
+.gallery-caption:not([hidden]) ~ .related { top: calc(var(--heading-axis) + 32px) }
+.related h3 { margin: 0 0 16px; font-size: 12px; line-height: 16px; letter-spacing: .015em }
+.gallery button.related-item {
+  display: grid;
+  grid-template-columns: var(--thumb) minmax(0, 1fr);
+  width: 100%;
+  gap: clamp(12px, 1.1vw, 20px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(12px, 1.7vh, 20px);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.related-cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  background: var(--paper);
+  position: relative;
+  color: #777;
+}
+.related-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.related-text { display: grid; gap: 5px }
+.related-item:focus-visible { outline-offset: -2px }
+.related-text small { font-size: 10px; letter-spacing: .05em; color: #666 }
+.related-text b { font-size: 12px; line-height: 1.25 }
+.related-text > span { font-size: 12px; line-height: 1.3; color: #666; text-transform: none }
+.related-text b, .related-text > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.related-text > span { -webkit-line-clamp: 2 }
+@media (hover: hover) {
+  .gallery button.related-item:hover { opacity: 1 }
+  .related-item:hover b { text-decoration: underline; text-underline-offset: 3px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .related-cover { transition: transform .42s var(--ease) }
+  .related-item:is(:hover, :focus-visible) .related-cover { transform: translateY(-4px) }
+  .gallery-zoom .related { animation: gallery-rise .24s var(--ease) .04s backwards }
+}
+
+/* Collection view switch and work index */
+.gallery .collection-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 8px;
+}
+.gallery .collection-title { grid-area: 1 / 1 }
+.gallery .collection-summary { grid-area: 2 / 1 }
+.gallery-mode, .gallery button.gallery-exit {
+  grid-row: 1 / 3;
+  align-self: start;
+  pointer-events: auto;
+  background: white;
+}
+.gallery button.gallery-exit {
+  grid-column: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.gallery-mode {
+  grid-column: 2;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 4px;
+}
+.gallery-mode button[data-mode] {
+  border-radius: 20px;
+  min-height: 34px;
+  padding: 0 12px;
+  gap: 6px;
+  color: #555;
+  font-size: 11px;
+}
+.gallery-mode button[aria-pressed=true] { color: white; background: black; opacity: 1 }
+.gallery.is-list:not(.gallery-expanded) .gallery-info { padding-block: 0 }
+.gallery-list {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 8px var(--pad) max(20px, env(safe-area-inset-bottom));
+}
+.gallery-list button[data-entry-id] {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 14px;
+  padding-block: clamp(12px, 1.8vh, 20px);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  outline-offset: -2px;
+}
+.gallery-list button:first-child { border-top: 0 }
+.gallery-list button:last-child { border-bottom: 1px solid var(--line) }
+.gallery-list button > span {
+  grid-row: span 2;
+  min-width: 28px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #666;
+}
+.gallery-list small { font-size: 10px; letter-spacing: .05em; color: #666 }
+.gallery-list b { font-weight: 400 }
+.gallery-list [aria-current=true] > span { background: black; color: white; border-color: black }
+.gallery-list [aria-current=true] b { font-weight: 700 }
+.is-list:not(.gallery-expanded) .gallery-track {
+  clip-path: inset(var(--row-top) 0 0 0);
+}
+.is-list:not(.gallery-expanded) .gallery-card { cursor: zoom-in }
+.is-list:not(.gallery-expanded) .gallery-card::before,
+.is-list:not(.gallery-expanded) .gallery-card::after {
+  content: '';
+  position: absolute;
+  inset: -14px auto auto -14px;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px white);
+  background: linear-gradient(black,black) center / 100% 1.5px no-repeat,
+              linear-gradient(black,black) center / 1.5px 100% no-repeat;
+  transform: skewY(-20.5deg);
+}
+.is-list:not(.gallery-expanded) .gallery-card::after { inset: auto -14px -14px auto }
+.gallery-card .lift-hit { display: none }
+.in-row.is-lifted .lift-hit {
+  display: block;
+  position: absolute;
+  inset: min(0px, var(--hit-y)) min(0px, -1 * var(--hit-x))
+         min(0px, -1 * var(--hit-y)) min(0px, var(--hit-x));
+  width: auto;
+  height: auto;
+  background: transparent;
+  pointer-events: auto;
+}
+.gallery .gallery-card.in-row:hover { opacity: 1 }
+.gallery .in-row:is(.is-lifted,:focus-visible)::before,
+.gallery .in-row:is(.is-lifted,:focus-visible)::after { opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-mode button[data-mode], .gallery-list button > span { transition: color .2s, background-color .2s }
+  .gallery-list { animation: gallery-rise .36s var(--ease) backwards }
+  .gallery-card.in-row::before, .gallery-card.in-row::after { transition: opacity .14s ease-out }
+}
+@media (max-width: 960px), (max-height: 550px) {
+  .gallery-mode, .gallery button.gallery-exit { grid-row: 1; align-self: center }
+  .gallery .collection-title { align-self: center }
+  .gallery .collection-summary { grid-column: 1 / -1 }
+  .gallery-mode button[data-mode] { min-height: 44px; font-size: 11px; padding: 0 8px }
+  .gallery-mode svg { display: none }
+  .gallery-list button[data-entry-id] { gap: 2px 8px; padding-block: 10px; font-size: 11px }
+  .gallery-list button > span { min-width: 24px; padding: 3px; font-size: 11px }
+}
+@media (min-width: 750px) and (max-height: 550px) {
+  .gallery-mode, .gallery button.gallery-exit { grid-row: 1 / 3 }
+  .gallery .collection-summary { grid-column: 1 }
+}
+@media (max-width: 499px), (max-width: 749px) and (max-height: 480px) {
+  .gallery-mode { padding: 2px }
+  .gallery-mode button[data-mode] { padding: 0 7px }
+}
+
+@media (max-width: 499px) {
+  .gallery-mode button[data-mode] { font-size: 11px; padding-inline: 9px }
+  .gallery .collection-title {
+    font-size: clamp(16px, 4.8vw, 21px);
+    line-height: 1.12;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+  .gallery .collection-summary summary { min-height: 30px }
+  .gallery-list button[data-entry-id] { gap: 4px 12px; padding-block: 14px; font-size: 14px }
+  .gallery-list button > span { min-width: 28px; padding: 4px; font-size: 11px }
+  .gallery-list small { font-size: 12px }
+  .gallery-info h2 { font-size: 22px; line-height: 1.12; margin: 12px 0 }
+  .gallery-info .gallery-tools { margin-bottom: 10px }
+  .gallery-info .gallery-tools button, .gallery-info button.gallery-action {
+    font-size: clamp(12px, 3.4vw, 13px);
+    min-height: 52px;
+  }
+  .gallery-info button.gallery-action { margin-top: 12px }
+  .gallery-row summary, .gallery-row summary:has(small) { min-height: 52px; grid-template-rows: 52px }
+  .gallery-row summary small { font-size: 14px; margin-bottom: 14px }
+  .gallery-row summary > span { font-size: 11px; line-height: 16px }
+  .gallery button.gallery-add-cover { font-size: 12px }
+  .gallery-expanded:not(.is-editing) { --full-stage: clamp(33%, 100% - 400px, 43%) }
+}
+@media (max-width: 749px) {
+  .gallery .in-row[aria-current=true]::before,
+  .gallery .in-row[aria-current=true]::after { opacity: 1 }
+}
+
+.single-work .gallery-card canvas {
+  position: absolute;
+  inset: 0;
+}
+.single-work :is(.gallery-credit, .gallery-info h2, .gallery-creator, .gallery-genres, .gallery-date,
+  .gallery-row, .gallery-caption, .gallery-close, .gallery-zoom .related) {
+  animation: none;
+}
+.transfer-paper { position: absolute; inset: 0; background: white; pointer-events: none }
+
+.thought-label { font-weight: inherit }
+.thought-label i { font-style: normal; color: #555; margin-left: 6px; font-size: 13px }
+body:has(#notes-panel[open]) #gallery-row-1 summary > span { color: white; background: black; border-color: black }
+
+@media (max-width: 499px), (max-width: 749px) and (min-height: 481px) {
+  .gallery-expanded:not(.is-editing) {
+    --compact-stage: min(33%, clamp(162px, 23%, 240px));
+    grid-template-rows: max(var(--compact-stage), var(--full-stage) - var(--poster-saving, 0px)) 1fr;
+  }
+  .gallery-expanded:not(.is-editing):has(.gallery-caption[hidden]) {
+    --full-stage: clamp(29%, 100% - 450px, 37%);
+  }
+  .gallery-expanded:not(.is-editing):has(.gallery-row[open]) {
+    grid-template-rows: var(--compact-stage) 1fr;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.keyboard) .gallery-expanded:not(.is-editing, .changing-view) {
+      transition: grid-template-rows var(--drawer-time) var(--ease-drawer);
+    }
+  }
+}
+.keyboard .gallery :is(.gallery-info, .gallery-reading > *, .gallery-caption, .gallery-close, .related) {
+  animation: none;
+}

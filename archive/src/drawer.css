@@ -1,0 +1,255 @@
+#edit-panel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  container-type: inline-size;
+}
+#edit-panel h2 { margin: 0; font: inherit; letter-spacing: inherit; animation: none }
+#edit-panel #duplicate-heading { font-weight: 700 }
+#edit-panel .panel-head h1 { font-size: clamp(18px, 5cqi, 22px) }
+#edit-panel .panel-foot { gap: 4px }
+#edit-panel #send { min-height: 40px }
+@container (max-width: 399px) {
+  #edit-panel .type-options { gap: 4px }
+  #edit-panel .type-options label { flex: 0 1 32px }
+  #edit-panel .type-options label:has(:checked) { flex-grow: 1 }
+  #edit-panel .type-options label:hover:not(:has(:checked)) > svg { opacity: 1; transform: none }
+  #edit-panel .type-options label:hover:not(:has(:checked)) .type-name { opacity: 0 }
+}
+@container (max-width: 319px) {
+  #edit-panel .type-options label { flex-basis: 30px }
+  #edit-panel .type-options input:checked ~ .type-name svg { margin-right: 3px }
+  #edit-panel #editor .art { column-gap: 8px }
+}
+#editor .panel-scroll { display: block }
+#editor .art {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 12px 16px;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  margin: 12px 0 0;
+}
+#editor #chosen { width: 40px; height: 40px; position: relative; background: transparent; container-type: size }
+@media (max-width: 749px) {
+  #edit-panel #editor .art { grid-template-columns: 54px 1fr auto; column-gap: 10px }
+  #edit-panel #chosen { width: 54px; height: 81px }
+}
+#editor #chosen img { --poster-height: 100cqh }
+#editor #chosen .blank { width: 100%; height: 100%; background: transparent }
+#editor #chosen:has(.blank) { outline: 1px dashed #c9c9c9; outline-offset: -1px }
+#editor #chosen:has(.blank)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --line: linear-gradient(#999,#999);
+  background: var(--line) center / 13px 1px no-repeat, var(--line) center / 1px 13px no-repeat;
+  pointer-events: none;
+}
+#editor .art-label { display: grid; justify-items: start; gap: 4px }
+#editor .art-label p { color: #717171; text-transform: none }
+#editor #remove { width: auto; min-height: 20px; color: #555 }
+#editor #remove:not([hidden]) + p { display: none }
+#editor #upload {
+  width: auto;
+  gap: 7px;
+}
+#editor #upload svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5 }
+#editor #upload-status { grid-column: 1 / -1; text-transform: none }
+.title-entry { display: grid; margin-bottom: 16px; min-width: 0 }
+.title-entry::after { content: attr(data-text) ' '; visibility: hidden; white-space: pre-wrap }
+#editor #title, .title-entry::after {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  resize: none;
+  overflow: hidden;
+  padding: 6px 0 10px;
+  font: 700 clamp(21px, 2vw, 25px)/1.15 Helvetica, Arial, sans-serif;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #ddd;
+}
+#editor #title:focus { border-color: black }
+#editor #title[aria-invalid=true] { border-color: #96251d }
+#editor #title-error:empty { display: none }
+#editor #title::placeholder { color: #929292 }
+#editor #cover-status { margin: 16px 0 0; color: #666; text-transform: none }
+#editor #choices { margin: 8px -4px 0 }
+#editor #choices:empty { display: none }
+#editor #choices button { flex-basis: 48px; min-width: 0; height: 72px }
+#editor #choices img { --poster-height: 72px }
+#editor #type { border: 0; padding: 0; margin: 0; min-width: 0 }
+#editor #type legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+#editor .type-options { margin-top: 0 }
+#editor .progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 12px;
+  font-size: 11px;
+  letter-spacing: .045em;
+  color: #666;
+}
+#editor .progress-heading h2 { font-weight: 400 }
+#editor .progress-count { font-variant-numeric: tabular-nums }
+#editor .step-body { padding: 0 0 8px 44px }
+#editor .step-body > :is(input,textarea) {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 4px 0 10px;
+  border-bottom: 1px solid #ccc;
+}
+#editor .step-body :is(input,textarea):focus { border-color: #111 }
+#editor .step-body :is(input,textarea)::placeholder { text-transform: none; color: #717171 }
+#editor .step-next { display: flex; width: auto; min-height: 36px; margin: 4px 0 0 auto; font-size: 11px }
+#editor .step-next::after { content: '→'; font-size: 16px }
+#editor [data-field=activityDate] .step-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding-left: 0;
+  font-variant-numeric: tabular-nums;
+}
+#editor .date-picker { grid-column: 1 / -1; container-type: inline-size; padding-bottom: 6px }
+#editor .calendar-nav { border-top: 0; padding-block: 0 6px }
+#editor #calendar-days button {
+  min-height: 34px;
+  height: clamp(34px, 4.5dvh, 42px);
+  padding: 0;
+  font-size: 13px;
+}
+#editor #calendar-months { padding-block: 0 6px; border-bottom: none }
+#editor #calendar-months button { height: clamp(40px, 5.6dvh, 52px) }
+#editor .date-actions { display: flex; gap: 12px; align-items: center; font-size: 11px }
+#editor #chosen-day { color: #555; text-transform: none; font-size: 12px }
+#editor #clear-date { min-height: 36px; width: auto; font-size: 10px }
+#editor [data-field=activityDate] .step-next { margin-top: 0 }
+@container (max-width: 299px) {
+  #editor #calendar-month { font-size: 13px }
+  #editor #calendar-year { width: 42px; margin-left: 2px }
+  #editor #calendar-prev, #editor #calendar-next { width: 30px }
+  #editor .calendar-today { margin-right: 0 }
+  #editor #calendar-months button { font-size: 10px }
+}
+@media (max-height: 620px) {
+  #editor:has([data-field=activityDate][open]) .panel-scroll { scroll-padding-block: 0 }
+  #editor:has([data-field=activityDate][open]) .panel-foot { padding-block: 8px max(8px, env(safe-area-inset-bottom)) }
+  #editor [data-field=activityDate] .step-body { padding-bottom: 0 }
+  #editor .calendar-nav, #editor .date-picker { padding-bottom: 0 }
+  #editor .calendar-week { padding-block: 1px }
+}
+#editor #rating-field { display: flex; flex-direction: column; margin-top: 12px }
+#editor .rating-heading { order: 1; min-height: 28px; color: #666; font-size: 11px }
+#editor .stars svg { width: min(80%, 24px) }
+#editor #clear-rating { min-height: 28px; font-size: 11px }
+#editor #rating-label { display: none }
+#editor [role=alert]:not(:empty) { margin-bottom: 16px; text-transform: none }
+@media (max-width: 480px) {
+  #editor .step-body > :is(input,textarea) { font-size: 16px }
+  #editor .progress-heading, #editor .step-next, #editor .rating-heading, #editor #clear-rating { font-size: 12px }
+  #edit-panel #send { min-height: 46px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step[open] .step-body, #editor #chosen img { animation: step-in .2s ease-out }
+}
+@keyframes step-in { from { opacity: 0; transform: translateY(-4px) } }
+.type-options {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  --ease: cubic-bezier(.22,.75,.22,1);
+}
+.fields .type-options label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: .1 1 36px;
+  min-width: 0;
+  height: 44px;
+  overflow: hidden;
+  font-weight: 400;
+  box-shadow: inset 0 0 0 1px #ccc;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.type-options input[type=radio] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.type-options label > svg, .type-name {
+  position: absolute;
+  pointer-events: none;
+}
+.type-name {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+.type-name svg { width: 0; height: 16px }
+.type-name path { stroke-dasharray: 1; stroke-dashoffset: 1 }
+.type-options label:has(:checked) {
+  flex-grow: 1;
+  background: #000;
+  box-shadow: none;
+  color: #fff;
+}
+.type-options input:checked + svg { opacity: 0; transform: scale(.7) }
+.type-options input:checked ~ .type-name { opacity: 1 }
+.type-options input:checked ~ .type-name svg { width: 16px; margin-right: 6px }
+.type-options input:checked ~ .type-name path { stroke-dashoffset: 0 }
+@media (hover: hover) and (min-width: 432px) {
+  .type-options label:hover:not(:has(:checked)) {
+    flex-grow: .85;
+    box-shadow: inset 0 0 0 1px black;
+  }
+  .type-options label:hover > svg { opacity: 0; transform: scale(.7) }
+  .type-options label:hover .type-name { opacity: 1 }
+}
+@media (max-width: 431px) {
+  .type-options { gap: 5px }
+  .fields .type-options label { flex-grow: 0 }
+  .fields .type-options label:has(:checked) { flex-grow: 1 }
+}
+@media (max-width: 359px) {
+  .type-options { gap: 3px }
+  .fields .type-options label { flex-basis: 38px }
+  .type-options input:checked ~ .type-name svg { margin-right: 3px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .type-options label {
+    transition: flex-grow .32s var(--ease), background-color .18s, color .18s, box-shadow .18s;
+  }
+  .type-options label > svg { transition: opacity .12s, transform .2s var(--ease) }
+  .type-name { transition: opacity .09s }
+  .type-options input:checked ~ .type-name { transition: opacity .16s .09s }
+  .type-name svg { transition: width .22s var(--ease), margin .22s var(--ease) }
+  .type-options input:checked ~ .type-name path { transition: stroke-dashoffset .2s .1s }
+  @media (hover: hover) and (min-width: 432px) {
+    .type-options label:hover .type-name { transition: opacity .16s .09s }
+  }
+}
+
+#editor .step-error {
+  margin-top: 8px;
+  color: #96251d;
+  font-size: 13px;
+  text-transform: none;
+}
+#editor .step-error:not(:empty) + .step-next::after { content: '×' }
+#editor .step-body [aria-invalid=true] { border-color: #96251d }
+#draft-dialog { padding: 28px 24px 12px; border: 1px solid #ddd; text-align: left }
+#draft-dialog h2 { font-size: 20px; letter-spacing: -.03em; line-height: 1.15 }
+#draft-dialog p { margin: 12px 0 24px; text-transform: none; font-size: 14px; line-height: 1.4; color: #555 }
+#draft-dialog button { min-height: 48px; font-size: 12px; white-space: normal }
+#draft-dialog #discard-draft { border-top: 1px solid #ddd; color: #666 }

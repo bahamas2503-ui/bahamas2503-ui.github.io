@@ -1,0 +1,50 @@
+<style>
+  .unavailable {
+    position: fixed;
+    inset: 0;
+    overflow: auto;
+    background: white;
+    color: black;
+    text-align: center;
+    font: 400 14px/1.5 Helvetica, Arial, sans-serif;
+    text-transform: none;
+    --bar: 80px;
+  }
+  .unavailable header {
+    display: grid;
+    place-items: center;
+    height: var(--bar);
+    font: 700 22px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: -.065em;
+    -webkit-text-stroke: .45px;
+    text-transform: uppercase;
+  }
+  .unavailable section {
+    display: grid;
+    align-content: center;
+    min-height: calc(100dvh - 2 * var(--bar));
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  .unavailable h1 {
+    margin: 0 0 12px;
+    font: 700 22px/1.1 Helvetica, Arial, sans-serif;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+  }
+  .unavailable p { margin: 0; color: #555; text-wrap: balance }
+  @media (max-width: 800px) {
+    .unavailable { --bar: 64px }
+    .unavailable header { font-size: clamp(14px, 4vw, 19px); -webkit-text-stroke: .25px }
+  }
+  @media (max-width: 375px) {
+    .unavailable header { font-size: 13px }
+  }
+</style>
+<div class="unavailable">
+  <header>Культурный архив</header>
+  <section role="alert">
+    <h1>Ссылка недоступна</h1>
+    <p>Попросите отправителя прислать новую&nbsp;ссылку.</p>
+  </section>
+</div>

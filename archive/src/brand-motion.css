@@ -1,0 +1,36 @@
+@media (prefers-reduced-motion: no-preference) {
+  :is(.brand, #login h1):has(> .brand-wave) {
+    position: relative;
+    color: transparent;
+  }
+  .brand-wave {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    perspective: 800px;
+    text-align: left;
+  }
+  .brand-wave > span {
+    position: absolute;
+    top: 0;
+    transform-style: preserve-3d;
+  }
+  .brand-wave > span::before, .brand-wave > span::after {
+    content: attr(data-letter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    backface-visibility: hidden;
+    transform-origin: center top;
+    animation: brand-out 400ms cubic-bezier(.32,0,.67,0) var(--delay) both;
+  }
+  .brand-wave > span::after {
+    transform-origin: center bottom;
+    animation: brand-in 400ms cubic-bezier(.33,1,.68,1) calc(var(--delay) + 248ms) both;
+  }
+  @keyframes brand-out { to { transform: rotateX(82deg); opacity: 0 } }
+  @keyframes brand-in { from { transform: rotateX(-82deg); opacity: 0 } }
+  .entrance.still #login h1:has(> .brand-wave) { color: white }
+  .entrance.still .brand-wave { display: none }
+}
