@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e8e6e1">
+  <meta name="theme-color" content="#121211">
   <title>Никита Богомаз — веб- и digital-дизайнер</title>
   <meta name="description" content="Создаю сайты, интерфейсы и интерактивные прототипы для бизнеса. Услуги, избранные проекты и контакты Никиты Богомаза.">
   <meta property="og:type" content="website">
@@ -11,7 +11,7 @@
   <meta property="og:description" content="Создаю сайты, интерфейсы и интерактивные прототипы для бизнеса.">
   <meta property="og:url" content="https://bahamas2503-ui.github.io/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://bahamas2503-ui.github.io/assets/og-cover-digital.png">
+  <meta property="og:image" content="https://bahamas2503-ui.github.io/assets/og-name.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,187 +19,306 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Никита Богомаз — веб- и digital-дизайнер">
   <meta name="twitter:description" content="Создаю сайты, интерфейсы и интерактивные прототипы для бизнеса.">
-  <meta name="twitter:image" content="https://bahamas2503-ui.github.io/assets/og-cover-digital.png">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <meta name="twitter:image" content="https://bahamas2503-ui.github.io/assets/og-name.png">
+  <link rel="icon" href="assets/thermal-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css?v=rhythm">
+  <link rel="stylesheet" href="styles.css?v=identity-3">
+  <script src="app.js?v=ink-2" defer></script>
 </head>
 <body>
   <div role="main" class="entry" id="entry" aria-labelledby="entry-title" hidden>
     <div class="entry-paper">
-      <svg class="pixel-star" viewBox="0 0 24 24" aria-hidden="true">
-        <path id="star" d="M10 0h4v6h4v4h6v4h-6v4h-4v6h-4v-6H6v-4H0v-4h6V6h4z" fill="currentColor"/>
-      </svg>
-      <h1 id="entry-title">Никита Богомаз</h1>
-      <p class="role">Веб- и <span>digital-дизайнер</span></p>
-      <p class="entry-description">Создаю сайты, интерфейсы и интерактивные прототипы</p>
-      <button class="print-button" id="print-button" type="button" aria-controls="portfolio">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-          <path d="M4 1h10v4H4zM1 6h16v7h-2V9H3v4H1zM4 10h10v7H4zm2 2v1h6v-1zm0 2v1h4v-1z" fill-rule="evenodd"/>
+      <hgroup class="portfolio-heading">
+        <p><span aria-hidden="true">***********</span> ПОРТФОЛИО <span aria-hidden="true">***********</span></p>
+        <h1 id="entry-title"><img class="name-print" src="assets/name-print.svg" width="1000" height="437" alt="Никита Богомаз"></h1>
+      </hgroup>
+      <p class="entry-description">Создаю сайты, интерфейсы и интерактивные прототипы.
+        <svg class="pen-circle" viewBox="0 0 450 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M184 85 C270 89 447 94 447 47 C447 14 352 3 247 4 C140 4 5 15 3 52 C1 89 144 99 252 97 C318 96 373 94 409 91" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-width="1.5"/>
         </svg>
-        Посмотреть портфолио
+      </p>
+      <div class="rule" aria-hidden="true">*****************************************</div>
+      <button class="print-button" id="print-button" type="button" aria-controls="portfolio">
+        <span aria-hidden="true">[</span> Посмотреть портфолио <span aria-hidden="true">]</span>
       </button>
       <button class="sound-toggle" type="button" role="switch" aria-checked="false" aria-label="Звук печати">
-        <span class="switch-track" aria-hidden="true"></span>
-        <span>Звук <span data-sound-label>выкл.</span></span>
+        <svg class="speaker" width="48" height="40" viewBox="0 0 48 40" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5 15Q8 14 13 14C17 11 22 6 25 4Q27 3 27 6C26 14 27 26 26 34Q26 37 23 35L13 27L5 27Q3 27 3 25L3.5 17Q3 15 5 15ZM6 17L5.5 25L13.5 24.7Q15 25 24 32L24.6 7.5L15 16Q14 17 6 17Z"/>
+          <path d="M13 15Q14 14 14.5 16L14 26L12.6 26Z M8 18L6 24L9.5 18L7.5 25L11 17L10 25L13 17L13 26L5 26Z"/>
+          <path d="M31 13C37 16 37 23 31 27C29 28 29 26 30 25C34 22 34 18 30 15Q29 13 31 13ZM36 8C45 13 45 26 36 32Q34 33 34 31C42 23 42 17 35 10Q33 8 36 8Z"/>
+          <g class="mute-strike">
+            <path d="M3 36Q21 19 44 4" fill="none" stroke="var(--stock)" stroke-width="5.8" stroke-linecap="round"/>
+            <path d="M2 36C7 29 29 13 43 3Q47 1 45 5C29 15 16 27 3 37Q1 38 2 36Z"/>
+          </g>
+        </svg>
+        Звук печати <span aria-hidden="true">[<span data-sound-label>выкл</span>]</span>
       </button>
+      <div class="end-marks" aria-hidden="true"></div>
     </div>
-  </div>
-  <div class="print-feedback" id="print-feedback" hidden aria-hidden="true">
-    <span class="print-sfx">Бжжж</span>
-    <span class="print-sfx">Бжжж</span>
-    <span class="print-sfx">ДЗЫНЬ!</span>
   </div>
   <div class="portfolio" id="portfolio">
     <a class="skip-link" href="#works">К проектам</a>
     <main class="receipt" id="receipt" aria-labelledby="portfolio-title">
-      <header class="receipt-header">
+      <header class="about">
         <hgroup class="portfolio-heading">
-          <h1 id="portfolio-title" tabindex="-1">ПОРТФОЛИО</h1>
-          <p class="role">Веб- и digital-дизайнер</p>
+          <p><span aria-hidden="true">***********</span> ПОРТФОЛИО <span aria-hidden="true">***********</span></p>
+          <h1 id="portfolio-title" tabindex="-1"><img class="name-print" src="assets/name-print.svg" width="1000" height="437" alt="Никита Богомаз"></h1>
         </hgroup>
-        <div class="about-block">
-          <div class="portrait">
-            <img src="assets/portrait-ascii.svg" width="552" height="693" alt="Никита Богомаз — портрет из печатных знаков">
+        <dl class="identity">
+          <div><dt>Роль</dt><dd>Веб- и digital-дизайнер</dd></div>
+          <div><dt>Локация</dt><dd>Москва</dd></div>
+          <div><dt>Telegram</dt><dd><a href="https://t.me/Nbahamas">@Nbahamas</a></dd></div>
+        </dl>
+        <p class="about-description">Проектирую сайты и интерфейсы. Выстраиваю структуру и проверяю ключевые сценарии на прототипе. Разрабатываю визуальные концепции и адаптивные макеты.</p>
+        <p class="note about-note">
+          <img src="assets/pen-swoop.svg" width="100" height="48" alt="">
+          <span>Это тоже интерфейс</span>
+        </p>
+        <div class="contact-art">
+          <div class="barcode-strip">
+            <img src="assets/bar-code.svg?v=rhythm" width="490" height="387" alt="">
           </div>
-          <div class="identity">
-            <h2 class="about-title">Обо мне<svg class="pixel-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></h2>
-            <p class="name">Никита <span>Богомаз</span></p>
-            <a class="availability" href="#contacts" aria-label="Открыт к заказам. Перейти к контактам">Открыт к заказам</a>
+          <div class="barcode-links">
+            <a href="mailto:bahamas2503@gmail.com" aria-label="Написать на bahamas2503@gmail.com"></a>
+            <a href="https://www.behance.net/nbahamas" target="_blank" rel="noopener noreferrer" aria-label="Открыть behance.net/nbahamas в новой вкладке"></a>
           </div>
         </div>
-        <p class="about-description">Собираю прототип, чтобы ещё до разработки вы могли проверить, как клиент выбирает товар, оформляет заказ или оставляет заявку.</p>
-        <div class="intro-note"><svg class="ink-arrow" viewBox="0 0 90 45" aria-hidden="true"><path d="M4 6c18 1 25 29 65 22M58 16l15 12-12 12"/></svg><span class="handwritten">да, это тоже интерфейс</span></div>
-        <section id="services" tabindex="-1" aria-labelledby="services-title">
-          <h2 id="services-title">Беру в работу</h2>
-          <details>
-            <summary>
-              <span class="service-number">01</span>
-              <span class="service-title"><span>Дизайн сайтов</span></span>
-              <span class="leader"></span>
-              <span class="expand-mark" aria-hidden="true"></span>
-            </summary>
-            <p>Лендинги, корпоративные сайты, интернет-магазины. От структуры и визуальной концепции до адаптивных макетов.</p>
-          </details>
-          <details>
-            <summary>
-              <span class="service-number">02</span>
-              <span class="service-title"><span>Дизайн интерфейсов</span></span>
-              <span class="leader"></span>
-              <span class="expand-mark" aria-hidden="true"></span>
-            </summary>
-            <p>Мобильные приложения, личные кабинеты, онлайн-сервисы и Telegram Mini Apps.</p>
-          </details>
-          <details>
-            <summary>
-              <span class="service-number">03</span>
-              <span class="service-title"><span>Интерактивные прототипы</span></span>
-              <span class="leader"></span>
-              <span class="expand-mark" aria-hidden="true"></span>
-            </summary>
-            <p>Работающие прототипы цифровых продуктов для проверки идей, демонстрации инвесторам и обсуждения с разработчиками.</p>
-          </details>
-          <details>
-            <summary>
-              <span class="service-number">04</span>
-              <span class="service-title"><span>Редизайн <span class="support">и дизайн-поддержка</span></span></span>
-              <span class="leader"></span>
-              <span class="expand-mark" aria-hidden="true"></span>
-            </summary>
-            <p>Обновление существующих сайтов, разработка новых страниц, адаптация под мобильные устройства и регулярные дизайнерские задачи.</p>
-          </details>
-        </section>
+        <div class="rule" aria-hidden="true">*****************************************</div>
       </header>
 
-      <div class="works-cue" aria-hidden="true"><svg class="pixel-arrow" viewBox="0 0 24 32"><path d="M8 0H16V16H24V20H20V24H16V28H8V24H4V20H0V16H8Z" fill="currentColor"/></svg></div>
-      <section id="works" tabindex="-1" aria-labelledby="works-title">
-        <div class="works-intro">
-          <h2 id="works-title">Избранные проекты</h2>
-          <span class="handwritten">всё можно раскрыть</span>
+      <section id="services" tabindex="-1" aria-labelledby="services-title">
+        <div class="services-heading">
+          <h2 id="services-title" class="list-title">Беру в работу</h2>
+          <span class="note services-note">Что обычно делаю</span>
         </div>
+        <div class="rule list-rule" aria-hidden="true">_________________________________________</div>
+        <details>
+          <summary class="line-item">
+            <span class="number">01</span>
+            <span>Дизайн сайтов</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="expand-mark" aria-hidden="true"></span>
+          </summary>
+          <p>Лендинги, корпоративные сайты, интернет-магазины. От структуры и визуальной концепции до адаптивных макетов.</p>
+        </details>
+        <details>
+          <summary class="line-item">
+            <span class="number">02</span>
+            <span>Дизайн интерфейсов</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="expand-mark" aria-hidden="true"></span>
+          </summary>
+          <p>Мобильные приложения, личные кабинеты, онлайн-сервисы и Telegram Mini Apps.</p>
+        </details>
+        <details>
+          <summary class="line-item">
+            <span class="number">03</span>
+            <span>Интерактивные прототипы</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="expand-mark" aria-hidden="true"></span>
+          </summary>
+          <p>Работающие прототипы для проверки идей, показа инвесторам и обсуждения с командой разработки.</p>
+        </details>
+        <details>
+          <summary class="line-item">
+            <span class="number">04</span>
+            <span>Редизайн и дизайн‑поддержка</span>
+            <span class="leader" aria-hidden="true"></span>
+            <span class="expand-mark" aria-hidden="true"></span>
+          </summary>
+          <p>Обновление существующих сайтов, разработка новых страниц, адаптация под мобильные устройства и регулярные дизайнерские задачи.</p>
+        </details>
+      </section>
+
+      <section id="works" tabindex="-1" aria-labelledby="works-title">
+        <h2 id="works-title" class="list-title">Избранные проекты<img src="assets/pen-heart.svg" width="54" height="48" alt=""></h2>
+        <div class="rule list-rule" aria-hidden="true">_________________________________________</div>
         <article class="case" id="case-6" tabindex="-1" aria-labelledby="oval-title">
-          <h3 id="oval-title"><span class="case-number">01</span> OVAL</h3>
           <details>
-            <summary class="case-meta">
-              <span class="case-subtitle"><span>Сайт студии дизайна интерьеров</span></span>
-              <span class="leader"></span>
-              <span class="expand-mark" aria-hidden="true"></span>
+            <summary>
+              <h3 id="oval-title" class="line-item">
+                <span class="number">01</span>
+                <span class="case-name">OVAL</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="expand-mark" aria-hidden="true"></span>
+              </h3>
+              <span class="case-type">Сайт студии дизайна интерьеров</span>
             </summary>
             <dl class="case-facts">
               <dt>Задача</dt>
               <dd>Показать интерьеры студии и помочь клиенту оценить стоимость дизайна.</dd>
               <dt>Решение</dt>
-              <dd>Собрал портфолио с анимацией. Для каждого проекта показал идею, площадь и состав работ. Добавил калькулятор стоимости дизайна.</dd>
+              <dd>Собрал портфолио с анимацией. Показал идею, площадь и состав работ для каждого проекта. Добавил калькулятор стоимости дизайна.</dd>
               <dt>Моя роль</dt>
-              <dd>Дизайн сайта и прототипирование.</dd>
+              <dd>Разработал дизайн сайта и собрал прототип.</dd>
             </dl>
           </details>
-          <a class="preview" href="https://bahamas2503-ui.github.io/OVAL-github/index.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть OVAL в новой вкладке">
-            <img src="assets/oval-ascii.png" width="1280" height="720" alt="Портфолио студии OVAL">
-            <img src="assets/oval.webp" width="1280" height="720" alt="">
+          <a class="case-link" href="https://bahamas2503-ui.github.io/OVAL-github/index.html" target="_blank" rel="noopener noreferrer" aria-label="01 OVAL (открыть в новой вкладке)">
+            <div class="preview">
+              <img src="assets/oval-ascii.png" width="1280" height="720" alt="Портфолио студии OVAL">
+              <img src="assets/oval.webp" width="1280" height="720" alt="">
+              <span class="note preview-note" aria-hidden="true">
+                <img src="assets/pen-play.svg" width="78" height="78" alt="">
+                Посмотреть проект
+              </span>
+            </div>
           </a>
         </article>
         <article class="case" id="case-5" tabindex="-1" aria-labelledby="hyon-title">
-          <h3 id="hyon-title"><span class="case-number">02</span> hyon</h3>
           <details>
-            <summary class="case-meta">
-              <span class="case-subtitle"><span>Интернет-магазин урбеча</span></span>
-              <span class="leader"></span>
-              <span class="expand-mark" aria-hidden="true"></span>
+            <summary>
+              <h3 id="hyon-title" class="line-item">
+                <span class="number">02</span>
+                <span class="case-name">hyon</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="expand-mark" aria-hidden="true"></span>
+              </h3>
+              <span class="case-type">Интернет-магазин урбеча</span>
             </summary>
             <dl class="case-facts">
               <dt>Задача</dt>
-              <dd>Объединить в одном магазине два сценария — покупку урбеча и заявку на сотрудничество.</dd>
+              <dd>Дать покупателям возможность заказать урбеч, а партнёрам — предложить сотрудничество.</dd>
               <dt>Решение</dt>
               <dd>Спроектировал путь от карточки товара до корзины, личный кабинет и отдельную форму для партнёров.</dd>
               <dt>Моя роль</dt>
-              <dd>Дизайн интернет-магазина и прототипирование.</dd>
+              <dd>Разработал дизайн интернет-магазина и собрал прототип.</dd>
             </dl>
           </details>
-          <a class="preview" href="https://bahamas2503-ui.github.io/hyon/" target="_blank" rel="noopener noreferrer" aria-label="Открыть hyon в новой вкладке">
-            <img src="assets/hyon-ascii.png" width="1280" height="720" alt="Витрина магазина hyon">
-            <img src="assets/hyon.webp" width="1280" height="720" alt="">
+          <a class="case-link" href="https://bahamas2503-ui.github.io/hyon/" target="_blank" rel="noopener noreferrer" aria-label="02 hyon (открыть в новой вкладке)">
+            <div class="preview">
+              <img src="assets/hyon-ascii.png" width="1280" height="720" alt="Витрина магазина hyon">
+              <img src="assets/hyon.webp" width="1280" height="720" alt="">
+              <span class="note preview-note" aria-hidden="true">
+                <img src="assets/pen-play.svg" width="78" height="78" alt="">
+                Посмотреть проект
+              </span>
+            </div>
           </a>
         </article>
         <article class="case" id="case-archive" tabindex="-1" aria-labelledby="archive-title">
-          <h3 id="archive-title"><span class="case-number">03</span> Культурный архив</h3>
           <details>
-            <summary class="case-meta">
-              <span class="case-subtitle"><span>Личный дневник впечатлений</span></span>
-              <span class="leader"></span>
-              <span class="expand-mark" aria-hidden="true"></span>
+            <summary>
+              <h3 id="archive-title" class="line-item">
+                <span class="number">03</span>
+                <span class="case-name">Культурный архив</span>
+                <span class="leader" aria-hidden="true"></span>
+                <span class="expand-mark" aria-hidden="true"></span>
+              </h3>
+              <span class="case-type">Личный дневник впечатлений</span>
             </summary>
             <dl class="case-facts">
               <dt>Задача</dt>
-              <dd>Спроектировать дневник, где можно записать впечатления от фильма, книги или спектакля и вернуться к ним спустя время.</dd>
+              <dd>Помочь сохранить впечатления от фильмов, книг и спектаклей.</dd>
               <dt>Решение</dt>
-              <dd>Связал записи в дневнике с карточками произведений. Из карточек можно собрать личный топ, например «Пять фильмов, которые хочется пересмотреть». Друзьям можно отправить весь топ или отдельную запись о фильме.</dd>
+              <dd>Связал записи с карточками произведений. Из них можно собрать личный топ и поделиться с друзьями всем списком или отдельной записью.</dd>
               <dt>Моя роль</dt>
-              <dd>Дизайн интерфейса и прототипирование.</dd>
+              <dd>Разработал дизайн интерфейса и собрал прототип.</dd>
             </dl>
           </details>
-          <a class="preview" href="https://bahamas2503-ui.github.io/archive/" target="_blank" rel="noopener noreferrer" aria-label="Открыть «Культурный архив» в новой вкладке">
-            <img src="assets/archive-ascii.png" width="1280" height="720" alt="Галерея обложек в «Культурном архиве»">
-            <img src="assets/archive.webp" width="1280" height="720" alt="">
+          <a class="case-link" href="https://bahamas2503-ui.github.io/archive/" target="_blank" rel="noopener noreferrer" aria-label="03 Культурный архив (открыть в новой вкладке)">
+            <div class="preview">
+              <img src="assets/archive-ascii.png" width="1280" height="720" alt="Галерея обложек в «Культурном архиве»">
+              <img src="assets/archive.webp" width="1280" height="720" alt="">
+              <span class="note preview-note" aria-hidden="true">
+                <img src="assets/pen-play.svg" width="78" height="78" alt="">
+                Посмотреть проект
+              </span>
+            </div>
           </a>
         </article>
+        <div class="rule list-rule projects-end" aria-hidden="true">_________________________________________</div>
       </section>
 
-      <footer class="contacts" id="contacts" tabindex="-1" aria-labelledby="contacts-title">
-       <h2 id="contacts-title">ОБСУДИМ ПРОЕКТ?</h2>
-       <p>Расскажите о своей задаче.<br>Я предложу подход.</p>
-       <a class="contact-link" href="https://t.me/Nbahamas">Telegram<span class="leader"></span><span aria-hidden="true">↗</span></a>
-       <a class="contact-link" href="mailto:bahamas2503@gmail.com">Email<span class="leader"></span><span aria-hidden="true">↗</span></a>
-       <div class="footer-star"><svg class="pixel-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></div>
-       <div class="contact-art">
-        <img src="assets/bar-code.svg" width="490" height="387" alt="Спасибо за внимание" loading="lazy" decoding="async">
-       </div>
-       <div class="barcode-links">
-        <a class="barcode-email email" href="mailto:bahamas2503@gmail.com">bahamas2503@<wbr>gmail.com</a>
-        <a class="barcode-behance" href="https://www.behance.net/nbahamas" target="_blank" rel="noopener noreferrer">behance.net/<wbr>nbahamas<span class="sr-only"> (новая вкладка)</span></a>
-       </div>
-       <div class="footer-meta"><span>© НИКИТА БОГОМАЗ</span><a href="#portfolio-title">К началу ↑</a></div>
+      <footer id="contacts" tabindex="-1" aria-labelledby="contacts-title">
+        <h2 id="contacts-title" class="list-title">Обсудим проект</h2>
+        <div class="rule list-rule" aria-hidden="true">_________________________________________</div>
+        <p class="contact-intro">Расскажите о своей задаче.<br>Я предложу подход.</p>
+        <a class="contact-link" href="https://t.me/Nbahamas">
+          <span>Telegram</span><span class="leader" aria-hidden="true"></span><span>@Nbahamas</span>
+        </a>
+        <a class="contact-link" href="mailto:bahamas2503@gmail.com">
+          <span>Email</span><span class="leader" aria-hidden="true"></span><span>bahamas2503@<wbr>gmail.com</span>
+        </a>
+        <a class="contact-link" href="https://www.behance.net/nbahamas" target="_blank" rel="noopener noreferrer">
+          <span>Behance</span><span class="leader" aria-hidden="true"></span><span>behance.net/<wbr>nbahamas</span>
+        </a>
+        <div class="signature">
+          <div class="portrait">
+            <img src="assets/portrait-turn.png" width="640" height="768" alt="Никита Богомаз — портрет из печатных знаков">
+            <video src="assets/portrait-turn.mp4" poster="assets/portrait-turn.png" preload="none" muted playsinline loop aria-hidden="true"></video>
+            <svg class="portrait-ink" viewBox="0 0 180 216" aria-hidden="true" fill="none" stroke="currentColor"
+                 stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <g data-sketch="mask">
+                <g data-mark="cowl">
+                  <path d="M43 97 Q44 73 40 40 C39 25 31 1 32 -5 Q40 -3 56 18 C63 13 107 11 121 18 Q132 1 143 -8 C143 14 140 41 140 62 Q140 95 137 97 L105 98 Q98 102 91 107 Q83 101 78 98 C69 97 55 100 46 100"/>
+                  <path d="M54 66 Q78 63 86 90 C78 94 64 94 55 92 Q52 80 54 65 M97 89 C103 71 115 64 125 61 L127 90 Q111 95 97 89"/>
+                  <path stroke-width="1" d="M34 1 L40 24 M139 2 L137 26 M56 68 Q71 64 80 80 M105 75 Q113 66 125 64 M91 104 L100 98"/>
+                </g>
+              </g>
+              <g data-sketch="ribbon">
+                <g data-mark="band">
+                  <path d="M48 68 C77 62 111 63 145 77 Q147 85 143 94 C108 89 83 92 66 94 L60 91 L48 94 Q44 80 48 68Z"/>
+                  <path stroke-width="1" d="M55 69 Q94 63 139 77 M77 91 Q101 87 130 90 M111 76 L116 71 M116 77 L122 73 M119 80 L128 74"/>
+                </g>
+                <g data-mark="eyes">
+                  <path data-mark="far-eye" d="M-23 -7 Q-16 -10 -4 5 Q-17 11 -23 -7Z"/>
+                  <path d="M3 5 Q13 -7 28 -6 Q20 12 3 5Z"/>
+                </g>
+                <g data-mark="knot">
+                  <path d="M143 79 Q151 72 153 81 Q155 92 144 89 Z M150 77 C151 64 165 61 174 49 Q175 66 153 82 M153 84 Q167 77 179 89 C171 87 166 98 151 88"/>
+                  <path stroke-width="1" d="M154 77 L165 65 M154 86 L168 86"/>
+                </g>
+              </g>
+              <g data-sketch="crown">
+                <g data-mark="crown">
+                  <path d="M-26 34 L-39 -2 L-15 13 L-5 -14 L10 12 L33 -9 L25 30 Q1 28 -26 34Z M-28 29 Q-6 22 26 25"/>
+                  <path d="M-6 13 L-10 18 L-5 22 L-1 17 Z M-40 -4 C-49 -7 -41 -13 -38 -8 Q-36 -5 -40 -4 M-5 -16 C-12 -17 -7 -25 -3 -20 Q-1 -17 -5 -16 M34 -10 C29 -15 39 -19 38 -13 Q38 -10 34 -10"/>
+                  <path stroke-width="1.1" d="M-29 12 L-25 23 M-24 15 L-21 22 M20 17 L25 7 M16 19 L20 13 M-6 -11 L-10 3"/>
+                  <path d="M-49 14 l-9 -6 M-52 23 l-12 -1 "/>
+                </g>
+              </g>
+              <g data-sketch="angel">
+                <g data-mark="halo">
+                  <path d="M-31 2 C-28 -7 29 -15 35 -7 C42 3 -22 13 -30 5 Q-34 2 -28 0"/>
+                  <path stroke-width="1" d="M-23 -1 Q10 -11 29 -7 M14 5 Q31 1 33 -3"/>
+                  <path d="M-51 63 C-63 39 -91 31 -83 48 Q-80 55 -67 65 C-90 52 -90 74 -66 78 Q-80 79 -76 86 Q-72 92 -52 87 M50 62 C61 40 89 31 82 48 Q78 57 66 64 C88 51 86 73 65 77 Q80 79 74 86 Q71 91 51 87"/>
+                  <path stroke-width="1.2" d="M-70 54 L-60 66 M-73 69 L-62 74 M70 53 L60 65 M73 69 L61 73"/>
+                </g>
+              </g>
+              <g data-sketch="party">
+                <g data-mark="hat">
+                  <path d="M-24 37 L-25 -14 L16 20 Q0 35 -24 37Z M-23 23 L0 8 M-24 9 L-10 0 M-16 34 L9 15"/>
+                  <path d="M-27 -12 Q-36 -10 -34 -19 Q-32 -25 -28 -21 Q-24 -28 -21 -21 C-13 -21 -18 -11 -24 -13"/>
+                </g>
+                <g data-mark="nose">
+                  <path d="M-3 -14 C14 -19 21 5 10 12 C-6 24 -24 3 -12 -10 Q-8 -14 -3 -14Z" fill="var(--stock)" fill-opacity=".72"/>
+                  <path d="M-11 0 Q-10 -8 -4 -9 M-4 12 Q6 14 11 5"/>
+                  <path stroke-width="1.2" d="M-8 9 L-2 5 M-6 11 L5 3 M0 11 L11 2 M6 10 L12 5"/>
+                  <path d="M19 -10 l7 -6 M21 0 l10 -2 M19 8 l6 3"/>
+                </g>
+              </g>
+              <g data-sketch="spectacles">
+                <g data-mark="glasses">
+                  <path d="M-31 -15 C-58 -10 -44 26 -20 16 C1 6 -9 -21 -31 -15Z M20 -15 C-1 -11 2 22 23 17 C47 13 43 -21 20 -15Z M-7 0 Q0 -5 6 0 M-45 0 L-57 -6 M39 0 L47 -4"/>
+                  <path stroke-width="1.2" d="M-39 2 Q-38 -10 -28 -11 M-34 6 L-24 -5 M13 0 L22 -10 M16 3 L21 -3"/>
+                </g>
+                <g data-mark="whiskers">
+                  <path d="M0 0 C-11 -9 -23 12 -32 1 Q-35 -4 -29 -5 M-32 1 Q-26 18 0 4 Q26 16 31 0 Q32 -5 27 -3 M31 0 C24 12 12 -8 0 0"/>
+                  <path stroke-width="1" d="M-24 6 Q-18 7 -4 1 M4 2 Q14 6 23 5"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <p class="note portrait-note">
+            <span>Это, кстати, я</span>
+            <img src="assets/pen-arrow.svg" width="104" height="55" alt="">
+          </p>
+        </div>
+        <p class="thanks"><span aria-hidden="true">****</span> Спасибо за внимание! <span aria-hidden="true">****</span></p>
+        <div class="footer-meta">
+          <span>© Никита Богомаз</span>
+          <a href="#portfolio-title"><span aria-hidden="true">[</span> К началу <span aria-hidden="true">]</span></a>
+        </div>
       </footer>
     </main>
   </div>

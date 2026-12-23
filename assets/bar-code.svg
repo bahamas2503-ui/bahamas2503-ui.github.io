@@ -1,34 +1,34 @@
 <svg width="490" height="387" viewBox="0 0 490 387" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 13.25L4.956 22.3962V383.67H0V13.25Z" fill="black"/>
-<rect x="189.984" y="26.1758" width="4.956" height="337.067" fill="black"/>
+<rect x="189.984" y="26.1758" width="4.956" height="333.067" fill="black"/>
 <rect x="236.234" y="26.9727" width="4.956" height="356.701" fill="black"/>
-<rect x="220.539" y="26.1758" width="11.3833" height="337.067" fill="black"/>
-<rect x="293.211" y="26.9727" width="9.086" height="338" fill="black"/>
-<rect x="306.047" y="26.9727" width="9.086" height="338" fill="black"/>
-<rect x="328.75" y="26.9727" width="9.086" height="338" fill="black"/>
-<rect x="351.195" y="26.9727" width="9.086" height="338" fill="black"/>
-<rect x="400.609" y="26.9727" width="14.868" height="338" fill="black"/>
+<rect x="220.539" y="26.1758" width="11.3833" height="333.067" fill="black"/>
+<rect x="293.211" y="26.9727" width="9.086" height="334" fill="black"/>
+<rect x="306.047" y="26.9727" width="9.086" height="334" fill="black"/>
+<rect x="328.75" y="26.9727" width="9.086" height="334" fill="black"/>
+<rect x="351.195" y="26.9727" width="9.086" height="334" fill="black"/>
+<rect x="400.609" y="26.9727" width="14.868" height="334" fill="black"/>
 <rect x="9.91406" y="26.9727" width="4.956" height="356.701" fill="black"/>
-<rect x="199.891" y="26.1758" width="4.956" height="337.067" fill="black"/>
+<rect x="199.891" y="26.1758" width="4.956" height="333.067" fill="black"/>
 <rect x="246.148" y="26.9727" width="6.46603" height="356.701" fill="black"/>
 <rect x="256.055" y="26.9727" width="4.956" height="356.701" fill="black"/>
-<rect x="383.352" y="26.9727" width="3.58794" height="338" fill="black"/>
-<rect x="421.258" y="26.9727" width="4.956" height="338" fill="black"/>
-<rect x="436.125" y="26.9727" width="4.956" height="338" fill="black"/>
-<rect x="454.734" y="26.9727" width="4.956" height="338" fill="black"/>
-<rect x="470.07" y="26.9727" width="3.42661" height="338" fill="black"/>
-<rect x="482.391" y="26.9727" width="4.956" height="338" fill="black"/>
+<rect x="383.352" y="26.9727" width="3.58794" height="334" fill="black"/>
+<rect x="421.258" y="26.9727" width="4.956" height="334" fill="black"/>
+<rect x="436.125" y="26.9727" width="4.956" height="334" fill="black"/>
+<rect x="454.734" y="26.9727" width="4.956" height="334" fill="black"/>
+<rect x="470.07" y="26.9727" width="3.42661" height="334" fill="black"/>
+<rect x="482.391" y="26.9727" width="4.956" height="334" fill="black"/>
 <path d="M267.969 26.9729C276.763 26.3431 281.685 25.9925 287.586 20.1133V383.674H267.969V26.9729Z" fill="black"/>
-<rect x="29.4297" y="26.1758" width="3.42661" height="337.067" fill="black"/>
-<rect x="41.4297" y="26.1758" width="9.086" height="337.067" fill="black"/>
-<rect x="54.9922" y="26.1758" width="9.086" height="337.067" fill="black"/>
-<rect x="71.8672" y="26.1758" width="14.042" height="337.067" fill="black"/>
-<path d="M91.0703 26.1755C97.0397 23.983 100.231 22.3863 105.112 18.3281V363.242H91.0703V26.1755Z" fill="black"/>
-<path d="M139.836 26.1758C149.413 25.4231 154.156 23.9227 159.854 19.2695V363.243H139.836V26.1758Z" fill="black"/>
-<rect x="363.578" y="26.9727" width="15.3584" height="338" fill="black"/>
-<path d="M110.617 26.1755L119.703 16.8125V363.242H110.617V26.1755Z" fill="black"/>
-<path d="M164.375 12.4922L173.461 26.1765V363.243H164.375V12.4922Z" fill="black"/>
-<rect x="129.609" y="26.1758" width="3.42661" height="337.067" fill="black"/>
+<rect x="29.4297" y="26.1758" width="3.42661" height="333.067" fill="black"/>
+<rect x="41.4297" y="26.1758" width="9.086" height="333.067" fill="black"/>
+<rect x="54.9922" y="26.1758" width="9.086" height="333.067" fill="black"/>
+<rect x="71.8672" y="26.1758" width="14.042" height="333.067" fill="black"/>
+<path d="M91.0703 26.1755C97.0397 23.983 100.231 22.3863 105.112 18.3281V359.242H91.0703V26.1755Z" fill="black"/>
+<path d="M139.836 26.1758C149.413 25.4231 154.156 23.9227 159.854 19.2695V359.243H139.836V26.1758Z" fill="black"/>
+<rect x="363.578" y="26.9727" width="15.3584" height="334" fill="black"/>
+<path d="M110.617 26.1755L119.703 16.8125V359.242H110.617V26.1755Z" fill="black"/>
+<path d="M164.375 12.4922L173.461 26.1765V359.243H164.375V12.4922Z" fill="black"/>
+<rect x="129.609" y="26.1758" width="3.42661" height="333.067" fill="black"/>
 <path d="M470.07 26.9704V0.363281H487.125V3.22146H473.492V12.2117H486.242V15.0699H473.492V24.1122H487.346V26.9704H470.07Z" fill="black"/>
 <path d="M440.805 0.363281H444.171V21.306H444.447L459.901 0.363281H463.213V26.9704H459.791V6.07964H459.515L444.116 26.9704H440.805V0.363281Z" fill="black"/>
 <path d="M412.047 26.9704V0.363281H415.469V12.2117H430.537V0.363281H433.958V26.9704H430.537V15.0699H415.469V26.9704H412.047Z" fill="black"/>
