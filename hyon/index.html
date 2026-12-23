@@ -129,18 +129,6 @@ img.ph{display:block;width:100%;height:auto;object-fit:cover;object-position:cen
 .mobile-menu__nav a{font-size:24px;font-weight:600;letter-spacing:-.02em}
 .mobile-menu__foot{margin-top:auto;padding:var(--gutter);display:flex;flex-direction:column;gap:var(--space-4)}
 
-/* ══════════ HERO ══════════ */
-.hero{padding-top:var(--space-6)}
-.hero h1{
-  font-size:clamp(34px,5vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:600;
-  max-width:900px;
-}
-.hero__sub{margin-top:var(--space-5);max-width:560px;margin-left:clamp(0px,7vw,100px)}
-.hero__sub p{font-size:17px;line-height:1.6;color:var(--text-muted)}
-.hero__actions{display:flex;align-items:center;margin-top:var(--space-6);margin-left:clamp(0px,7vw,100px)}
-.hero__scroll{margin-left:auto}
-.hero__media{margin-top:var(--space-7)}
-
 /* ══════════ ЛЕНТА ЛОГОТИПОВ ══════════ */
 .tape{background:var(--bg-inverse);padding-block:var(--space-6);overflow:hidden;margin-top:var(--space-7)}
 .tape__head{display:flex;justify-content:center;margin-bottom:var(--space-6)}
@@ -373,7 +361,6 @@ a.contact-row__value:hover{color:var(--c-ember)}
 @media (max-width:1439px){
   .section{padding-block:var(--space-8)}
   .section--tight{padding-block:var(--space-7)}
-  .hero__media{margin-top:var(--space-6)}
   .catalog__grid{gap:var(--space-6) var(--space-5)}
 }
 @media (max-width:1023px){
@@ -389,12 +376,9 @@ a.contact-row__value:hover{color:var(--c-ember)}
   .footer__grid{grid-template-columns:1fr 1fr;gap:var(--space-6)}
   .section{padding-block:var(--space-7)}
   .section--tight{padding-block:var(--space-6)}
-  .hero__sub,.hero__actions{margin-left:0}
-  .hero__actions{flex-wrap:wrap;gap:var(--space-4)}
 }
 @media (max-width:768px){
   .grid-3,.catalog__grid{grid-template-columns:1fr}
-  .hero__media{margin-top:var(--space-5)}
   .ph--wide{aspect-ratio:4/3}
   .sec-head,.journal__head{flex-direction:column;align-items:flex-start;gap:var(--space-4)}
   .sec-head .sec-nav,.journal__head .sec-nav{align-self:flex-end}
@@ -457,11 +441,6 @@ img{max-width:100%}
 .cart-count{font-size:13px;min-width:16px;font-variant-numeric:tabular-nums}
 .cart-trigger.is-bumped{animation:bump .24s var(--ease)}
 @keyframes bump{50%{transform:scale(1.12)}}
-.hero{padding-top:64px}
-.hero h1{font-weight:500;line-height:1.14;max-width:1050px}
-.hero__sub{margin-top:28px;max-width:620px}
-.hero__sub p{font-size:18px}
-.hero__media{width:100%;max-width:none;aspect-ratio:1.87;object-fit:cover}
 .btn{min-height:46px;transition:background .2s,color .2s,transform .2s var(--ease)}
 .btn:active,.circle-btn:active{transform:scale(.97)}
 .btn svg{transition:transform .25s var(--ease)}
@@ -582,8 +561,8 @@ img{max-width:100%}
 #message-dialog .modal__box p{margin-bottom:20px;color:var(--text-muted)}
 @media(min-width:1024px){.product__visual{grid-column:2;grid-row:1}.product__info{grid-column:1;grid-row:1}}
 @media(max-width:1100px){.header__cta{display:none}.header__inner{grid-template-columns:auto 1fr auto}.nav{gap:20px}}
-@media(max-width:1023px){.header__inner{grid-template-columns:1fr auto auto;gap:12px}.header__burger{margin:0}.header{padding-block:12px}.nav{display:none}.hero{padding-top:40px}.hero h1{font-size:clamp(34px,5.5vw,58px)}.about,.process{grid-template-columns:1fr 1fr;gap:32px}.product{grid-template-columns:1fr 1fr;gap:32px}.product__visual{position:static}.process__img{order:initial}.about__img{max-width:none}.product__info h1{font-size:32px}.product__actions{flex-wrap:wrap}.product__actions>.btn{flex-basis:100%}.section{padding-block:56px}.modal__close{flex-shrink:0}}
-@media(max-width:700px){:root{--gutter:20px}.logo img{height:31px}.hero h1{font-size:clamp(32px,7.5vw,48px);line-height:1.16}.hero h1 br{display:none}.hero__sub p{font-size:16px}.hero__media{aspect-ratio:1.25}.hero__scroll{width:46px;height:46px;min-width:46px}.section{padding-block:48px}.section--tight{padding-block:40px}.about,.process,.product,.recipe-layout{grid-template-columns:1fr;gap:28px}.about__img{aspect-ratio:1.2}.about__text h2 br{display:none}.process__img{aspect-ratio:1.3}.process-section{padding-block:48px}.steps{grid-template-columns:repeat(3,1fr);gap:10px}.step strong{font-size:13px}.process__text{min-height:0}.process__nav{margin-top:24px}.cta-section{padding-block:48px}.cta h2{font-size:38px;line-height:1.15}.cta__btns{gap:24px}.cta__btns .link-underline{font-size:13px}.cat-head{padding-block:36px}.cat-head h1{font-size:36px}.cat-head p{font-size:15px;margin-top:20px}.search{flex-wrap:nowrap;gap:8px}.search .btn{padding-inline:16px}.search .btn svg{display:none}.search__field{padding-inline:12px}.search__field input{font-size:16px}.tabs{flex-wrap:nowrap;overflow-x:auto;gap:20px;padding-bottom:2px;scrollbar-width:thin}.catalog__grid{margin-top:28px;gap:36px}.card__media{aspect-ratio:1.12}.cover__center strong{font-size:36px}.card__desc{-webkit-line-clamp:2}.card h3{font-size:24px;margin-top:16px}.card__purchase .btn{font-size:14px}.product{margin-top:12px;padding-top:12px}.product__visual{aspect-ratio:1.15}.product__info h1{font-size:34px}.product__actions{flex-direction:row;align-items:center}.product__actions>.btn{flex-basis:auto}.product__actions .counter{align-self:auto}.product__sub{font-size:18px}.recipe-layout>img{height:260px}.recipe-copy h3{font-size:28px}.recipe-controls{padding-top:20px}.wide-photo{height:220px}.breadcrumb{font-size:11px}.modal{padding:12px}.drawer{padding:0}.modal__box{padding:24px;max-height:calc(100dvh - 24px)}.drawer .modal__box{padding:24px 20px}.modal__title{font-size:22px}.cart-row{gap:12px;grid-template-columns:64px 1fr}.cart-thumb{width:64px;height:80px}.drawer__body{padding-right:0}.cart-row__actions{gap:8px}.cart-row__sum{font-size:14px}.post h3{font-size:24px}.toast{font-size:13px}.footer__bottom{margin-top:36px}.mobile-menu__nav a{padding-block:8px}.mobile-menu{overflow-y:auto}.mobile-menu__foot{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
+@media(max-width:1023px){.header__inner{grid-template-columns:1fr auto auto;gap:12px}.header__burger{margin:0}.header{padding-block:12px}.nav{display:none}.about,.process{grid-template-columns:1fr 1fr;gap:32px}.product{grid-template-columns:1fr 1fr;gap:32px}.product__visual{position:static}.process__img{order:initial}.about__img{max-width:none}.product__info h1{font-size:32px}.product__actions{flex-wrap:wrap}.product__actions>.btn{flex-basis:100%}.section{padding-block:56px}.modal__close{flex-shrink:0}}
+@media(max-width:700px){:root{--gutter:20px}.logo img{height:31px}.section{padding-block:48px}.section--tight{padding-block:40px}.about,.process,.product,.recipe-layout{grid-template-columns:1fr;gap:28px}.about__img{aspect-ratio:1.2}.about__text h2 br{display:none}.process__img{aspect-ratio:1.3}.process-section{padding-block:48px}.steps{grid-template-columns:repeat(3,1fr);gap:10px}.step strong{font-size:13px}.process__text{min-height:0}.process__nav{margin-top:24px}.cta-section{padding-block:48px}.cta h2{font-size:38px;line-height:1.15}.cta__btns{gap:24px}.cta__btns .link-underline{font-size:13px}.cat-head{padding-block:36px}.cat-head h1{font-size:36px}.cat-head p{font-size:15px;margin-top:20px}.search{flex-wrap:nowrap;gap:8px}.search .btn{padding-inline:16px}.search .btn svg{display:none}.search__field{padding-inline:12px}.search__field input{font-size:16px}.tabs{flex-wrap:nowrap;overflow-x:auto;gap:20px;padding-bottom:2px;scrollbar-width:thin}.catalog__grid{margin-top:28px;gap:36px}.card__media{aspect-ratio:1.12}.cover__center strong{font-size:36px}.card__desc{-webkit-line-clamp:2}.card h3{font-size:24px;margin-top:16px}.card__purchase .btn{font-size:14px}.product{margin-top:12px;padding-top:12px}.product__visual{aspect-ratio:1.15}.product__info h1{font-size:34px}.product__actions{flex-direction:row;align-items:center}.product__actions>.btn{flex-basis:auto}.product__actions .counter{align-self:auto}.product__sub{font-size:18px}.recipe-layout>img{height:260px}.recipe-copy h3{font-size:28px}.recipe-controls{padding-top:20px}.wide-photo{height:220px}.breadcrumb{font-size:11px}.modal{padding:12px}.drawer{padding:0}.modal__box{padding:24px;max-height:calc(100dvh - 24px)}.drawer .modal__box{padding:24px 20px}.modal__title{font-size:22px}.cart-row{gap:12px;grid-template-columns:64px 1fr}.cart-thumb{width:64px;height:80px}.drawer__body{padding-right:0}.cart-row__actions{gap:8px}.cart-row__sum{font-size:14px}.post h3{font-size:24px}.toast{font-size:13px}.footer__bottom{margin-top:36px}.mobile-menu__nav a{padding-block:8px}.mobile-menu{overflow-y:auto}.mobile-menu__foot{padding-bottom:max(24px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
 
 .check__box{pointer-events:none}
@@ -694,7 +673,7 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 .cart-row{position:relative}
 .cart-removal-ghost{position:fixed;pointer-events:none!important;z-index:101;margin:0}
 </style>
-<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="collection.css?v=hero-4">
 </head>
 <body>
 <!-- ══════════ 1. ШАПКА ══════════ -->
@@ -744,23 +723,25 @@ html[data-input="keyboard"] *,html[data-input="keyboard"] *::before,html[data-in
 <!-- ══════════ 3. ГЛАВНАЯ ══════════ -->
 <div class="page is-active" id="page-home">
 
-  <section class="intro">
-    <div class="intro-copy">
-      <p class="eyebrow">Урбеч из семян и орехов</p>
-      <h1>Всё дело<br> в текстуре<span>.</span></h1>
-      <p class="intro-desc">От терпкого льна до нежного кешью. Густые пасты для тёплых тостов, утренней каши и новых сочетаний.</p>
-      <a class="btn btn--accent" href="#catalog">Выбрать урбеч <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <section class="intro container">
+    <h1>Вкус, который оставляет след<span>.</span><br> Самый тонкий помол</h1>
+    <p class="intro-desc">Урбеч из цельных семян и орехов. Бережный помол,<br> насыщенный вкус и естественная текстура.</p>
+    <div class="intro-actions">
+      <a class="btn btn--accent" href="#catalog">Найди свой вкус
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button type="button" class="circle-btn intro-scroll" aria-label="Прокрутить к коллекции hyon" onclick="scrollNext()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
-    <a class="intro-photo" href="#product/1" aria-label="Лён и абрикос — открыть товар">
-      <img src="flax-apricot.jpg" fetchpriority="high" width="1536" height="1024" alt="Урбеч hyon с семенами льна и абрикосом на ложке">
-    </a>
+    <img class="intro-photo" src="hero.jpg" fetchpriority="high" width="1120" height="625" alt="Оттиск hyon в порошке какао рядом с сушёными цитрусами, корицей и бадьяном">
   </section>
 
   <section class="section container">
     <div class="sec-head">
       <div>
         <p class="eyebrow">Коллекция hyon</p>
-        <h2>Выберите свой вкус</h2>
+        <h2 tabindex="-1">Выберите свой вкус</h2>
       </div>
       <div class="sec-nav">
         <button class="circle-btn" aria-label="Предыдущие товары" onclick="slideHome(-1)">
@@ -1580,7 +1561,12 @@ function renderRoute(initial=false){
   }
 }
 window.addEventListener('hashchange',()=>renderRoute());
-function scrollNext(){document.querySelector('#home-grid').closest('section').scrollIntoView({behavior:(document.documentElement.dataset.input==='keyboard'||matchMedia('(prefers-reduced-motion: reduce)').matches)?'instant':'smooth'});}
+function scrollNext(){
+  const collection=$('home-grid').closest('section');
+  const keyboard=document.documentElement.dataset.input==='keyboard';
+  collection.scrollIntoView({behavior:keyboard||motionPreference.matches?'instant':'smooth'});
+  if(keyboard)collection.querySelector('h2').focus({preventScroll:true});
+}
 function loadProduct(id){
   const p=byId(id);if(!p)return;
   state.currentProduct=id;state.qty=0;
