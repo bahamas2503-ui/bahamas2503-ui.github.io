@@ -106,6 +106,41 @@ const stageSamples=[
 function stageExamples(i){
  return `<div class="stage-examples">${stageSamples[i].map((label,j)=>`<button type="button" aria-haspopup="dialog" class="stage-example"><img src="./assets/stages/${i+1}-${j+1}.jpg" alt="" decoding="async" fetchpriority="low"><span>${label}</span></button>`).join('')}</div>`;
 }
+const coverViews=[
+ ['hero-room-angle-1.jpg','Вид на окна до ремонта'],
+ ['hero-room-angle-2.jpg','Вид от окон до ремонта'],
+ ['video/continuous-5.webp','Готовая гостиная']
+];
+function coverStrip(){
+ return `<div class="hero-project-strip">
+  <div class="cover-fact"><span>142 м²</span>Площадь квартиры</div>
+  <button class="cover-fact cover-process" type="button"><span>5 этапов ${arrow}</span>От бетона до мебели</button>
+  <div class="cover-project" role="group" aria-label="Ракурсы квартиры">
+   <button class="cover-photo" type="button" aria-haspopup="dialog" aria-label="Увеличить фото">
+    ${coverViews.map(([src,alt],i)=>`<img loading="lazy" src="./assets/${src}" alt="${alt}" aria-hidden="${i!==0}">`).join('')}
+   </button>
+   <div class="cover-info">
+    <p>ЖК «Сити Парк»</p>
+    <p>Москва, 2025<br>Пример проекта</p>
+    <div class="cover-select">${coverViews.map(([,alt],i)=>`<button type="button" aria-label="${alt}" aria-pressed="${i===0}"></button>`).join('')}</div>
+   </div>
+  </div>
+ </div>`;
+}
+function initCoverViews(root){
+ const photo=root.querySelector('.cover-photo');
+ const controls=root.querySelectorAll('.cover-select button');
+ const views=photo.querySelectorAll('img');
+ function select(index){
+  controls.forEach((button,i)=>{
+   button.setAttribute('aria-pressed',String(i===index));
+   views[i].setAttribute('aria-hidden',String(i!==index));
+  });
+  photo.setAttribute('aria-label',`Увеличить фото «${views[index].alt}»`);
+ }
+ controls.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+ select(0);
+}
 function home(){
  return `<section class="hero" id="process" aria-label="Пять этапов создания интерьера">
  <div class="hero-stage">
@@ -113,11 +148,11 @@ function home(){
   <div class="hero-intro hero-panel" data-screen="0">
    <div class="hero-title-group">
     <p class="hero-specialty">Дизайн интерьеров квартир и домов</p>
-    <h1 class="hero-title"><span>От бетона</span> <span>до мебели</span></h1>
+    <h1 class="hero-title"><a class="cover-word" href="#/" data-home>OVAL</a><span>От бетона</span> <span>до мебели</span></h1>
     <a class="hero-cta" href="#/portfolio"><span class="micro">Смотреть портфолио</span>${arrow}</a>
    </div>
    <button class="hero-start" type="button">5 этапов создания интерьера ${arrow}</button>
-   <div class="hero-project-strip"><div class="hero-project-details"><p>ЖК «Сити Парк»</p><p>142 м², Москва, 2025</p><small>Пример проекта</small></div><div class="hero-project-views"><figure><img loading="lazy" src="./assets/hero-room-angle-1.jpg" width="768" height="512" alt="Визуализация бетонной комнаты: вид из глубины к окнам"><figcaption>Ракурс 01</figcaption></figure><figure><img loading="lazy" src="./assets/hero-room-angle-2.jpg" width="768" height="512" alt="Визуализация бетонной комнаты: вид от окон в глубину"><figcaption>Ракурс 02</figcaption></figure></div></div>
+   ${coverStrip()}
   </div>
   ${stages.map((s,i)=>`<article class="hero-panel process-panel" data-screen="${i+1}" aria-hidden="true" inert><div class="stage-caption"><span class="stage-count">${stageCount(i)}</span><h2 class="stage-name">${s.name}</h2><p class="stage-description"><span class="stage-description-full">${s.description}</span><span class="stage-description-short">${shortStageDescriptions[i]}</span></p>${textButton("Смотреть портфолио","#/portfolio","stage-portfolio")}</div>${stageExamples(i)}</article>`).join('')}
   <p class="hero-media-status" role="status"></p><div class="hero-bottom-prompt"><span class="scroll-note">Посмотри, как мы работаем с пространством ${arrow}</span><a class="hero-about scroll-note" href="#/#about">Давайте познакомимся ${arrow}</a></div>
@@ -207,6 +242,7 @@ window.addEventListener('scroll',()=>{
 function initHero(){
  const root=document.querySelector('.hero');
  if(!root){heroState=null;return;}
+ initCoverViews(root);
  heroState=createVideoHero(root);const instance=heroState;cleanup.push(()=>instance.destroy());
 }
 function initHeroCursor(){
@@ -692,10 +728,11 @@ socialNotice.addEventListener('click',event=>{if(event.target!==socialNotice)ret
 
 document.addEventListener('click',event=>{
  if(event.target.matches('.example-viewer'))return event.target.close();
- const sample=event.target.closest('.stage-example');
+ const sample=event.target.closest('.stage-example,.cover-photo');
  if(!sample)return;
  const viewer=document.querySelector('.example-viewer');
- viewer.querySelector('img').src=sample.querySelector('img').src;
- viewer.querySelector('p').textContent=sample.textContent;
+ const image=sample.querySelector('img:not([aria-hidden="true"])');
+ viewer.querySelector('img').src=image.src;
+ viewer.querySelector('p').textContent=sample.matches('.cover-photo')?image.alt:sample.textContent;
  viewer.showModal();
 });

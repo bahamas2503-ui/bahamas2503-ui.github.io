@@ -14,7 +14,7 @@
       document.head.append(fontPreload);
       if (['', '#/', '#/#process'].includes(location.hash)) {
         const mobile = matchMedia('(max-width:767px)').matches;
-        const images = mobile ? ['video/continuous-5.webp'] : ['video/continuous-start.webp', 'hero-room-angle-1.jpg', 'hero-room-angle-2.jpg'];
+        const images = mobile ? ['video/continuous-5.webp'] : ['video/continuous-5.webp','video/continuous-start.webp', 'hero-room-angle-1.jpg', 'hero-room-angle-2.jpg'];
         for (const asset of images) {
           const preload = document.createElement('link');
           Object.assign(preload, {rel: 'preload', as: 'image', fetchPriority: mobile ? 'high' : 'auto', href: './assets/' + asset});
@@ -25,10 +25,10 @@
   </script>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=oval-studio-77">
-  <link rel="stylesheet" href="./hero-composition.css?v=oval-studio-78">
+  <link rel="stylesheet" href="./hero-composition.css?v=oval-studio-79">
   <link rel="stylesheet" href="./studio.css?v=oval-studio-77">
-  <script src="./hero-video.js?v=oval-studio-77" defer></script>
-  <script src="./app.js?v=oval-studio-77" defer></script>
+  <script src="./hero-video.js?v=oval-studio-79" defer></script>
+  <script src="./app.js?v=oval-studio-79" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
